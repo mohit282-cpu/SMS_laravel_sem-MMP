@@ -48,6 +48,19 @@ Route::get('/errors/{code}', function ($code) {
 })->where('code', '400|401|403|404|405|419|422|429|500|502|503|504')->name('errors.show');
 
 /* Public Institutional School Website & Admissions Desk */
+Route::get('/media/storage/{path}', function ($path) {
+    $base = realpath(storage_path('app/public'));
+    if (!$base) {
+        abort(404);
+    }
+    $cleanPath = ltrim(str_replace(['\\', "\0"], ['/', ''], $path), '/');
+    $fullPath = realpath($base . DIRECTORY_SEPARATOR . $cleanPath);
+    if (!$fullPath || !str_starts_with($fullPath, $base . DIRECTORY_SEPARATOR) || !is_file($fullPath)) {
+        abort(404);
+    }
+    return response()->file($fullPath);
+})->where('path', '.*')->name('storage.public');
+
 Route::get('/', 'LandingController@index')->name('landing.home');
 Route::get('/about', 'LandingController@about')->name('landing.about');
 Route::get('/campus-events', 'LandingController@events')->name('landing.events');

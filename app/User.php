@@ -115,19 +115,33 @@ class User extends Authenticatable
         // Uploaded photo with storage/ path
         if (str_contains($value, 'storage/')) {
             $storagePos = strpos($value, 'storage/');
-            $subPath = substr($value, $storagePos + 8);
-            if (file_exists(storage_path('app/public/' . $subPath))) {
-                return asset('storage/' . $subPath);
+            $subPath = ltrim(substr($value, $storagePos + 8), '/');
+            if ($subPath !== '') {
+                if (is_file(public_path('storage/' . $subPath))) {
+                    return asset('storage/' . $subPath);
+                }
+                if (is_file(storage_path('app/public/' . $subPath))) {
+                    return route('storage.public', ['path' => $subPath]);
+                }
             }
             return $default;
         }
 
         // Relative path starting with uploads/
         if (str_starts_with($value, 'uploads/')) {
-            if (file_exists(storage_path('app/public/' . $value))) {
+            if (is_file(public_path('storage/' . $value))) {
                 return asset('storage/' . $value);
             }
+            if (is_file(storage_path('app/public/' . $value))) {
+                return route('storage.public', ['path' => $value]);
+            }
             return $default;
+        }
+
+        // Relative path in public/ (e.g. landing_assets/..., global_assets/...)
+        $cleanRel = ltrim($value, '/');
+        if ($cleanRel !== '' && is_file(public_path($cleanRel))) {
+            return asset($cleanRel);
         }
 
         // Full URL
@@ -135,11 +149,22 @@ class User extends Authenticatable
             $path = parse_url($value, PHP_URL_PATH);
             if ($path && str_contains($path, 'storage/')) {
                 $storagePos = strpos($path, 'storage/');
-                $subPath = substr($path, $storagePos + 8);
-                if (file_exists(storage_path('app/public/' . $subPath))) {
-                    return asset('storage/' . $subPath);
+                $subPath = ltrim(substr($path, $storagePos + 8), '/');
+                if ($subPath !== '') {
+                    if (is_file(public_path('storage/' . $subPath))) {
+                        return asset('storage/' . $subPath);
+                    }
+                    if (is_file(storage_path('app/public/' . $subPath))) {
+                        return route('storage.public', ['path' => $subPath]);
+                    }
                 }
                 return $default;
+            }
+            if ($path) {
+                $relPath = ltrim($path, '/');
+                if ($relPath !== '' && is_file(public_path($relPath))) {
+                    return asset($relPath);
+                }
             }
             return $value;
         }

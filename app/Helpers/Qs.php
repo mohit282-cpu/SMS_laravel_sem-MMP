@@ -45,9 +45,14 @@ class Qs
 
         foreach ($candidates as $value) {
             if (str_contains($value, 'storage/')) {
-                $subPath = substr($value, strpos($value, 'storage/') + 8);
-                if (file_exists(storage_path('app/public/' . $subPath))) {
-                    return asset('storage/' . $subPath);
+                $subPath = ltrim(substr($value, strpos($value, 'storage/') + 8), '/');
+                if ($subPath !== '') {
+                    if (is_file(public_path('storage/' . $subPath))) {
+                        return asset('storage/' . $subPath);
+                    }
+                    if (is_file(storage_path('app/public/' . $subPath))) {
+                        return route('storage.public', ['path' => $subPath]);
+                    }
                 }
                 continue;
             }
@@ -70,9 +75,14 @@ class Qs
 
         if (!empty($value)) {
             if (str_contains($value, 'storage/')) {
-                $subPath = substr($value, strpos($value, 'storage/') + 8);
-                if (file_exists(storage_path('app/public/' . $subPath))) {
-                    return asset('storage/' . $subPath);
+                $subPath = ltrim(substr($value, strpos($value, 'storage/') + 8), '/');
+                if ($subPath !== '') {
+                    if (is_file(public_path('storage/' . $subPath))) {
+                        return asset('storage/' . $subPath);
+                    }
+                    if (is_file(storage_path('app/public/' . $subPath))) {
+                        return route('storage.public', ['path' => $subPath]);
+                    }
                 }
             } elseif (file_exists(public_path(ltrim($value, '/')))) {
                 return self::versionedAsset(ltrim($value, '/'));
