@@ -6,6 +6,7 @@ use App\Helpers\Qs;
 use App\Models\AdmissionInquiry;
 use App\Models\EntranceResult;
 use App\Models\Event;
+use App\Models\Notice;
 use App\Models\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -28,10 +29,10 @@ class LandingController extends Controller
 
         $settings['system_name'] = $allSettings->get('system_name') ?: Qs::getSystemName();
         $settings['system_title'] = $allSettings->get('system_title') ?: Qs::getSystemTitle();
-        $settings['admissions_open'] = (string) ($allSettings->get('admissions_open') ?? '1');
+        $settings['admissions_open'] = (string) ($allSettings->get('admissions_open') ?? '0');
         $settings['entrance_results_visible'] = (string) ($allSettings->get('entrance_results_visible') ?? '0');
-        $settings['hero_title'] = (string) ($allSettings->get('hero_title') ?: 'Inspiring Academic Excellence, Leadership & Character.');
-        $settings['hero_subtitle'] = (string) ($allSettings->get('hero_subtitle') ?: 'Nurturing young minds through holistic education, comprehensive academics, and character development.');
+        $settings['hero_title'] = (string) ($allSettings->get('hero_title') ?: 'Manmohan Memorial Polytechnic, Technical Education in Nepal');
+        $settings['hero_subtitle'] = (string) ($allSettings->get('hero_subtitle') ?: 'Constituent technical college of Manmohan Technical University (MTU) in Budhiganga-4, Morang. Offering 3-year / 6-semester CTEVT Diploma programs in IT, Civil, Electrical, Mechanical, and Electronics Engineering.');
 
         return $settings;
     }
@@ -49,7 +50,17 @@ class LandingController extends Controller
             ->take(3)
             ->get();
 
-        return view('landing.index', compact('settings', 'recentEvents'));
+        // Fetch latest 6 published public notices for the homepage Notice Board
+        $recentNotices = Notice::published()
+            ->where(function ($q) {
+                $q->where('role_visibility', 'all')
+                  ->orWhereNull('role_visibility');
+            })
+            ->orderBy('id', 'desc')
+            ->take(6)
+            ->get();
+
+        return view('landing.index', compact('settings', 'recentEvents', 'recentNotices'));
     }
 
     /**

@@ -1,9 +1,9 @@
 @extends('layouts.landing')
 
 @php
-    $schoolName = !empty($settings['system_name']) ? $settings['system_name'] : 'Apex Model Secondary School';
-    $schoolAddress = !empty($settings['address']) ? $settings['address'] : 'Campus Administration Desk';
-    $mapQuery = urlencode(!empty($settings['address']) ? $settings['address'] : 'Sunsari, Koshi Province, Nepal');
+    $schoolName = !empty($settings['system_name']) ? $settings['system_name'] : 'Manmohan Memorial Polytechnic';
+    $schoolAddress = !empty($settings['address']) ? $settings['address'] : 'Budhiganga-4, Hathimuda, Morang, Koshi Province, Nepal';
+    $mapQuery = urlencode(!empty($settings['address']) ? $settings['address'] : 'Manmohan Memorial Polytechnic, Budhiganga-4, Morang, Nepal');
     $admissionsOpen = ($settings['admissions_open'] ?? '1') === '1';
 @endphp
 

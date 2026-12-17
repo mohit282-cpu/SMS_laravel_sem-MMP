@@ -1,9 +1,9 @@
 @extends('layouts.landing')
 
 @php
-    $schoolName = !empty($settings['system_name']) ? $settings['system_name'] : 'Apex Model Secondary School';
-    $estYear = !empty($settings['established_year']) ? $settings['established_year'] : '2052 B.S.';
-    $statStudents = !empty($settings['stat_students']) ? $settings['stat_students'] : '1,400+';
+    $schoolName = !empty($settings['system_name']) ? $settings['system_name'] : 'Manmohan Memorial Polytechnic';
+    $estYear = !empty($settings['established_year']) ? $settings['established_year'] : '2065 B.S.';
+    $statStudents = !empty($settings['stat_students']) ? $settings['stat_students'] : '600+';
     $pamphletUrl = !empty($settings['pamphlet_image'])
         ? (str_starts_with($settings['pamphlet_image'], 'http') ? $settings['pamphlet_image'] : (file_exists(public_path($settings['pamphlet_image'])) ? asset($settings['pamphlet_image']) : asset('landing_assets/images/school_pamphlet.jpg')))
         : asset('landing_assets/images/school_pamphlet.jpg');
@@ -130,13 +130,13 @@
                     </div>
                     <div class="leader-meta">
                         @php
-                            $principalImgPath = !empty($settings['principal_image']) ? $settings['principal_image'] : 'landing_assets/images/principal.jpg';
-                            $principalImgSrc = str_starts_with($principalImgPath, 'http') ? $principalImgPath : (file_exists(public_path($principalImgPath)) ? asset($principalImgPath) : asset('landing_assets/images/principal.jpg'));
+                            $principalImgPath = !empty($settings['principal_image']) ? $settings['principal_image'] : 'landing_assets/uploads/mmp_principal.jpg';
+                            $principalImgSrc = str_starts_with($principalImgPath, 'http') ? $principalImgPath : (file_exists(public_path($principalImgPath)) ? asset($principalImgPath) : asset('landing_assets/uploads/mmp_principal.jpg'));
                         @endphp
-                        <img src="{{ $principalImgSrc }}" alt="{{ !empty($settings['principal_name']) ? $settings['principal_name'] : 'Principal' }}" class="leader-avatar">
+                        <img src="{{ $principalImgSrc }}" alt="{{ !empty($settings['principal_name']) ? $settings['principal_name'] : 'Er. Sudip Adhikary' }}" class="leader-avatar">
                         <div>
-                            <h3>{{ !empty($settings['principal_name']) ? $settings['principal_name'] : 'Principal' }}</h3>
-                            <p>{{ !empty($settings['principal_title']) ? $settings['principal_title'] : 'Principal & Academic Head' }}</p>
+                            <h3>{{ !empty($settings['principal_name']) ? $settings['principal_name'] : 'Er. Sudip Adhikary' }}</h3>
+                            <p>{{ !empty($settings['principal_title']) ? $settings['principal_title'] : 'Principal, Manmohan Memorial Polytechnic' }}</p>
                         </div>
                     </div>
                 </div>
@@ -147,13 +147,13 @@
                     </div>
                     <div class="leader-meta">
                         @php
-                            $directorImgPath = !empty($settings['director_image']) ? $settings['director_image'] : 'landing_assets/images/director.jpg';
-                            $directorImgSrc = str_starts_with($directorImgPath, 'http') ? $directorImgPath : (file_exists(public_path($directorImgPath)) ? asset($directorImgPath) : asset('landing_assets/images/director.jpg'));
+                            $directorImgPath = !empty($settings['director_image']) ? $settings['director_image'] : 'landing_assets/uploads/mmp_president.jpg';
+                            $directorImgSrc = str_starts_with($directorImgPath, 'http') ? $directorImgPath : (file_exists(public_path($directorImgPath)) ? asset($directorImgPath) : asset('landing_assets/uploads/mmp_president.jpg'));
                         @endphp
-                        <img src="{{ $directorImgSrc }}" alt="{{ !empty($settings['director_name']) ? $settings['director_name'] : 'Academic Director' }}" class="leader-avatar">
+                        <img src="{{ $directorImgSrc }}" alt="{{ !empty($settings['director_name']) ? $settings['director_name'] : 'Mr. Ishwor Pokharel' }}" class="leader-avatar">
                         <div>
-                            <h3>{{ !empty($settings['director_name']) ? $settings['director_name'] : 'Academic Director' }}</h3>
-                            <p>{{ !empty($settings['director_title']) ? $settings['director_title'] : 'Director of Academics & Curriculum' }}</p>
+                            <h3>{{ !empty($settings['director_name']) ? $settings['director_name'] : 'Mr. Ishwor Pokharel' }}</h3>
+                            <p>{{ !empty($settings['director_title']) ? $settings['director_title'] : 'President, Manmohan Memorial Polytechnic' }}</p>
                         </div>
                     </div>
                 </div>

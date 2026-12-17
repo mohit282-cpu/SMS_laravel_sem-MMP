@@ -16,14 +16,14 @@
             }
         })();
     </script>
-    <title>@yield('title', 'Apex Model Secondary School - Excellence in Academics, Leadership & Integrity')</title>
-    <meta name="description" content="@yield('meta_description', 'Apex Model Secondary School established 2052 B.S. in Koshi Province, Nepal. Premier academic institution offering Early Childhood to Senior Secondary 10+2 programs.')">
+    <title>@yield('title', 'Manmohan Memorial Polytechnic - Official Campus Portal')</title>
+    <meta name="description" content="@yield('meta_description', 'Manmohan Memorial Polytechnic (Budhiganga-4, Morang) — Best Technical College in Koshi Province, CTEVT-affiliated constituent college of Manmohan Technical University (MTU).')">
     <link rel="canonical" href="{{ url()->current() }}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:title" content="@yield('title', 'Apex Model Secondary School - Excellence in Academics, Leadership & Integrity')">
-    <meta property="og:description" content="@yield('meta_description', 'Apex Model Secondary School established 2052 B.S. in Koshi Province, Nepal. Premier academic institution offering Early Childhood to Senior Secondary 10+2 programs.')">
-    <meta property="og:image" content="{{ !empty($settings['landing_logo']) ? Qs::versionedAsset($settings['landing_logo']) : Qs::getSchoolLogo() }}">
+    <meta property="og:title" content="@yield('title', 'Manmohan Memorial Polytechnic - Official Campus Portal')">
+    <meta property="og:description" content="@yield('meta_description', 'Manmohan Memorial Polytechnic (Budhiganga-4, Morang) — Best Technical College in Koshi Province, CTEVT-affiliated constituent college of Manmohan Technical University (MTU).')">
+    <meta property="og:image" content="{{ !empty($settings['landing_logo']) ? Qs::versionedAsset($settings['landing_logo']) : asset('landing_assets/uploads/mmp_brand_logo.png') }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#0A1931">
 
@@ -46,10 +46,10 @@
     <header class="site-header">
         <div class="header-inner">
             <a href="{{ route('landing.home') }}" class="brand-block">
-                <img src="{{ Qs::getSchoolLogo($settings['landing_logo'] ?? null) }}" alt="{{ $settings['system_name'] ?? 'Apex Model Secondary School' }} Crest" class="brand-crest">
+                <img src="{{ Qs::getSchoolLogo($settings['landing_logo'] ?? 'landing_assets/uploads/mmp_brand_logo.png') }}" alt="{{ $settings['system_name'] ?? 'Manmohan Memorial Polytechnic' }} Crest" class="brand-crest">
                 <div class="brand-text-block">
-                    <div class="brand-title">{{ $settings['system_name'] ?? 'Apex Model Secondary School' }}</div>
-                    <span class="brand-subtitle">Estd. {{ !empty($settings['established_year']) ? $settings['established_year'] : '2052 B.S. (1995 A.D.)' }} • {{ !empty($settings['landing_location_tag']) ? $settings['landing_location_tag'] : 'Koshi Province' }}</span>
+                    <div class="brand-title">{{ $settings['system_name'] ?? 'Manmohan Memorial Polytechnic' }}</div>
+                    <span class="brand-subtitle">Estd. {{ !empty($settings['established_year']) ? $settings['established_year'] : '2065 B.S.' }} • {{ !empty($settings['landing_location_tag']) ? $settings['landing_location_tag'] : 'Budhiganga-4, Morang, Koshi Province' }}</span>
                 </div>
             </a>
 
@@ -101,10 +101,10 @@
             <div class="footer-grid">
                 <div>
                     <div class="footer-brand">
-                        <img src="{{ Qs::getSchoolLogo($settings['landing_logo'] ?? null) }}" alt="{{ $settings['system_name'] ?? 'Apex Model School' }} Logo">
-                        <h2>{{ $settings['system_name'] ?? 'Apex Model School' }}</h2>
+                        <img src="{{ Qs::getSchoolLogo($settings['landing_logo'] ?? 'landing_assets/uploads/mmp_brand_logo.png') }}" alt="{{ $settings['system_name'] ?? 'Manmohan Memorial Polytechnic' }} Logo">
+                        <h2>{{ $settings['system_name'] ?? 'Manmohan Memorial Polytechnic' }}</h2>
                     </div>
-                    <p class="footer-p prose-constrained-sm">{{ !empty($settings['landing_footer_bio']) ? $settings['landing_footer_bio'] : (($settings['system_name'] ?? 'Apex Model Secondary School') . ' (Estd. ' . (!empty($settings['established_year']) ? $settings['established_year'] : '2052 B.S.') . ') is committed to academic rigor, leadership formation, and character integrity approved by NEB and Ministry of Education, Nepal.') }}</p>
+                    <p class="footer-p prose-constrained-sm">{{ !empty($settings['landing_footer_bio']) ? $settings['landing_footer_bio'] : 'Manmohan Memorial Polytechnic (Budhiganga-4, Morang) — Best Technical College in Koshi Province, CTEVT-affiliated constituent college of Manmohan Technical University (MTU).' }}</p>
                 </div>
 
                 <div>
@@ -127,22 +127,22 @@
 
                 <div>
                     <h3>Contact Information</h3>
-                    <p class="footer-p">{{ !empty($settings['address']) ? $settings['address'] : 'Ward No. 3, Main Highway Corridor, Itahari-5, Sunsari, Koshi Province, Nepal' }}</p>
-                    <p class="footer-p">Phone: {{ !empty($settings['phone']) ? $settings['phone'] : '+977-25-560000' }}<br>WhatsApp: {{ !empty($settings['landing_whatsapp']) ? $settings['landing_whatsapp'] : '+977-9800000000' }}</p>
-                    <p class="footer-p">Email: {{ !empty($settings['system_email']) ? $settings['system_email'] : 'info@apexschool.edu.np' }}</p>
+                    <p class="footer-p">{{ !empty($settings['address']) ? $settings['address'] : 'Budhiganga-4, Hathimuda, Morang, Koshi Province, Nepal' }}</p>
+                    <p class="footer-p">Phone: {{ !empty($settings['phone']) ? $settings['phone'] : '+977 21 590696 / 590697' }}<br>WhatsApp: {{ !empty($settings['landing_whatsapp']) ? $settings['landing_whatsapp'] : '+977 21 590696' }}</p>
+                    <p class="footer-p">Email: {{ !empty($settings['system_email']) ? $settings['system_email'] : 'info@mmp.edu.np' }}</p>
                 </div>
 
                 <div>
                     <h3>Campus Hours</h3>
-                    <p class="footer-p">{{ !empty($settings['landing_hours_sun_thu']) ? $settings['landing_hours_sun_thu'] : 'Sunday – Thursday: 9:00 AM – 4:00 PM' }}</p>
-                    <p class="footer-p">{{ !empty($settings['landing_hours_fri']) ? $settings['landing_hours_fri'] : 'Friday: 9:00 AM – 1:30 PM' }}</p>
-                    <p class="footer-p" style="color: #ef4444;">{{ !empty($settings['landing_hours_sat']) ? $settings['landing_hours_sat'] : 'Saturday: Closed' }}</p>
+                    <p class="footer-p">{{ !empty($settings['landing_hours_sun_thu']) ? $settings['landing_hours_sun_thu'] : 'Sun - Thu: 7:00 AM - 4:00 PM' }}</p>
+                    <p class="footer-p">{{ !empty($settings['landing_hours_fri']) ? $settings['landing_hours_fri'] : 'Fri: 7:00 AM - 1:00 PM' }}</p>
+                    <p class="footer-p" style="color: #ef4444;">{{ !empty($settings['landing_hours_sat']) ? $settings['landing_hours_sat'] : 'Sat: Closed' }}</p>
                 </div>
             </div>
 
             <div class="footer-bottom">
                 <div>
-                    &copy; {{ date('Y') }} {{ $settings['system_name'] ?? 'Apex Model Secondary School' }}. All Rights Reserved.
+                    &copy; {{ date('Y') }} {{ $settings['system_name'] ?? 'Manmohan Memorial Polytechnic' }}. All Rights Reserved.
                     <span class="d-inline-flex align-items-center" style="display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; opacity: 0.9;">
                         <span>&bull; Powered by</span>
                         <img src="{{ asset('assets/images/brand/sovryx-icon.png') }}" alt="Sovryx Tech" style="height: 18px; width: auto; background: #ffffff; border-radius: 4px; padding: 1px 2px;">
