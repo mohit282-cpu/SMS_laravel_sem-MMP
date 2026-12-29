@@ -117,9 +117,9 @@
                         @if(($settings['entrance_results_visible'] ?? '0') === '1')
                             <li><a href="{{ route('admissions.results') }}">Entrance Exam Results</a></li>
                         @endif
-                        <li><a href="{{ route('landing.contact') }}">Admissions Contact</a></li>
+                        <li><a href="{{ route('landing.contact') }}">Admissions &amp; Programs</a></li>
                         @guest
-                            <li><a href="{{ route('login') }}">Staff & Student Portal</a></li>
+                            <li><a href="{{ route('login') }}">Faculty &amp; Student Portal</a></li>
                         @else
                             <li><a href="{{ route('dashboard') }}">Control Dashboard</a></li>
                         @endguest
@@ -159,7 +159,7 @@
                     @else
                         <a href="{{ route('login') }}" class="footer-portal-btn">
                             <x-icon name="lock" size="15" />
-                            <span>Staff & Student ERP Portal</span>
+                            <span>Faculty &amp; Student ERP Portal</span>
                         </a>
                     @endauth
                 </div>

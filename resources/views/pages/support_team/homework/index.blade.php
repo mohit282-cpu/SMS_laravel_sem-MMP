@@ -1,5 +1,5 @@
 @extends('layouts.master')
-@section('page_title', __('Homework & Daily Diary'))
+@section('page_title', __('Assignments & Lab Reports'))
 @section('content')
 
     <div class="card sms-card mb-4">
@@ -10,8 +10,8 @@
                         <i class="icon-notebook icon-2x" style="color: #1A3D63;"></i>
                     </div>
                     <div>
-                        <h3 class="font-weight-bold mb-1 text-dark">{{ __('Homework, Assignments & Daily Diary') }}</h3>
-                        <p class="text-muted mb-0 font-size-sm">{{ __('Digital assignments, teacher daily diary notes, student submissions & annotation remarks') }}</p>
+                        <h3 class="font-weight-bold mb-1 text-dark">{{ __('Assignments, Lab Reports & Practical Logs') }}</h3>
+                        <p class="text-muted mb-0 font-size-sm">{{ __('CTEVT semester coursework, laboratory submissions, practical logbooks & faculty evaluation remarks') }}</p>
                     </div>
                 </div>
                 <div class="mt-2 mt-md-0">
@@ -36,7 +36,7 @@
             <div class="card sms-stat-card border-0 shadow-sm h-100" style="">
                 <div class="card-body p-3 d-flex align-items-center justify-content-between">
                     <div>
-                        <span class="text-muted font-size-xs text-uppercase font-weight-bold">{{ __('Daily Diary Notes') }}</span>
+                        <span class="text-muted font-size-xs text-uppercase font-weight-bold">{{ __('Practical Logs') }}</span>
                         <h3 class="font-weight-bold text-primary mb-0 mt-1">{{ $diaryCount }}</h3>
                     </div>
                     <div class="stat-icon-wrapper stat-icon-blue"><i class="icon-book3"></i></div>
@@ -60,8 +60,8 @@
         <div class="card-body p-3 p-md-4">
             @if(Qs::userIsTeamSAT())
                 <ul class="nav nav-tabs nav-tabs-highlight mb-4">
-                    <li class="nav-item"><a href="#hw-list" class="nav-link active" data-toggle="tab"><i class="icon-list mr-1"></i>{{ __('All Homework & Diary') }}</a></li>
-                    <li class="nav-item"><a href="#hw-create" class="nav-link" data-toggle="tab"><i class="icon-plus2 mr-1"></i>{{ __('Assign Homework / Diary') }}</a></li>
+                    <li class="nav-item"><a href="#hw-list" class="nav-link active" data-toggle="tab"><i class="icon-list mr-1"></i>{{ __('All Assignments & Labs') }}</a></li>
+                    <li class="nav-item"><a href="#hw-create" class="nav-link" data-toggle="tab"><i class="icon-plus2 mr-1"></i>{{ __('Assign Coursework / Lab') }}</a></li>
                 </ul>
             @endif
 
@@ -82,9 +82,9 @@
                                 <label for="hw_filter_type" class="font-size-xs font-weight-bold text-uppercase text-muted">{{ __('Type') }}</label>
                                 <select id="hw_filter_type" name="homework_type" class="form-control form-control-sm">
                                     <option value="">{{ __('All Types') }}</option>
-                                    <option value="homework" {{ request('homework_type') === 'homework' ? 'selected' : '' }}>{{ __('Homework') }}</option>
+                                    <option value="homework" {{ request('homework_type') === 'homework' ? 'selected' : '' }}>{{ __('Lab Report') }}</option>
                                     <option value="assignment" {{ request('homework_type') === 'assignment' ? 'selected' : '' }}>{{ __('Assignment') }}</option>
-                                    <option value="daily_diary" {{ request('homework_type') === 'daily_diary' ? 'selected' : '' }}>{{ __('Daily Diary') }}</option>
+                                    <option value="daily_diary" {{ request('homework_type') === 'daily_diary' ? 'selected' : '' }}>{{ __('Practical Log') }}</option>
                                 </select>
                             </div>
                             <div class="col-md-4 d-flex">
@@ -114,7 +114,7 @@
                                             <a href="{{ route('homework.show', $hw->id) }}" class="font-weight-semibold text-dark">{{ $hw->title }}</a>
                                             <div class="text-muted font-size-xs">{{ $hw->teacher->name ?? '-' }}</div>
                                         </td>
-                                        <td><span class="badge badge-info text-capitalize">{{ str_replace('_', ' ', $hw->homework_type) }}</span></td>
+                                        <td><span class="badge badge-info">{{ $hw->homework_type === 'homework' ? __('Lab Report') : ($hw->homework_type === 'daily_diary' ? __('Practical Log') : __('Assignment')) }}</span></td>
                                         <td>
                                             {{ $hw->my_class->name ?? '-' }} {{ $hw->section ? '(' . $hw->section->name . ')' : '' }}
                                             <div class="text-muted font-size-xs">{{ $hw->subject->name ?? __('General') }}</div>
@@ -133,7 +133,7 @@
                                         </td>
                                     </tr>
                                 @empty
-                                    <tr><td colspan="7" class="text-center text-muted py-4">{{ __('No homework or daily diary entries found.') }}</td></tr>
+                                    <tr><td colspan="7" class="text-center text-muted py-4">{{ __('No assignments or lab reports found.') }}</td></tr>
                                 @endforelse
                             </tbody>
                         </table>
@@ -153,9 +153,9 @@
                                 <div class="col-md-3 form-group">
                                     <label for="hw_type">{{ __('Type') }}</label>
                                     <select id="hw_type" name="homework_type" class="form-control" required>
-                                        <option value="homework">{{ __('Homework') }}</option>
+                                        <option value="homework">{{ __('Lab Report') }}</option>
                                         <option value="assignment">{{ __('Assignment') }}</option>
-                                        <option value="daily_diary">{{ __('Daily Diary') }}</option>
+                                        <option value="daily_diary">{{ __('Practical Log') }}</option>
                                     </select>
                                 </div>
                                 <div class="col-md-3 form-group">
@@ -210,11 +210,11 @@
                                     <input id="hw_link" type="url" name="reference_link" class="form-control" placeholder="https://...">
                                 </div>
                                 <div class="col-md-12 form-group">
-                                    <label for="hw_desc">{{ __('Instructions / Daily Notes') }}</label>
+                                    <label for="hw_desc">{{ __('Instructions / Lab Procedure Notes') }}</label>
                                     <textarea id="hw_desc" name="description" rows="4" class="form-control">{{ old('description') }}</textarea>
                                 </div>
                             </div>
-                            <button type="submit" class="btn btn-primary"><i class="icon-paperplane mr-1"></i>{{ __('Publish Homework / Diary') }}</button>
+                            <button type="submit" class="btn btn-primary"><i class="icon-paperplane mr-1"></i>{{ __('Publish Assignment / Lab') }}</button>
                         </form>
                     </div>
                 @endif

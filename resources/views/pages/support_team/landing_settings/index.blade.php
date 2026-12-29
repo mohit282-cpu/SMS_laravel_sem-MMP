@@ -227,28 +227,28 @@
                 {{-- Section 3: Hero Section Text & Media --}}
                 <div class="border-bottom pb-4 mb-4">
                     <h6 class="font-weight-bold text-dark mb-3" style="font-size: 1rem;">
-                        <i class="icon-pencil mr-1 text-primary"></i> {{ __('Hero Banner, Media & School Identity') }}
+                        <i class="icon-pencil mr-1 text-primary"></i> {{ __('Hero Banner, Media & College Identity') }}
                     </h6>
 
-                    {{-- School Identity --}}
+                    {{-- College Identity --}}
                     <div class="form-group row mb-4">
-                        <label class="col-lg-3 col-form-label font-weight-semibold text-dark">{{ __('School / System Name') }}:</label>
+                        <label class="col-lg-3 col-form-label font-weight-semibold text-dark">{{ __('College / System Name') }}:</label>
                         <div class="col-lg-9">
-                            <input name="system_name" value="{{ $settings['system_name'] ?? 'Apex Model Secondary School' }}" type="text" class="form-control" required>
+                            <input name="system_name" value="{{ $settings['system_name'] ?? 'Manmohan Memorial Polytechnic' }}" type="text" class="form-control" required>
                         </div>
                     </div>
 
                     <div class="form-group row mb-4">
                         <label class="col-lg-3 col-form-label font-weight-semibold text-dark">{{ __('System Title / Tagline') }}:</label>
                         <div class="col-lg-9">
-                            <input name="system_title" value="{{ $settings['system_title'] ?? 'Excellence in Academics, Leadership & Integrity' }}" type="text" class="form-control">
+                            <input name="system_title" value="{{ $settings['system_title'] ?? 'MMP' }}" type="text" class="form-control">
                         </div>
                     </div>
 
                     <div class="form-group row mb-4">
-                        <label class="col-lg-3 col-form-label font-weight-semibold text-dark">{{ __('School Logo') }}:</label>
+                        <label class="col-lg-3 col-form-label font-weight-semibold text-dark">{{ __('College Logo') }}:</label>
                         <div class="col-lg-5 mb-2 mb-lg-0">
-                            <input name="landing_logo" value="{{ $settings['landing_logo'] ?? 'landing_assets/images/logo.png' }}" type="text" class="form-control" placeholder="landing_assets/images/logo.png">
+                            <input name="landing_logo" value="{{ $settings['landing_logo'] ?? 'landing_assets/uploads/mmp_brand_logo.png' }}" type="text" class="form-control" placeholder="landing_assets/uploads/mmp_brand_logo.png">
                         </div>
                         <div class="col-lg-4">
                             <input name="landing_logo_file" type="file" accept="image/*" class="form-control-file font-size-sm">
@@ -258,7 +258,7 @@
                     <div class="form-group row mb-0">
                         <label class="col-lg-3 col-form-label font-weight-semibold text-dark">{{ __('Site Favicon') }}:</label>
                         <div class="col-lg-5 mb-2 mb-lg-0">
-                            <input name="landing_favicon" value="{{ $settings['landing_favicon'] ?? 'landing_assets/icons/icon-192.png' }}" type="text" class="form-control" placeholder="landing_assets/icons/icon-192.png">
+                            <input name="landing_favicon" value="{{ $settings['landing_favicon'] ?? 'global_assets/images/favicon.png' }}" type="text" class="form-control" placeholder="global_assets/images/favicon.png">
                         </div>
                         <div class="col-lg-4">
                             <input name="landing_favicon_file" type="file" accept="image/*" class="form-control-file font-size-sm">
@@ -266,7 +266,7 @@
                     </div>
 
                     <div class="form-group row mb-0">
-                        <label class="col-lg-3 col-form-label font-weight-semibold text-dark">{{ __('School Pamphlet Image') }}:</label>
+                        <label class="col-lg-3 col-form-label font-weight-semibold text-dark">{{ __('Campus Prospectus Image') }}:</label>
                         <div class="col-lg-5 mb-2 mb-lg-0">
                             <input name="pamphlet_image" value="{{ $settings['pamphlet_image'] ?? 'landing_assets/images/school_pamphlet.jpg' }}" type="text" class="form-control" placeholder="landing_assets/images/school_pamphlet.jpg">
                         </div>
@@ -398,32 +398,32 @@
                     </div>
                 </div>
 
-                {{-- Section 5: Academic Programs --}}
+                {{-- Section 5: CTEVT Diploma Programs --}}
                 @php
                     $programDefaults = [
-                        1 => ['title' => 'Pre-Primary & Primary', 'desc' => 'Playgroup to Grade 5 focusing on foundational literacy, numeracy, creative arts, and joyful inquiry-based learning environments.', 'grade' => 'Grades PG – 5', 'image' => 'landing_assets/images/events/assembly.jpg'],
-                        2 => ['title' => 'Lower Secondary (BLE)', 'desc' => 'Grades 6 to 8 building strong analytical skills in mathematics, environmental science, digital literacy, and languages.', 'grade' => 'Grades 6 – 8', 'image' => 'landing_assets/images/facilities/computer_lab.jpg'],
-                        3 => ['title' => 'Secondary (SEE Prep)', 'desc' => 'Grades 9 & 10 preparing scholars for Secondary Education Examination (SEE) with intensive laboratory experiments and tutorials.', 'grade' => 'Grades 9 – 10', 'image' => 'landing_assets/images/facilities/robotics_lab.jpg'],
-                        4 => ['title' => 'Senior Secondary 10+2', 'desc' => 'NEB affiliated streams in Science, Management, and Humanities equipping students for university admissions and career leadership.', 'grade' => 'Grades 11 – 12', 'image' => 'landing_assets/images/facilities/library.jpg'],
+                        1 => ['title' => 'Diploma in Information Technology', 'desc' => 'Software development, computer networks, database systems, and web engineering with dedicated computing labs.', 'grade' => '3 Years / 6 Semesters', 'image' => 'landing_assets/uploads/mmp_dept_it.jpg'],
+                        2 => ['title' => 'Diploma in Civil Engineering', 'desc' => 'Surveying, structural analysis, construction materials, CAD, and infrastructure field training.', 'grade' => '3 Years / 6 Semesters', 'image' => 'landing_assets/uploads/mmp_dept_civil.jpg'],
+                        3 => ['title' => 'Diploma in Electrical Engineering', 'desc' => 'Power generation, electrical machines, industrial wiring, and control systems laboratories.', 'grade' => '3 Years / 6 Semesters', 'image' => 'landing_assets/uploads/mmp_dept_electrical.jpg'],
+                        4 => ['title' => 'Diploma in Mechanical & Electronics Engineering', 'desc' => 'Manufacturing workshops, thermal systems, embedded electronics, and industrial automation.', 'grade' => '3 Years / 6 Semesters', 'image' => 'landing_assets/uploads/mmp_dept_mechanical.jpg'],
                     ];
                 @endphp
                 <div class="border-bottom pb-4 mb-4">
                     <h6 class="font-weight-bold text-dark mb-3" style="font-size: 1rem;">
-                        <i class="icon-graduation2 mr-1 text-primary"></i> {{ __('Academic Programs Section') }}
+                        <i class="icon-graduation2 mr-1 text-primary"></i> {{ __('CTEVT Diploma Programs Section') }}
                     </h6>
 
                     <div class="row mb-3">
                         <div class="col-md-3 mb-2 mb-md-0">
                             <label class="font-weight-semibold text-dark font-size-sm">{{ __('Section Tag') }}:</label>
-                            <input name="programs_tag" value="{{ $settings['programs_tag'] ?? 'Academic Pathways' }}" type="text" class="form-control form-control-sm">
+                            <input name="programs_tag" value="{{ $settings['programs_tag'] ?? 'CTEVT Diploma Programs' }}" type="text" class="form-control form-control-sm">
                         </div>
                         <div class="col-md-4 mb-2 mb-md-0">
                             <label class="font-weight-semibold text-dark font-size-sm">{{ __('Section Heading') }}:</label>
-                            <input name="programs_title" value="{{ $settings['programs_title'] ?? 'Comprehensive Academic Programs' }}" type="text" class="form-control form-control-sm">
+                            <input name="programs_title" value="{{ $settings['programs_title'] ?? 'Our Diploma Programs (3 Years / 6 Semesters)' }}" type="text" class="form-control form-control-sm">
                         </div>
                         <div class="col-md-5">
                             <label class="font-weight-semibold text-dark font-size-sm">{{ __('Section Subtitle') }}:</label>
-                            <input name="programs_subtitle" value="{{ $settings['programs_subtitle'] ?? 'Structured curriculum approved by the Ministry of Education & National Examination Board (NEB) fostering intellectual curiosity at every age.' }}" type="text" class="form-control form-control-sm">
+                            <input name="programs_subtitle" value="{{ $settings['programs_subtitle'] ?? 'CTEVT-affiliated diploma engineering programs combining classroom theory, workshops, and practical industrial training.' }}" type="text" class="form-control form-control-sm">
                         </div>
                     </div>
 
@@ -650,7 +650,7 @@
                     <div class="form-group row">
                         <label class="col-lg-3 col-form-label font-weight-semibold text-dark">{{ __('Official Email') }}:</label>
                         <div class="col-lg-9">
-                            <input name="system_email" value="{{ $settings['system_email'] ?? 'info@apexschool.edu.np' }}" type="email" class="form-control" required>
+                            <input name="system_email" value="{{ $settings['system_email'] ?? 'info@mmp.edu.np' }}" type="email" class="form-control" required>
                         </div>
                     </div>
 

@@ -1,5 +1,5 @@
 @extends('layouts.master')
-@section('page_title', 'Manage Subjects')
+@section('page_title', 'Manage Diploma Courses & Curriculum')
 @section('content')
 
     {{-- Executive Header --}}
@@ -12,20 +12,20 @@
                     </div>
                     <div>
                         <h3 class="font-weight-bold mb-1 text-dark" style="font-size: 1.35rem; letter-spacing: -0.01em;">
-                            {{ __('Manage Subjects & Curriculum') }}
+                            {{ __('Manage Diploma Courses & Curriculum') }}
                         </h3>
                         <p class="text-muted mb-0 font-size-sm">
-                            {{ __('Academic courses, credit hours, evaluation schemes & instructor assignments') }}
+                            {{ __('CTEVT semester courses, credit hours, theory/practical schemes & instructor assignments') }}
                         </p>
                     </div>
                 </div>
 
                 <div class="d-flex flex-wrap align-items-center gap-2 mt-2 mt-md-0">
                     <a href="{{ route('classes.index') }}" class="btn btn-outline-primary btn-sm font-weight-semibold shadow-sm ml-md-2" style="border-radius: 8px;">
-                        <i class="icon-windows2 mr-1"></i>{{ __('Manage Classes') }}
+                        <i class="icon-windows2 mr-1"></i>{{ __('Manage Semesters') }}
                     </a>
                     <button type="button" class="btn btn-primary btn-sm font-weight-semibold shadow-sm ml-1" onclick="$('#tab-new-subject-link').tab('show');" style="border-radius: 8px;">
-                        <i class="icon-plus2 mr-1"></i>{{ __('Add New Subject') }}
+                        <i class="icon-plus2 mr-1"></i>{{ __('Add New Course') }}
                     </button>
                 </div>
             </div>
@@ -39,9 +39,9 @@
                 <div class="card-body p-3">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
-                            <span class="text-muted font-size-xs text-uppercase font-weight-bold tracking-wider">{{ __('Total Subjects') }}</span>
+                            <span class="text-muted font-size-xs text-uppercase font-weight-bold tracking-wider">{{ __('Total Courses') }}</span>
                             <h3 class="font-weight-bold text-dark mb-0 mt-1">{{ number_format($total_subjects ?? $subjects->count()) }}</h3>
-                            <span class="font-size-xs text-muted">{{ __('Curriculum courses') }}</span>
+                            <span class="font-size-xs text-muted">{{ __('CTEVT diploma courses') }}</span>
                         </div>
                         <div class="d-inline-flex align-items-center justify-content-center" style="width: 48px; height: 48px; border-radius: 12px; background: #EAF0F5;">
                             <i class="icon-books icon-2x" style="color: #1A3D63;"></i>

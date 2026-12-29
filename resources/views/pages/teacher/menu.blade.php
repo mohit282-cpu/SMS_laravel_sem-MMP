@@ -1,6 +1,6 @@
 {{-- Teaching Timetable --}}
 <li class="nav-item">
-    <a href="{{ route('tt.my_timetable') }}" class="nav-link {{ Route::is('tt.my_timetable') ? 'active' : '' }}"><i class="icon-calendar"></i> <span>{{ __('My Teaching Timetable') }}</span></a>
+    <a href="{{ route('tt.my_timetable') }}" class="nav-link {{ Route::is('tt.my_timetable') ? 'active' : '' }}"><i class="icon-calendar"></i> <span>{{ __('My Teaching Routine') }}</span></a>
 </li>
 
 {{-- Teacher Library Menu --}}

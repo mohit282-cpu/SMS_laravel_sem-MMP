@@ -15,13 +15,13 @@ class SettingsTableSeeder extends Seeder
     {
         $data = [
             ['type' => 'current_session', 'description' => '2083'],
-            ['type' => 'system_title', 'description' => 'SMS Academy'],
-            ['type' => 'system_name', 'description' => 'School Management System Academy'],
+            ['type' => 'system_title', 'description' => 'MMP'],
+            ['type' => 'system_name', 'description' => 'Manmohan Memorial Polytechnic'],
             ['type' => 'term_ends', 'description' => ''],
             ['type' => 'term_begins', 'description' => ''],
-            ['type' => 'phone', 'description' => ''],
-            ['type' => 'address', 'description' => ''],
-            ['type' => 'system_email', 'description' => 'info@smsacademy.edu'],
+            ['type' => 'phone', 'description' => '+977 21 590696 / 590697'],
+            ['type' => 'address', 'description' => 'Budhiganga-4, Hathimuda, Morang, Koshi Province, Nepal'],
+            ['type' => 'system_email', 'description' => 'info@mmp.edu.np'],
             ['type' => 'alt_email', 'description' => ''],
             ['type' => 'email_host', 'description' => ''],
             ['type' => 'email_pass', 'description' => ''],

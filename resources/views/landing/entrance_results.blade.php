@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Official Examination Result Portal - {{ $settings['system_name'] ?? 'Apex Model Secondary School' }}</title>
+    <title>CTEVT Entrance &amp; Semester Result Portal - {{ $settings['system_name'] ?? 'Manmohan Memorial Polytechnic' }}</title>
     <meta name="theme-color" content="#091b33">
     <link rel="icon" type="image/png" href="{{ Qs::getSiteFavicon() }}">
 
@@ -77,10 +77,10 @@
         <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-3">
                 <a href="{{ route('landing.home') }}" class="flex items-center gap-3 text-white no-underline">
-                    <img src="{{ Qs::getSchoolLogo() }}" alt="Apex Logo" class="w-12 h-12 object-contain bg-white/10 rounded-full p-1 border border-white/20">
+                    <img src="{{ Qs::getSchoolLogo() }}" alt="{{ $settings['system_name'] ?? 'Manmohan Memorial Polytechnic' }} Logo" class="w-12 h-12 object-contain bg-white/10 rounded-full p-1 border border-white/20">
                     <div>
-                        <h1 class="text-xl font-bold tracking-tight text-white leading-tight">{{ $settings['system_name'] ?? 'Apex Model Secondary School' }}</h1>
-                        <p class="text-xs text-amber-300 font-medium tracking-wide">Educating Minds, Empowering Futures</p>
+                        <h1 class="text-xl font-bold tracking-tight text-white leading-tight">{{ $settings['system_name'] ?? 'Manmohan Memorial Polytechnic' }}</h1>
+                        <p class="text-xs text-amber-300 font-medium tracking-wide">CTEVT Diploma Semester System &bull; MTU Constituent College</p>
                     </div>
                 </a>
             </div>
@@ -241,9 +241,9 @@
             <!-- Header Block with Double Line Accent -->
             <div class="text-center border-b-4 border-double border-navy-800 pb-4 mb-6">
                 <div class="flex items-center justify-center gap-4 mb-2">
-                    <img src="{{ Qs::getSchoolLogo() }}" alt="{{ $settings['system_name'] ?? 'School Emblem' }}" class="w-16 h-16 object-contain">
+                    <img src="{{ Qs::getSchoolLogo() }}" alt="{{ $settings['system_name'] ?? 'Manmohan Memorial Polytechnic Emblem' }}" class="w-16 h-16 object-contain">
                     <div>
-                        <h2 class="text-xl sm:text-2xl font-black text-navy-800 tracking-tight uppercase">{{ $settings['system_name'] ?? 'School Management System Academy' }}</h2>
+                        <h2 class="text-xl sm:text-2xl font-black text-navy-800 tracking-tight uppercase">{{ $settings['system_name'] ?? 'Manmohan Memorial Polytechnic' }}</h2>
                         @if(!empty($settings['address']))
                             <p class="text-xs font-bold text-rose-800 tracking-wider">{{ $settings['address'] }}</p>
                         @endif
@@ -263,7 +263,7 @@
             <div class="bg-slate-50 border border-slate-300 rounded-lg p-4 mb-6 text-sm">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-6">
                     <div class="flex"><span class="font-bold text-slate-700 w-32 uppercase text-xs">Student Name:</span> <span id="ms_student_name" class="font-black text-slate-900 uppercase"></span></div>
-                    <div class="flex"><span class="font-bold text-slate-700 w-32 uppercase text-xs">Grade / Class:</span> <span id="ms_class" class="font-bold text-slate-900"></span></div>
+                    <div class="flex"><span class="font-bold text-slate-700 w-32 uppercase text-xs">Program / Sem:</span> <span id="ms_class" class="font-bold text-slate-900"></span></div>
                     <div class="flex"><span class="font-bold text-slate-700 w-32 uppercase text-xs">Symbol Number:</span> <span id="ms_symbol" class="font-mono font-bold text-slate-900"></span></div>
                     <div class="flex"><span class="font-bold text-slate-700 w-32 uppercase text-xs">Roll Number:</span> <span id="ms_roll" class="font-mono font-bold text-slate-900"></span></div>
                     <div class="flex"><span class="font-bold text-slate-700 w-32 uppercase text-xs">Section:</span> <span id="ms_section" class="font-bold text-slate-900"></span></div>
@@ -306,7 +306,7 @@
 
             <!-- Grading Rubric Reference Table -->
             <div class="mb-8">
-                <h4 class="text-xs font-bold uppercase text-slate-700 mb-2 tracking-wider">Nepal National Grading System Standards (GPA Scale)</h4>
+                <h4 class="text-xs font-bold uppercase text-slate-700 mb-2 tracking-wider">CTEVT Diploma Semester Grading Scale (GPA 4.0)</h4>
                 <div class="overflow-x-auto">
                     <table class="w-full text-center border-collapse border border-slate-300 text-[10px] sm:text-xs">
                         <thead>
@@ -318,14 +318,13 @@
                             </tr>
                         </thead>
                         <tbody class="text-slate-700 font-medium">
-                            <tr><td class="border border-slate-300 py-0.5">90% - 100%</td><td class="border border-slate-300 font-bold text-emerald-700">A+</td><td class="border border-slate-300">4.0</td><td class="border border-slate-300">Outstanding</td></tr>
+                            <tr><td class="border border-slate-300 py-0.5">90% - 100%</td><td class="border border-slate-300 font-bold text-emerald-700">A+</td><td class="border border-slate-300">4.0</td><td class="border border-slate-300">Distinction / Outstanding</td></tr>
                             <tr class="bg-slate-50"><td class="border border-slate-300 py-0.5">80% - 89%</td><td class="border border-slate-300 font-bold text-emerald-600">A</td><td class="border border-slate-300">3.6</td><td class="border border-slate-300">Excellent</td></tr>
                             <tr><td class="border border-slate-300 py-0.5">70% - 79%</td><td class="border border-slate-300 font-bold text-blue-700">B+</td><td class="border border-slate-300">3.2</td><td class="border border-slate-300">Very Good</td></tr>
                             <tr class="bg-slate-50"><td class="border border-slate-300 py-0.5">60% - 69%</td><td class="border border-slate-300 font-bold text-blue-600">B</td><td class="border border-slate-300">2.8</td><td class="border border-slate-300">Good</td></tr>
                             <tr><td class="border border-slate-300 py-0.5">50% - 59%</td><td class="border border-slate-300 font-bold text-amber-700">C+</td><td class="border border-slate-300">2.4</td><td class="border border-slate-300">Satisfactory</td></tr>
-                            <tr class="bg-slate-50"><td class="border border-slate-300 py-0.5">40% - 49%</td><td class="border border-slate-300 font-bold text-amber-600">C</td><td class="border border-slate-300">2.0</td><td class="border border-slate-300">Acceptable</td></tr>
-                            <tr><td class="border border-slate-300 py-0.5">35% - 39%</td><td class="border border-slate-300 font-bold text-orange-700">D</td><td class="border border-slate-300">1.6</td><td class="border border-slate-300">Basic</td></tr>
-                            <tr class="bg-slate-50"><td class="border border-slate-300 py-0.5">Below 35%</td><td class="border border-slate-300 font-bold text-rose-700">NG</td><td class="border border-slate-300">0.0</td><td class="border border-slate-300">Not Graded</td></tr>
+                            <tr class="bg-slate-50"><td class="border border-slate-300 py-0.5">40% - 49%</td><td class="border border-slate-300 font-bold text-amber-600">C</td><td class="border border-slate-300">2.0</td><td class="border border-slate-300">Pass / Acceptable</td></tr>
+                            <tr><td class="border border-slate-300 py-0.5">Below 40%</td><td class="border border-slate-300 font-bold text-rose-700">NG</td><td class="border border-slate-300">0.0</td><td class="border border-slate-300">Not Graded (Backlog)</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -339,7 +338,7 @@
                 </div>
                 <div class="flex flex-col items-center justify-center">
                     <div class="w-16 h-16 rounded-full border-2 border-dashed border-rose-800/60 flex items-center justify-center text-[10px] font-bold text-rose-900/80 uppercase text-center p-1 leading-none bg-rose-50/40">
-                        Official<br>School Seal
+                        Official<br>Campus Seal
                     </div>
                 </div>
                 <div>
@@ -352,7 +351,7 @@
                     <div class="border-t border-slate-800 pt-1 text-xs font-bold text-slate-900">
                         Controller of Examinations
                     </div>
-                    <div class="text-[10px] text-slate-500">{{ $settings['system_name'] ?? 'Apex Model Secondary School' }}</div>
+                    <div class="text-[10px] text-slate-500">{{ $settings['system_name'] ?? 'Manmohan Memorial Polytechnic' }}</div>
                 </div>
             </div>
 
@@ -363,7 +362,7 @@
     <!-- Footer -->
     <footer class="bg-navy-900 text-slate-400 py-6 border-t border-navy-800 no-print">
         <div class="max-w-6xl mx-auto px-4 text-center text-xs">
-            <p>&copy; {{ date('Y') }} {{ $settings['system_name'] ?? 'Apex Model Secondary School' }}. All Rights Reserved. Result & Examination Subsystem.</p>
+            <p>&copy; {{ date('Y') }} {{ $settings['system_name'] ?? 'Manmohan Memorial Polytechnic' }}. All Rights Reserved. CTEVT Diploma Examination Subsystem.</p>
         </div>
     </footer>
 

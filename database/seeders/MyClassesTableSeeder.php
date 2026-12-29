@@ -15,23 +15,30 @@ class MyClassesTableSeeder extends Seeder
      */
     public function run()
     {
-        DB::table('my_classes')->delete();
-        $ct = ClassType::pluck('id')->all();
+        $classTypes = ClassType::whereIn('code', ['DIT', 'DCOM', 'DCE', 'DEE', 'DME', 'DELEX'])
+            ->pluck('id', 'code');
 
-        $data = [
-            ['name' => 'Nursery 1', 'class_type_id' => $ct[2]],
-            ['name' => 'Nursery 2', 'class_type_id' => $ct[2]],
-            ['name' => 'Nursery 3', 'class_type_id' => $ct[2]],
-            ['name' => 'Primary 1', 'class_type_id' => $ct[3]],
-            ['name' => 'Primary 2', 'class_type_id' => $ct[3]],
-            ['name' => 'JSS 2', 'class_type_id' => $ct[4]],
-            ['name' => 'JSS 3', 'class_type_id' => $ct[4]],
-            ['name' => 'SSS 1', 'class_type_id' => $ct[5]],
-            ['name' => 'SSS 2', 'class_type_id' => $ct[5]],
-            ['name' => 'SSS 3', 'class_type_id' => $ct[5]],
-            ];
+        if ($classTypes->isEmpty()) {
+            $classTypes = ClassType::pluck('id', 'code');
+        }
 
-        DB::table('my_classes')->insert($data);
+        $semesters = [
+            'Semester I',
+            'Semester II',
+            'Semester III',
+            'Semester IV',
+            'Semester V',
+            'Semester VI',
+        ];
 
+        foreach ($classTypes as $code => $classTypeId) {
+            foreach ($semesters as $sem) {
+                $name = $code . ' ' . $sem;
+                DB::table('my_classes')->updateOrInsert(
+                    ['name' => $name],
+                    ['class_type_id' => $classTypeId]
+                );
+            }
+        }
     }
 }

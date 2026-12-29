@@ -15,12 +15,12 @@ class ClassTypesTableSeeder extends Seeder
     public function run()
     {
         $data = [
-            ['name' => 'Creche', 'code' => 'C'],
-            ['name' => 'Pre Nursery', 'code' => 'PN'],
-            ['name' => 'Nursery', 'code' => 'N'],
-            ['name' => 'Primary', 'code' => 'P'],
-            ['name' => 'Junior Secondary', 'code' => 'J'],
-            ['name' => 'Senior Secondary', 'code' => 'S'],
+            ['name' => 'Diploma in Information Technology', 'code' => 'DIT'],
+            ['name' => 'Diploma in Computer Engineering', 'code' => 'DCOM'],
+            ['name' => 'Diploma in Civil Engineering', 'code' => 'DCE'],
+            ['name' => 'Diploma in Electrical Engineering', 'code' => 'DEE'],
+            ['name' => 'Diploma in Mechanical Engineering', 'code' => 'DME'],
+            ['name' => 'Diploma in Electronics Engineering', 'code' => 'DELEX'],
         ];
 
         foreach ($data as $row) {

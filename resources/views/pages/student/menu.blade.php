@@ -10,7 +10,7 @@
 
 {{--Class Timetable--}}
 <li class="nav-item">
-    <a href="{{ route('tt.my_timetable') }}" class="nav-link {{ Route::is('tt.my_timetable') ? 'active' : '' }}"><i class="icon-calendar"></i> <span>{{ __('Class Timetable') }}</span></a>
+    <a href="{{ route('tt.my_timetable') }}" class="nav-link {{ Route::is('tt.my_timetable') ? 'active' : '' }}"><i class="icon-calendar"></i> <span>{{ __('Semester Routine') }}</span></a>
 </li>
 
 @php

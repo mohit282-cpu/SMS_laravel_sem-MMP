@@ -71,7 +71,7 @@
                 <div class="sms-stat-card">
                     <div>
                         <div class="stat-number">{{ Qs::formatNumber(isset($users) ? $users->where('user_type', 'parent')->count() : 0) }}</div>
-                        <div class="stat-label">{{ __('Total Parents') }}</div>
+                        <div class="stat-label">{{ __('Total Guardians') }}</div>
                     </div>
                     <div class="stat-icon-wrapper stat-icon-indigo">
                         <i class="icon-users" aria-hidden="true"></i>
@@ -150,7 +150,7 @@
                             </span>
                             <div>
                                 <div class="sms-task-title">{{ __('Admit new student') }}</div>
-                                <div class="sms-task-desc">{{ __('Register student, parent and class') }}</div>
+                                <div class="sms-task-desc">{{ __('Register diploma student, guardian and semester') }}</div>
                             </div>
                         </a>
                     </div>
@@ -210,7 +210,7 @@
                             </span>
                             <div>
                                 <div class="sms-task-title">{{ __('Post a notice') }}</div>
-                                <div class="sms-task-desc">{{ __('Send announcements to parents and staff') }}</div>
+                                <div class="sms-task-desc">{{ __('Send announcements to students, faculty and staff') }}</div>
                             </div>
                         </a>
                     </div>
@@ -269,7 +269,7 @@
                             <div class="col-6 col-sm-3 col-lg mb-2">
                                 <a href="{{ route('homework.index') }}" class="btn btn-light border w-100 py-2 d-flex flex-column align-items-center justify-content-center h-100">
                                     <i class="icon-notebook text-orange mb-1" aria-hidden="true"></i>
-                                    <span class="font-size-xs font-weight-semibold text-dark">{{ __('Homework') }}</span>
+                                    <span class="font-size-xs font-weight-semibold text-dark">{{ __('Assignments & Labs') }}</span>
                                 </a>
                             </div>
                             <div class="col-6 col-sm-3 col-lg mb-2">
@@ -417,7 +417,7 @@
                 <i class="icon-check mr-1" aria-hidden="true"></i>{{ __('Enter Marks') }}
             </a>
             <a href="{{ route('homework.index') }}" class="btn btn-outline-primary btn-sm mr-2 mb-2">
-                <i class="icon-notebook mr-1" aria-hidden="true"></i>{{ __('Homework & Diary') }}
+                <i class="icon-notebook mr-1" aria-hidden="true"></i>{{ __('Assignments & Labs') }}
             </a>
             <a href="{{ route('lesson_plans.index') }}" class="btn btn-outline-info btn-sm mr-2 mb-2">
                 <i class="icon-book3 mr-1" aria-hidden="true"></i>{{ __('Lesson Plans') }}
@@ -642,7 +642,7 @@
                 <i class="icon-graduation2 mr-1" aria-hidden="true"></i>{{ __('Academic Transcript (CGPA:') }} {{ number_format($my_cgpa_summary['cgpa'] ?? 0, 2) }})
             </a>
             <a href="{{ route('homework.index') }}" class="btn btn-outline-primary btn-sm mr-2 mb-2">
-                <i class="icon-notebook mr-1" aria-hidden="true"></i>{{ __('Homework') }}
+                <i class="icon-notebook mr-1" aria-hidden="true"></i>{{ __('Assignments & Labs') }}
             </a>
             <a href="{{ route('elearning.classes') }}" class="btn btn-outline-info btn-sm mr-2 mb-2">
                 <i class="icon-video-camera mr-1" aria-hidden="true"></i>{{ __('Online Classes') }}
@@ -667,8 +667,8 @@
                         <i class="icon-users4"></i>
                     </div>
                     <div>
-                        <h2 class="card-title mb-0" style="font-size: 1.15rem;">{{ __('Parent Portal — My Children') }}</h2>
-                        <span class="text-muted font-size-sm">{{ __('Overview of academic progress, attendance, and fee status for your linked students') }}</span>
+                        <h2 class="card-title mb-0" style="font-size: 1.15rem;">{{ __('Guardian Portal — My Wards') }}</h2>
+                        <span class="text-muted font-size-sm">{{ __('Overview of semester progress, attendance, and fee status for your linked diploma students') }}</span>
                     </div>
                 </div>
 
@@ -689,10 +689,10 @@
                         </div>
                         <h5 class="font-weight-bold text-dark mb-1">{{ __('No Linked Students Found') }}</h5>
                         <p class="text-muted max-w-500 mx-auto mb-3" style="max-width: 480px;">
-                            {{ __('Your parent account currently has no students associated with it. If your child is enrolled at SMS Academy, please contact the administration office with your registered mobile number or email to link your account.') }}
+                            {{ __('Your guardian account currently has no diploma students associated with it. If your ward is enrolled at Manmohan Memorial Polytechnic, please contact the campus administration office with your registered mobile number or email to link your account.') }}
                         </p>
-                        <a href="mailto:admin@smsacademy.edu.np" class="btn btn-outline-primary btn-sm">
-                            <i class="icon-envelop mr-1" aria-hidden="true"></i>{{ __('Contact School Administration') }}
+                        <a href="mailto:info@mmp.edu.np" class="btn btn-outline-primary btn-sm">
+                            <i class="icon-envelop mr-1" aria-hidden="true"></i>{{ __('Contact Campus Administration') }}
                         </a>
                     </div>
                 @else
@@ -858,7 +858,7 @@
             <div class="card shadow-sm h-100 mb-0">
                 <div class="card-header bg-white d-flex flex-wrap align-items-center justify-content-between py-3 border-bottom">
                     <h2 class="h5 font-weight-bold mb-0 text-dark">
-                        <i class="icon-calendar3 mr-2 text-primary" aria-hidden="true"></i>{{ __('School Calendar (Bikram Sambat BS)') }}
+                        <i class="icon-calendar3 mr-2 text-primary" aria-hidden="true"></i>{{ __('Academic Calendar (Bikram Sambat BS)') }}
                     </h2>
                     <div class="d-flex align-items-center mt-2 mt-sm-0">
                         @if(Qs::userIsSuperAdmin() || Qs::userIsAdmin())

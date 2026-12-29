@@ -54,13 +54,13 @@ class SectionManagementTest extends TestCase
         $response = $this->actingAs($this->admin)->withSession(['locale' => 'en'])->get(route('sections.index'));
 
         $response->assertStatus(200);
-        $response->assertSee('Manage Class Sections');
-        $response->assertSee('Total Sections');
+        $response->assertSee('Manage Sections &amp; Batches', false);
+        $response->assertSee('Total Sections / Batches');
         $response->assertSee('Academic Classes');
         $response->assertSee('Class Teachers');
         $response->assertSee('Enrolled Pupils');
         $response->assertSee('All Sections Overview');
-        $response->assertSee('Create New Section');
+        $response->assertSee('Create New Section / Batch');
         $response->assertSee($this->defaultSection->name);
         $response->assertSee($this->myClass->name);
     }

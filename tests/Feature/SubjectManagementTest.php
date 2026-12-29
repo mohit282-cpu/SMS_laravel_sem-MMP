@@ -55,13 +55,13 @@ class SubjectManagementTest extends TestCase
         $response = $this->actingAs($this->admin)->withSession(['locale' => 'en'])->get(route('subjects.index'));
 
         $response->assertStatus(200);
-        $response->assertSee('Manage Subjects');
-        $response->assertSee('Total Subjects');
+        $response->assertSee('Manage Diploma Courses &amp; Curriculum', false);
+        $response->assertSee('Total Courses');
         $response->assertSee('Classes Covered');
         $response->assertSee('Subject Teachers');
         $response->assertSee('Practical Courses');
         $response->assertSee('All Subjects Overview');
-        $response->assertSee('Add New Subject');
+        $response->assertSee('Add New Course');
         $response->assertSee($this->subject->name);
     }
 

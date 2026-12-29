@@ -1,5 +1,5 @@
 @extends('layouts.master')
-@section('page_title', 'Manage Classes')
+@section('page_title', 'Manage Semesters & Classes')
 @section('content')
 
     {{-- Executive Header --}}
@@ -12,10 +12,10 @@
                     </div>
                     <div>
                         <h3 class="font-weight-bold mb-1 text-dark" style="font-size: 1.35rem; letter-spacing: -0.01em;">
-                            {{ __('Manage Classes') }}
+                            {{ __('Manage Semesters & Classes') }}
                         </h3>
                         <p class="text-muted mb-0 font-size-sm">
-                            {{ __('Academic grade levels, section allocations & student distribution') }}
+                            {{ __('CTEVT Diploma semesters (I – VI), batch allocations & student distribution') }}
                         </p>
                     </div>
                 </div>
@@ -25,7 +25,7 @@
                         <i class="icon-grid6 mr-1"></i>{{ __('Manage Sections') }}
                     </a>
                     <button type="button" class="btn btn-primary btn-sm font-weight-semibold shadow-sm ml-1" onclick="$('#tab-new-class-link').tab('show');" style="border-radius: 8px;">
-                        <i class="icon-plus2 mr-1"></i>{{ __('Create New Class') }}
+                        <i class="icon-plus2 mr-1"></i>{{ __('Create New Semester / Class') }}
                     </button>
                 </div>
             </div>
@@ -39,9 +39,9 @@
                 <div class="card-body p-3">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
-                            <span class="text-muted font-size-xs text-uppercase font-weight-bold tracking-wider">{{ __('Total Classes') }}</span>
+                            <span class="text-muted font-size-xs text-uppercase font-weight-bold tracking-wider">{{ __('Total Semesters') }}</span>
                             <h3 class="font-weight-bold text-dark mb-0 mt-1">{{ number_format($total_classes ?? $my_classes->count()) }}</h3>
-                            <span class="font-size-xs text-muted">{{ __('Configured grades') }}</span>
+                            <span class="font-size-xs text-muted">{{ __('Active semesters') }}</span>
                         </div>
                         <div class="d-inline-flex align-items-center justify-content-center" style="width: 48px; height: 48px; border-radius: 12px; background: #EAF0F5;">
                             <i class="icon-windows2 icon-2x" style="color: #1A3D63;"></i>

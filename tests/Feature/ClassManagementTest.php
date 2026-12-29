@@ -43,12 +43,12 @@ class ClassManagementTest extends TestCase
         $response = $this->actingAs($this->admin)->withSession(['locale' => 'en'])->get(route('classes.index'));
 
         $response->assertStatus(200);
-        $response->assertSee('Manage Classes');
-        $response->assertSee('Total Classes');
+        $response->assertSee('Manage Semesters &amp; Classes', false);
+        $response->assertSee('Total Semesters');
         $response->assertSee('Total Sections');
         $response->assertSee('Enrolled Students');
         $response->assertSee('Class Levels');
-        $response->assertSee('Create New Class');
+        $response->assertSee('Create New Semester / Class');
         $response->assertSee($this->myClass->name);
         $response->assertSee($this->classType->name);
     }

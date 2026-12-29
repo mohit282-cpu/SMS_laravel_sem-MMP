@@ -46,8 +46,8 @@ class Event extends Model
 
     public const CATEGORIES = [
         'school_event' => [
-            'name_en' => 'School Event',
-            'name_ne' => 'विद्यालय कार्यक्रम',
+            'name_en' => 'Campus Event',
+            'name_ne' => 'क्याम्पस कार्यक्रम',
             'color' => '#1e88e5',
             'badge' => 'badge-primary',
         ],
@@ -58,26 +58,26 @@ class Event extends Model
             'badge' => 'badge-danger',
         ],
         'school_holiday' => [
-            'name_en' => 'School Holiday',
-            'name_ne' => 'विद्यालय बिदा',
+            'name_en' => 'Campus Holiday',
+            'name_ne' => 'क्याम्पस बिदा',
             'color' => '#e53935',
             'badge' => 'badge-danger',
         ],
         'examination' => [
-            'name_en' => 'Examination',
-            'name_ne' => 'परीक्षा',
+            'name_en' => 'CTEVT Examination',
+            'name_ne' => 'सीटीईभीटी परीक्षा',
             'color' => '#FF5700',
             'badge' => 'badge-warning',
         ],
         'assignment_deadline' => [
-            'name_en' => 'Assignment Deadline',
-            'name_ne' => 'गृहकार्य समयसीमा',
+            'name_en' => 'Lab / Assignment Deadline',
+            'name_ne' => 'प्रयोगशाला / असाइनमेन्ट समयसीमा',
             'color' => '#f59e0b',
             'badge' => 'badge-warning',
         ],
         'parent_teacher_meeting' => [
-            'name_en' => 'Parent-Teacher Meeting',
-            'name_ne' => 'अभिभावक-शिक्षक बैठक',
+            'name_en' => 'Guardian-Faculty Meeting',
+            'name_ne' => 'अभिभावक-संकाय बैठक',
             'color' => '#6366f1',
             'badge' => 'badge-info',
         ],
@@ -94,8 +94,8 @@ class Event extends Model
             'badge' => 'badge-success',
         ],
         'staff_meeting' => [
-            'name_en' => 'Staff Meeting',
-            'name_ne' => 'कर्मचारी बैठक',
+            'name_en' => 'Faculty & Staff Meeting',
+            'name_ne' => 'संकाय तथा कर्मचारी बैठक',
             'color' => '#546e7a',
             'badge' => 'badge-secondary',
         ],
@@ -108,12 +108,12 @@ class Event extends Model
     ];
 
     public const AUDIENCES = [
-        'all' => 'Entire School',
-        'teachers' => 'Staff / Teachers Only',
-        'students' => 'All Students',
-        'parents' => 'All Parents',
-        'classes' => 'Class / Section Targeted',
-        'class_section' => 'Class / Section Targeted',
+        'all' => 'Entire Campus',
+        'teachers' => 'Faculty & Staff Only',
+        'students' => 'All Diploma Students',
+        'parents' => 'All Guardians',
+        'classes' => 'Semester / Batch Targeted',
+        'class_section' => 'Semester / Batch Targeted',
     ];
 
     public function my_class()

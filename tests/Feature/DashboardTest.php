@@ -45,7 +45,7 @@ class DashboardTest extends TestCase
         $response->assertSee('Sections');
         $response->assertSee('Library Books');
         $response->assertSee('Examinations');
-        $response->assertSee('School Calendar (Bikram Sambat BS)');
+        $response->assertSee('Academic Calendar (Bikram Sambat BS)');
         $response->assertSee('Upcoming Events & Holidays');
         $response->assertSee('Recent Notices & Circulars');
     }
@@ -60,7 +60,7 @@ class DashboardTest extends TestCase
         $response->assertSee('Welcome back');
         $response->assertSee('What would you like to do?');
         $response->assertSee('Admit new student');
-        $response->assertSee('School Calendar (Bikram Sambat BS)');
+        $response->assertSee('Academic Calendar (Bikram Sambat BS)');
     }
 
     public function test_teacher_sees_teacher_dashboard_and_shortcuts()
@@ -75,7 +75,7 @@ class DashboardTest extends TestCase
         $response->assertSee('Study Materials');
         $response->assertSee('Direct Actions');
         $response->assertSee('Take Class Attendance');
-        $response->assertSee('School Calendar (Bikram Sambat BS)');
+        $response->assertSee('Academic Calendar (Bikram Sambat BS)');
     }
 
     public function test_accountant_sees_financial_dashboard()
@@ -119,7 +119,7 @@ class DashboardTest extends TestCase
         $response->assertSee('Active Book Loans');
         $response->assertSee('Invoices / Fees');
         $response->assertSee('Quick Student Links');
-        $response->assertSee('School Calendar (Bikram Sambat BS)');
+        $response->assertSee('Academic Calendar (Bikram Sambat BS)');
     }
 
     public function test_parent_sees_parent_portal()
@@ -129,7 +129,7 @@ class DashboardTest extends TestCase
         $response = $this->actingAs($parent)->get('/dashboard');
 
         $response->assertStatus(200);
-        $response->assertSee('Parent Portal — My Children');
-        $response->assertSee('School Calendar (Bikram Sambat BS)');
+        $response->assertSee('Guardian Portal — My Wards');
+        $response->assertSee('Academic Calendar (Bikram Sambat BS)');
     }
 }

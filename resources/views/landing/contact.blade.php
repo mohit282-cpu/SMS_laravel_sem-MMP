@@ -124,14 +124,15 @@
                         </div>
 
                         <div>
-                            <label class="form-label" for="academic_level">Seeking Admission Level</label>
+                            <label class="form-label" for="academic_level">Seeking CTEVT Diploma Program</label>
                             <select name="academic_level" id="academic_level" class="form-control" aria-invalid="{{ isset($errors) && $errors->has('academic_level') ? 'true' : 'false' }}">
-                                <option value="Pre-Primary & Primary (PG - Grade 5)" @selected(old('academic_level') === 'Pre-Primary & Primary (PG - Grade 5)')>Pre-Primary & Primary (PG - Grade 5)</option>
-                                <option value="Lower Secondary (Grades 6 - 8)" @selected(old('academic_level') === 'Lower Secondary (Grades 6 - 8)')>Lower Secondary (Grades 6 - 8)</option>
-                                <option value="Secondary SEE (Grades 9 & 10)" @selected(old('academic_level') === 'Secondary SEE (Grades 9 & 10)')>Secondary SEE (Grades 9 & 10)</option>
-                                <option value="Senior Secondary 10+2 Science" @selected(old('academic_level') === 'Senior Secondary 10+2 Science')>Senior Secondary 10+2 Science</option>
-                                <option value="Senior Secondary 10+2 Management" @selected(old('academic_level') === 'Senior Secondary 10+2 Management')>Senior Secondary 10+2 Management</option>
-                                <option value="Senior Secondary 10+2 Humanities" @selected(old('academic_level') === 'Senior Secondary 10+2 Humanities')>Senior Secondary 10+2 Humanities</option>
+                                <option value="Diploma in Information Technology (DIT - 6 Semesters)" @selected(old('academic_level') === 'Diploma in Information Technology (DIT - 6 Semesters)')>Diploma in Information Technology (DIT - 6 Semesters)</option>
+                                <option value="Diploma in Computer Engineering (DCOM - 6 Semesters)" @selected(old('academic_level') === 'Diploma in Computer Engineering (DCOM - 6 Semesters)')>Diploma in Computer Engineering (DCOM - 6 Semesters)</option>
+                                <option value="Diploma in Civil Engineering (DCE - 6 Semesters)" @selected(old('academic_level') === 'Diploma in Civil Engineering (DCE - 6 Semesters)')>Diploma in Civil Engineering (DCE - 6 Semesters)</option>
+                                <option value="Diploma in Electrical Engineering (DEE - 6 Semesters)" @selected(old('academic_level') === 'Diploma in Electrical Engineering (DEE - 6 Semesters)')>Diploma in Electrical Engineering (DEE - 6 Semesters)</option>
+                                <option value="Diploma in Mechanical Engineering (DME - 6 Semesters)" @selected(old('academic_level') === 'Diploma in Mechanical Engineering (DME - 6 Semesters)')>Diploma in Mechanical Engineering (DME - 6 Semesters)</option>
+                                <option value="Diploma in Electronics Engineering (DELEX - 6 Semesters)" @selected(old('academic_level') === 'Diploma in Electronics Engineering (DELEX - 6 Semesters)')>Diploma in Electronics Engineering (DELEX - 6 Semesters)</option>
+                                <option value="Pre-Diploma / Vocational OJT Training" @selected(old('academic_level') === 'Pre-Diploma / Vocational OJT Training')>Pre-Diploma / Vocational OJT Training</option>
                             </select>
                         </div>
 

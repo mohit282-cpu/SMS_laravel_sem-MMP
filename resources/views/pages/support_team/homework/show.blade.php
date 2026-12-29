@@ -9,7 +9,7 @@
         </div>
         <div class="card-body">
             <div class="mb-3 d-flex flex-wrap gap-2">
-                <span class="badge badge-info mr-2">{{ ucfirst(str_replace('_', ' ', $homework->homework_type)) }}</span>
+                <span class="badge badge-info mr-2">{{ $homework->homework_type === 'homework' ? __('Lab Report') : ($homework->homework_type === 'daily_diary' ? __('Practical Log') : __('Assignment')) }}</span>
                 <span class="badge badge-light border mr-2">{{ $homework->my_class->name ?? '-' }} {{ $homework->section ? '(' . $homework->section->name . ')' : '' }}</span>
                 <span class="badge badge-light border mr-2">{{ $homework->subject->name ?? __('General') }}</span>
                 <span class="badge badge-primary mr-2">{{ __('Max Marks') }}: {{ $homework->max_marks }}</span>

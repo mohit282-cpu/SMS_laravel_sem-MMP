@@ -58,10 +58,10 @@
                         <ul class="nav nav-group-sub" data-submenu-title="{{ __('Manage Academics') }}">
 
                         {{--Timetables--}}
-                            <li class="nav-item"><a href="{{ route('tt.index') }}" class="nav-link {{ in_array(Route::currentRouteName(), ['tt.index']) ? 'active' : '' }}">{{ __('Timetables') }}</a></li>
-                            <li class="nav-item"><a href="{{ route('homework.index') }}" class="nav-link {{ Route::is('homework.*') ? 'active' : '' }}">{{ __('Homework & Daily Diary') }}</a></li>
+                            <li class="nav-item"><a href="{{ route('tt.index') }}" class="nav-link {{ in_array(Route::currentRouteName(), ['tt.index']) ? 'active' : '' }}">{{ __('Semester Routines') }}</a></li>
+                            <li class="nav-item"><a href="{{ route('homework.index') }}" class="nav-link {{ Route::is('homework.*') ? 'active' : '' }}">{{ __('Assignments & Lab Reports') }}</a></li>
                             @if(Qs::userIsTeamSAT())
-                                <li class="nav-item"><a href="{{ route('lesson_plans.index') }}" class="nav-link {{ Route::is('lesson_plans.*') ? 'active' : '' }}">{{ __('Lesson Plans & Diary') }}</a></li>
+                                <li class="nav-item"><a href="{{ route('lesson_plans.index') }}" class="nav-link {{ Route::is('lesson_plans.*') ? 'active' : '' }}">{{ __('Syllabus & Lesson Plans') }}</a></li>
                             @endif
                             <li class="nav-item"><a href="{{ route('elearning.classes') }}" class="nav-link {{ Route::is('elearning.classes*') ? 'active' : '' }}">{{ __('Online Classes') }}</a></li>
                             <li class="nav-item"><a href="{{ route('elearning.quizzes') }}" class="nav-link {{ Route::is('elearning.quizzes*') ? 'active' : '' }}">{{ __('Online Quizzes') }}</a></li>
@@ -79,7 +79,7 @@
                         <ul class="nav nav-group-sub" data-submenu-title="{{ __('Fees & Payments') }}">
                             <li class="nav-item"><a href="{{ route('payments.manage') }}" class="nav-link {{ in_array(Route::currentRouteName(), ['payments.manage', 'payments.invoice', 'payments.receipts']) ? 'active' : '' }}">{{ __('Collect Student Fees') }}</a></li>
                             <li class="nav-item"><a href="{{ route('payments.semester_billing') }}" class="nav-link {{ Route::is('payments.semester_billing') ? 'active' : '' }}">{{ __('Semester Fee Billing') }}</a></li>
-                            <li class="nav-item"><a href="{{ route('payments.monthly_billing') }}" class="nav-link {{ Route::is('payments.monthly_billing') ? 'active' : '' }}">{{ __('Monthly Billing (BS)') }}</a></li>
+                            <li class="nav-item"><a href="{{ route('payments.monthly_billing') }}" class="nav-link {{ Route::is('payments.monthly_billing') ? 'active' : '' }}">{{ __('Installment / Monthly Dues') }}</a></li>
                             <li class="nav-item"><a href="{{ route('payments.index') }}" class="nav-link {{ in_array(Route::currentRouteName(), ['payments.index', 'payments.edit', 'payments.show']) ? 'active' : '' }}">{{ __('Fee Structures') }}</a></li>
                             <li class="nav-item"><a href="{{ route('payments.create') }}" class="nav-link {{ Route::is('payments.create') ? 'active' : '' }}">{{ __('Create Fee / Payment') }}</a></li>
                             <li class="nav-item"><a href="{{ route('payments.reports') }}" class="nav-link {{ Route::is('payments.reports') ? 'active' : '' }}">{{ __('Fee Reports (BS)') }}</a></li>
@@ -138,21 +138,21 @@
                         <a href="{{ route('users.index') }}" class="nav-link {{ in_array(Route::currentRouteName(), ['users.index', 'users.show', 'users.edit']) ? 'active' : '' }}"><i class="icon-users4"></i> <span> {{ __('Users') }}</span></a>
                     </li>
 
-                    {{--Manage Parents--}}
+                    {{--Manage Guardians--}}
                     <li class="nav-item">
-                        <a href="{{ route('parents.index') }}" class="nav-link {{ in_array(Route::currentRouteName(), ['parents.index', 'parents.show']) ? 'active' : '' }}"><i class="icon-user-tie"></i> <span> {{ __('Parents') }}</span></a>
+                        <a href="{{ route('parents.index') }}" class="nav-link {{ in_array(Route::currentRouteName(), ['parents.index', 'parents.show']) ? 'active' : '' }}"><i class="icon-user-tie"></i> <span> {{ __('Guardians') }}</span></a>
                     </li>
 
                     {{--College Academic Setup--}}
-                    <li class="sms-sidebar-section-label">{{ __('College & Semester Setup') }}</li>
+                    <li class="sms-sidebar-section-label">{{ __('CTEVT Diploma Setup') }}</li>
                     <li class="nav-item">
-                        <a href="{{ route('programs.index') }}" class="nav-link {{ Route::is('programs.*') ? 'active' : '' }}"><i class="icon-graduation2"></i> <span> {{ __('Programs & Degrees') }}</span></a>
+                        <a href="{{ route('programs.index') }}" class="nav-link {{ Route::is('programs.*') ? 'active' : '' }}"><i class="icon-graduation2"></i> <span> {{ __('Diploma Programs') }}</span></a>
                     </li>
                     <li class="nav-item">
                         <a href="{{ route('departments.index') }}" class="nav-link {{ Route::is('departments.*') ? 'active' : '' }}"><i class="icon-office"></i> <span> {{ __('Departments & HODs') }}</span></a>
                     </li>
                     <li class="nav-item">
-                        <a href="{{ route('classes.index') }}" class="nav-link {{ in_array(Route::currentRouteName(), ['classes.index','classes.edit']) ? 'active' : '' }}"><i class="icon-windows2"></i> <span> {{ __('Semesters & Classes') }}</span></a>
+                        <a href="{{ route('classes.index') }}" class="nav-link {{ in_array(Route::currentRouteName(), ['classes.index','classes.edit']) ? 'active' : '' }}"><i class="icon-windows2"></i> <span> {{ __('Semesters (I – VI)') }}</span></a>
                     </li>
 
                     {{--Manage Dorms--}}
@@ -281,13 +281,13 @@
                         <a href="#" class="nav-link"><i class="icon-user-check"></i> <span>{{ __('Attendance') }}</span></a>
                         <ul class="nav nav-group-sub" data-submenu-title="{{ __('Attendance') }}">
                             <li class="nav-item">
-                                <a href="{{ route('attendance.index') }}" class="nav-link {{ Route::is('attendance.index') ? 'active' : '' }}">{{ __('Daily Student Attendance') }}</a>
+                                <a href="{{ route('attendance.index') }}" class="nav-link {{ Route::is('attendance.index') ? 'active' : '' }}">{{ __('Lecture & Lab Attendance') }}</a>
                             </li>
                             <li class="nav-item">
                                 <a href="{{ route('attendance.monthly') }}" class="nav-link {{ Route::is('attendance.monthly') ? 'active' : '' }}">{{ __('Monthly Attendance Sheet') }}</a>
                             </li>
                             <li class="nav-item">
-                                <a href="{{ route('attendance.class_report') }}" class="nav-link {{ Route::is('attendance.class_report') ? 'active' : '' }}">{{ __('Class Comparison Report') }}</a>
+                                <a href="{{ route('attendance.class_report') }}" class="nav-link {{ Route::is('attendance.class_report') ? 'active' : '' }}">{{ __('Semester Attendance Report') }}</a>
                             </li>
                             @if(Qs::userIsTeamSA())
                                 <li class="nav-item">
@@ -333,7 +333,7 @@
                     <ul class="nav nav-group-sub" data-submenu-title="{{ __('Care & Documents') }}">
                         <li class="nav-item"><a href="{{ route('leaves.index') }}" class="nav-link {{ Route::is('leaves.*') ? 'active' : '' }}">{{ __('Leave Applications') }}</a></li>
                         @if(Qs::userIsTeamSAT() || Qs::userIsStudent() || Qs::userIsParent())
-                        <li class="nav-item"><a href="{{ route('wellness.index') }}" class="nav-link {{ Route::is('wellness.*') ? 'active' : '' }}">{{ __('Wellness, ECA & Merit') }}</a></li>
+                        <li class="nav-item"><a href="{{ route('wellness.index') }}" class="nav-link {{ Route::is('wellness.*') ? 'active' : '' }}">{{ __('Student Welfare & ECA') }}</a></li>
                         @endif
                         @if(Qs::userIsTeamSA() || Qs::userIsStudent() || Qs::userIsParent())
                         <li class="nav-item"><a href="{{ route('certificates.index') }}" class="nav-link {{ Route::is('certificates.*') ? 'active' : '' }}">{{ __('Certificates & Vault') }}</a></li>
@@ -353,7 +353,7 @@
                             <li class="nav-item"><a href="{{ route('accounting.index') }}" class="nav-link {{ Route::is('accounting.*') ? 'active' : '' }}">{{ __('Accounting & Day Book') }}</a></li>
                             <li class="nav-item"><a href="{{ route('payroll.index') }}" class="nav-link {{ Route::is('payroll.*') ? 'active' : '' }}">{{ __('HR & Payroll') }}</a></li>
                             <li class="nav-item"><a href="{{ route('inventory.index') }}" class="nav-link {{ Route::is('inventory.*') ? 'active' : '' }}">{{ __('Inventory & Stock') }}</a></li>
-                            <li class="nav-item"><a href="{{ route('nepal_emis.index') }}" class="nav-link {{ Route::is('nepal_emis.*') ? 'active' : '' }}">{{ __('College Profile & Curriculum') }}</a></li>
+                            <li class="nav-item"><a href="{{ route('nepal_emis.index') }}" class="nav-link {{ Route::is('nepal_emis.*') ? 'active' : '' }}">{{ __('CTEVT & College Profile') }}</a></li>
                         </ul>
                     </li>
                 @endif
@@ -363,8 +363,8 @@
                     <a href="#" class="nav-link"><i class="icon-bus"></i> <span>{{ __('Campus Operations') }}</span></a>
                     <ul class="nav nav-group-sub" data-submenu-title="{{ __('Campus Operations') }}">
                         @if(Qs::userIsTeamSA() || Qs::userIsAccountant() || Qs::userIsStudent() || Qs::userIsParent())
-                        <li class="nav-item"><a href="{{ route('transport.index') }}" class="nav-link {{ Route::is('transport.*') ? 'active' : '' }}">{{ __('Transport & Bus') }}</a></li>
-                        <li class="nav-item"><a href="{{ route('hostel_canteen.index') }}" class="nav-link {{ Route::is('hostel_canteen.*') ? 'active' : '' }}">{{ __('Hostel & Lunch') }}</a></li>
+                        <li class="nav-item"><a href="{{ route('transport.index') }}" class="nav-link {{ Route::is('transport.*') ? 'active' : '' }}">{{ __('Campus Transport') }}</a></li>
+                        <li class="nav-item"><a href="{{ route('hostel_canteen.index') }}" class="nav-link {{ Route::is('hostel_canteen.*') ? 'active' : '' }}">{{ __('Hostel & Canteen') }}</a></li>
                         @endif
                         @if(Qs::userIsTeamSA() || Qs::userIsAccountant())
                             <li class="nav-item"><a href="{{ route('visitors.index') }}" class="nav-link {{ Route::is('visitors.*') ? 'active' : '' }}">{{ __('Visitor Register') }}</a></li>

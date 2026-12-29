@@ -20,20 +20,20 @@
         <div class="container">
             <div class="hero-content">
                 <div class="hero-badge-pill">
-                    Institutional profile &amp; academic pamphlet
+                    CTEVT Constituent Technical College &bull; MTU
                 </div>
                 <h1 class="hero-h1" style="font-size: 2.85rem;">
                     About {{ $schoolName }}
                 </h1>
                 <p class="hero-body-text prose-constrained" style="font-size: 1.15rem; margin-bottom: 2rem;">
-                    Three decades of unwavering commitment to intellectual curiosity, moral discipline, and STEM academic leadership in Koshi Province, Nepal.
+                    Developing skilled engineering technicians and diploma graduates through practice-school workshops, CTEVT curricula, and industrial training in Koshi Province, Nepal.
                 </p>
                 <div class="hero-cta-group">
                     <button type="button" onclick="openPamphletModal()" class="btn btn-gold">
-                        <x-icon name="image" size="16" /> View official school pamphlet
+                        <x-icon name="image" size="16" /> View official campus prospectus
                     </button>
                     <a href="{{ route('landing.contact') }}" class="btn btn-primary">
-                        Contact admissions office
+                        Admissions &amp; programs inquiry
                     </a>
                 </div>
             </div>
@@ -46,28 +46,28 @@
             <div style="align-items: center;" class="admin-dashboard-grid">
                 <div class="scroll-anim" data-anim="left">
                     <span class="section-tag">Established {{ $estYear }}</span>
-                    <h2 class="section-h2">A Legacy of Academic Leadership</h2>
+                    <h2 class="section-h2">A Legacy of Technical &amp; Engineering Education</h2>
                     <p style="font-size: 1.05rem; color: var(--text-body); line-height: 1.7; margin-bottom: 1.25rem;">
-                        Founded in {{ $estYear }}, {{ $schoolName }} was established with a singular mandate: to provide accessible, high-caliber academic education coupled with practical STEM technology skills in Koshi Province.
+                        Founded in {{ $estYear }}, {{ $schoolName }} is a premier constituent technical college of Manmohan Technical University (MTU) located in Budhiganga-4, Hathimuda, Morang, Koshi Province.
                     </p>
                     <p style="font-size: 1rem; color: var(--text-body); line-height: 1.7; margin-bottom: 1.75rem;">
-                        Fully approved by the Ministry of Education and affiliated with the National Examination Board (NEB), Nepal, our campus nurtures {{ $statStudents }} students across Pre-Primary, Primary, Lower Secondary, Secondary (SEE), and Senior Secondary (10+2 Science, Management, Humanities) levels.
+                        Affiliated with the Council for Technical Education and Vocational Training (CTEVT), Nepal, our campus trains {{ $statStudents }} diploma scholars across 3-year / 6-semester engineering programs in Information Technology, Civil, Electrical, Mechanical, and Electronics Engineering, alongside On-the-Job Training (OJT) and skill development programs.
                     </p>
 
                     <div class="admin-grid-2col">
                         <div style="background-color: #EAF0F5; padding: 1.25rem; border-radius: var(--radius-md); border-left: 4px solid #1A3D63;">
-                            <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--primary-navy);">NEB Affiliated</h3>
-                            <p style="font-size: 0.875rem; color: var(--text-body); margin-bottom: 0;">Recognized for strong board exam pass rates and distinction achievements.</p>
+                            <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--primary-navy);">CTEVT Affiliated</h3>
+                            <p style="font-size: 0.875rem; color: var(--text-body); margin-bottom: 0;">Government-recognized 3-year / 6-semester Diploma in Engineering programs with continuous assessment.</p>
                         </div>
                         <div style="background-color: #EAF0F5; padding: 1.25rem; border-radius: var(--radius-md); border-left: 4px solid #4A7FA7;">
-                            <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--primary-navy);">STEM Integrated</h3>
-                            <p style="font-size: 0.875rem; color: var(--text-body); margin-bottom: 0;">Hands-on robotics, computer science, and laboratory experimentation.</p>
+                            <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--primary-navy);">MTU Constituent College</h3>
+                            <p style="font-size: 0.875rem; color: var(--text-body); margin-bottom: 0;">Practice-school laboratories, industrial workshops, and Morang-Sunsari corridor OJT placements.</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="scroll-anim" data-anim="right">
-                    <img src="{{ asset('landing_assets/images/facilities/robotics_lab.jpg') }}" alt="{{ $schoolName }} Robotics &amp; STEM Lab" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); border: 1px solid var(--border-subtle); width: 100%;">
+                    <img src="{{ asset('landing_assets/uploads/mmp_dept_civil.jpg') }}" alt="{{ $schoolName }} Engineering Workshops &amp; Labs" loading="lazy" decoding="async" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); border: 1px solid var(--border-subtle); width: 100%; aspect-ratio: 16 / 10; object-fit: cover;">
                 </div>
             </div>
         </div>
@@ -88,7 +88,7 @@
                             <x-icon name="eye" size="22" />
                         </div>
                         <h3>Our Vision</h3>
-                        <p style="margin-bottom: 0;">To be Koshi Province's benchmark secondary institution, celebrated for empowering ethical global leaders, innovators, and disciplined citizens.</p>
+                        <p style="margin-bottom: 0;">To be Nepal's benchmark polytechnic institute producing competent, ethical, and self-reliant engineering technicians for national and global industry.</p>
                     </div>
                 </div>
 
@@ -98,7 +98,7 @@
                             <x-icon name="file-text" size="22" />
                         </div>
                         <h3>Our Mission</h3>
-                        <p style="margin-bottom: 0;">To provide student-centric education combining rigorous academic standards, modern STEM technology, sportsmanship, and civic integrity.</p>
+                        <p style="margin-bottom: 0;">To deliver CTEVT-affiliated semester-system technical education integrating rigorous engineering theory, hands-on workshops, and industrial OJT.</p>
                     </div>
                 </div>
 
@@ -108,7 +108,7 @@
                             <x-icon name="shield-check" size="22" />
                         </div>
                         <h3>Core Values</h3>
-                        <p style="margin-bottom: 0;">Integrity, Excellence, Inclusivity, Environmental Responsibility, and Lifelong Intellectual Curiosity.</p>
+                        <p style="margin-bottom: 0;">Technical Competency, Integrity, Industrial Safety, Inclusive Scholarships, and Lifelong Innovation.</p>
                     </div>
                 </div>
             </div>
@@ -161,14 +161,14 @@
         </div>
     </section>
 
-    <!-- School Pamphlet Lightbox Modal -->
+    <!-- Campus Prospectus Lightbox Modal -->
     <div id="pamphletBackdrop" class="modal-backdrop" onclick="closePamphletModal()"></div>
     <div id="pamphletModal" class="modal-window" role="dialog" aria-modal="true" aria-labelledby="pamphletModalTitle" style="max-width: 860px; max-height: 90vh; overflow-y: auto; text-align: center;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; gap: 1rem;">
             <h3 id="pamphletModalTitle" style="font-size: 1.2rem; font-weight: 800; color: var(--primary-navy); margin: 0; text-align: left;">{{ $schoolName }} — Official Prospectus</h3>
             <button type="button" onclick="closePamphletModal()" aria-label="Close modal" style="background: none; border: none; font-size: 1.5rem; line-height: 1; cursor: pointer; color: var(--text-muted); padding: 0.25rem 0.5rem;">&times;</button>
         </div>
-        <img src="{{ $pamphletUrl }}" alt="Official School Pamphlet" style="width: 100%; height: auto; border-radius: var(--radius-md); box-shadow: var(--shadow-lg);">
+        <img src="{{ $pamphletUrl }}" alt="Official Campus Prospectus" style="width: 100%; height: auto; border-radius: var(--radius-md); box-shadow: var(--shadow-lg);">
     </div>
 @endsection
 
