@@ -42,4 +42,9 @@ return [
         'vapid_subject' => env('VAPID_SUBJECT', env('MAIL_FROM_ADDRESS') ? 'mailto:' . env('MAIL_FROM_ADDRESS') : (env('APP_URL') ?: 'http://localhost')),
     ],
 
+    'circuit_breaker' => [
+        'failure_threshold' => (int) env('CIRCUIT_BREAKER_THRESHOLD', 5),
+        'recovery_seconds' => (int) env('CIRCUIT_BREAKER_RECOVERY', 60),
+    ],
+
 ];

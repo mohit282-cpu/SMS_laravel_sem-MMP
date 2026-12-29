@@ -38,6 +38,7 @@
     <link rel="stylesheet" href="{{ asset('assets/vendor/lucide/font/lucide.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/lucide-icons.css') }}?v={{ @filemtime(public_path('assets/css/lucide-icons.css')) }}">
     <link rel="stylesheet" href="{{ asset('landing_assets/css/style.css') }}?v={{ @filemtime(public_path('landing_assets/css/style.css')) }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/ux-polish.css') }}?v={{ @filemtime(public_path('assets/css/ux-polish.css')) }}">
     @yield('extra_css')
 </head>
 <body>
@@ -216,6 +217,7 @@
         <div id="modalBody" class="modal-body"></div>
     </div>
 
+    <script src="{{ asset('assets/js/ux-helpers.js') }}?v={{ @filemtime(public_path('assets/js/ux-helpers.js')) }}" defer></script>
     <script src="{{ asset('assets/js/liquid_glass.js') }}?v={{ @filemtime(public_path('assets/js/liquid_glass.js')) }}"></script>
     <script src="{{ asset('landing_assets/js/main.js') }}"></script>
     @stack('scripts')

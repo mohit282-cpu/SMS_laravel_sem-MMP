@@ -114,7 +114,7 @@
                             @if($imgCount > 1)
                                 <span class="multi-photo-badge"><x-icon name="camera" size="13" /> {{ $imgCount }} Photos</span>
                             @endif
-                            <img src="{{ $firstImgUrl }}" alt="{{ $ev->title }}">
+                            <img src="{{ $firstImgUrl }}" alt="{{ $ev->title }}" loading="lazy" decoding="async" width="480" height="280" style="width: 100%; height: 100%; object-fit: cover;">
                         </div>
                         <div class="event-body">
                             <div class="event-date"><x-icon name="calendar" size="14" /> {{ $ev->event_date_bs }} B.S.</div>
@@ -123,6 +123,12 @@
                         </div>
                     </div>
                 @endforeach
+            </div>
+
+            <div id="eventsEmptyState" class="sms-empty-state" style="display: none; margin-top: 1.5rem;">
+                <h3>No matching events found</h3>
+                <p>Try a different keyword, or clear your search filter to browse all campus happenings and notices.</p>
+                <button type="button" class="btn btn-outline btn-sm" onclick="const inp=document.getElementById('eventSearchInput'); if(inp){inp.value=''; inp.dispatchEvent(new Event('input')); inp.focus();}">Clear search</button>
             </div>
 
             @if(method_exists($events, 'links') && $events->hasPages())
@@ -179,7 +185,7 @@
                         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1rem;">
                             @foreach($campusPhotos as $pIdx => $photo)
                                 <div onclick="openModal('Campus Photo — {{ $photo['group'] }}', '<img src=\'{{ asset($photo['src']) }}\' alt=\'MMP Campus Photo\' style=\'width:100%;max-height:70vh;object-fit:contain;border-radius:8px;\'>')" style="cursor: pointer; background: var(--surface-white); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm);">
-                                    <img src="{{ asset($photo['src']) }}" alt="MMP {{ $photo['group'] }} Photo {{ $pIdx + 1 }}" loading="lazy" style="width: 100%; height: 155px; object-fit: cover; display: block;">
+                                    <img src="{{ asset($photo['src']) }}" alt="MMP {{ $photo['group'] }} Photo {{ $pIdx + 1 }}" loading="lazy" decoding="async" width="320" height="240" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block;">
                                     <div style="padding: 0.45rem 0.65rem; font-size: 0.75rem; font-weight: 600; color: var(--text-muted);">{{ $photo['group'] }}</div>
                                 </div>
                             @endforeach
@@ -238,5 +244,32 @@
             thumbEl.classList.add('active');
         }
     }
+
+    (function () {
+        const searchInput = document.getElementById('eventSearchInput');
+        const emptyState = document.getElementById('eventsEmptyState');
+        if (!searchInput) return;
+
+        const runFilter = function () {
+            const q = searchInput.value.trim().toLowerCase();
+            const cards = document.querySelectorAll('.event-card-item');
+            let visible = 0;
+            cards.forEach(function (card) {
+                const hay = (card.textContent + ' ' + (card.getAttribute('data-category') || '')).toLowerCase();
+                const show = !q || hay.indexOf(q) !== -1;
+                card.style.display = show ? '' : 'none';
+                if (show) visible++;
+            });
+            if (emptyState) {
+                emptyState.style.display = (cards.length > 0 && visible === 0) ? 'block' : 'none';
+            }
+        };
+
+        const debounced = typeof window.smsDebounce === 'function'
+            ? window.smsDebounce(runFilter, 300)
+            : runFilter;
+
+        searchInput.addEventListener('input', debounced);
+    })();
 </script>
 @endpush

@@ -22,6 +22,7 @@ class Kernel extends HttpKernel
         \App\Http\Middleware\TrimStrings::class,
         \Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull::class,
         \App\Http\Middleware\SecurityHeaders::class,
+        \App\Http\Middleware\RequestObservability::class,
     ];
 
     /**
@@ -74,5 +75,6 @@ class Kernel extends HttpKernel
         'examIsLocked' => \App\Http\Middleware\Custom\ExamIsLocked::class,
         'my_parent' => \App\Http\Middleware\Custom\MyParent::class,
         'no_store' => \App\Http\Middleware\NoStorePrivateResponses::class,
+        'idempotency' => \App\Http\Middleware\EnforceIdempotencyKey::class,
     ];
 }

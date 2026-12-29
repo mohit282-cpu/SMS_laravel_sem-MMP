@@ -214,6 +214,35 @@ class HealthCheckController extends Controller
     }
 
     /**
+     * Restricted Latency Percentiles Endpoint (p50/p95/p99 & error rates).
+     */
+    public function metrics(Request $request): JsonResponse
+    {
+        if (!$this->isDiagnosticAuthorized($request)) {
+            return response()->json([
+                'error' => 'Unauthorized metrics access',
+            ], 403)->header('Cache-Control', 'no-cache, no-store, must-revalidate');
+        }
+
+        $groups = app(\App\Services\LatencyMetricsService::class)->snapshot();
+        $hasAlert = false;
+        foreach ($groups as $g) {
+            if (!empty($g['p95_alert'])) {
+                $hasAlert = true;
+                break;
+            }
+        }
+
+        return response()->json([
+            'status' => $hasAlert ? 'degraded' : 'ok',
+            'p95_alert_threshold_ms' => (float) config('app.p95_alert_ms', 800),
+            'has_p95_alert' => $hasAlert,
+            'groups' => $groups,
+            'timestamp' => now()->toIso8601String(),
+        ], 200)->header('Cache-Control', 'no-cache, no-store, must-revalidate');
+    }
+
+    /**
      * Internal Database Connectivity Checker.
      */
     protected function checkDatabase(): bool

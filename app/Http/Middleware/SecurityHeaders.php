@@ -43,6 +43,11 @@ class SecurityHeaders
             $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
         }
 
+        $cspReportOnly = config('app.csp_report_only');
+        if (!empty($cspReportOnly) && !$response->headers->has('Content-Security-Policy-Report-Only')) {
+            $response->headers->set('Content-Security-Policy-Report-Only', (string) $cspReportOnly);
+        }
+
         return $response;
     }
 }

@@ -1,0 +1,231 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Http\Middleware\EnforceIdempotencyKey;
+use App\Models\Setting;
+use App\Services\CacheService;
+use App\Services\CircuitBreaker;
+use App\Services\ImageOptimizationService;
+use App\Services\LatencyMetricsService;
+use App\Services\TracingService;
+use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Config;
+use Tests\TestCase;
+
+class ProductionArchitectureTest extends TestCase
+{
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Cache::flush();
+    }
+
+    public function test_cache_service_caches_and_invalidates_settings(): void
+    {
+        $cache = app(CacheService::class);
+
+        $original = Setting::where('type', 'system_title')->value('description');
+        try {
+            Setting::updateOrCreate(['type' => 'system_title'], ['description' => 'CACHE_TEST_A']);
+            $mapA = $cache->getSettingsMap();
+            $this->assertSame('CACHE_TEST_A', $mapA['system_title'] ?? null);
+
+            // Mutating via Eloquent must invalidate the cache automatically
+            Setting::updateOrCreate(['type' => 'system_title'], ['description' => 'CACHE_TEST_B']);
+            $mapB = $cache->getSettingsMap();
+            $this->assertSame('CACHE_TEST_B', $mapB['system_title'] ?? null);
+        } finally {
+            if ($original !== null) {
+                Setting::updateOrCreate(['type' => 'system_title'], ['description' => $original]);
+            }
+        }
+    }
+
+    public function test_nepal_location_api_returns_bounded_pagination_meta(): void
+    {
+        $response = $this->getJson('/api/provinces?page=1&per_page=9999');
+
+        $response->assertStatus(200)
+            ->assertJsonStructure([
+                'data',
+                'meta' => ['current_page', 'per_page', 'total', 'last_page', 'has_more'],
+            ]);
+
+        $this->assertSame(1, $response->json('meta.current_page'));
+        $this->assertSame(200, $response->json('meta.per_page'));
+    }
+
+    public function test_hashing_and_session_security_configs(): void
+    {
+        $this->assertContains(config('hashing.driver'), ['argon2id', 'bcrypt']);
+        $this->assertGreaterThanOrEqual(1024, (int) config('hashing.argon.memory'));
+        $this->assertTrue((bool) config('session.http_only'));
+        $this->assertContains(config('session.same_site'), ['lax', 'strict']);
+    }
+
+    public function test_observability_headers_and_ready_alias(): void
+    {
+        $response = $this->get('/ready');
+        $response->assertStatus(200)
+            ->assertJson(['status' => 'ready']);
+
+        $this->assertNotEmpty($response->headers->get('X-Request-Id'));
+        $this->assertMatchesRegularExpression(
+            '/^00-[0-9a-f]{32}-[0-9a-f]{16}-01$/',
+            (string) $response->headers->get('traceparent')
+        );
+        $this->assertStringContainsString('app;dur=', (string) $response->headers->get('Server-Timing'));
+    }
+
+    public function test_metrics_endpoint_requires_auth_and_reports_percentiles(): void
+    {
+        Config::set('app.health_key', 'test-secret-key-123');
+
+        $this->get('/health/metrics')->assertStatus(403);
+
+        $metrics = app(LatencyMetricsService::class);
+        $metrics->record('landing', 12.5, 200);
+        $metrics->record('landing', 48.0, 200);
+        $metrics->record('landing', 120.2, 500);
+
+        $response = $this->withHeaders(['X-Health-Key' => 'test-secret-key-123'])
+            ->get('/health/metrics');
+
+        $response->assertStatus(200)
+            ->assertJsonStructure([
+                'status',
+                'p95_alert_threshold_ms',
+                'has_p95_alert',
+                'groups' => [
+                    'landing' => ['requests', 'errors_5xx', 'error_rate', 'p50_ms', 'p95_ms', 'p99_ms', 'max_ms', 'p95_alert'],
+                ],
+                'timestamp',
+            ]);
+
+        $this->assertSame(3, $response->json('groups.landing.requests'));
+        $this->assertSame(1, $response->json('groups.landing.errors_5xx'));
+    }
+
+    public function test_tracing_service_propagates_w3c_traceparent(): void
+    {
+        $tracing = app(TracingService::class);
+        $traceId = '4bf92f3577b34da6a3ce929d0e0e4736';
+        $parentId = '00f067aa0ba902b7';
+        $tracing->startRequestContext("00-{$traceId}-{$parentId}-01", 'req_custom_12345');
+
+        $this->assertSame($traceId, $tracing->getTraceId());
+        $this->assertSame('req_custom_12345', $tracing->getRequestId());
+
+        $out = $tracing->span('cache.lookup', fn () => 'hit', ['cache.key' => 'settings']);
+        $this->assertSame('hit', $out);
+        $spans = $tracing->getSpans();
+        $this->assertCount(1, $spans);
+        $this->assertSame('cache.lookup', $spans[0]['name']);
+        $this->assertSame('OK', $spans[0]['status']);
+    }
+
+    public function test_circuit_breaker_opens_fast_fails_and_recovers(): void
+    {
+        $cb = new CircuitBreaker(2, 1);
+        $cb->reset('sms_gateway');
+
+        $this->assertSame(CircuitBreaker::STATE_CLOSED, $cb->getState('sms_gateway'));
+
+        // Two consecutive failures should trip the circuit open
+        $r1 = $cb->call('sms_gateway', function () {
+            throw new \RuntimeException('timeout');
+        }, fn () => 'fallback-1');
+        $r2 = $cb->call('sms_gateway', function () {
+            throw new \RuntimeException('timeout');
+        }, fn () => 'fallback-2');
+
+        $this->assertSame('fallback-1', $r1);
+        $this->assertSame('fallback-2', $r2);
+        $this->assertSame(CircuitBreaker::STATE_OPEN, $cb->getState('sms_gateway'));
+
+        // Open circuit fast-fails without executing operation
+        $executed = false;
+        $r3 = $cb->call('sms_gateway', function () use (&$executed) {
+            $executed = true;
+            return 'live';
+        }, fn () => 'fast-fail');
+
+        $this->assertFalse($executed);
+        $this->assertSame('fast-fail', $r3);
+
+        // Reset restores normal flow
+        $cb->reset('sms_gateway');
+        $this->assertSame('live', $cb->call('sms_gateway', fn () => 'live'));
+    }
+
+    public function test_idempotency_middleware_replays_and_rejects_mismatched_payload(): void
+    {
+        $middleware = new EnforceIdempotencyKey();
+        $calls = 0;
+
+        $makeRequest = function (string $key, string $body): Request {
+            $req = Request::create('/api/payments/charge', 'POST', [], [], [], [
+                'HTTP_IDEMPOTENCY_KEY' => $key,
+                'CONTENT_TYPE' => 'application/json',
+            ], $body);
+            return $req;
+        };
+
+        $handler = function () use (&$calls) {
+            $calls++;
+            return response()->json(['charge_id' => 'ch_' . $calls], 201);
+        };
+
+        $first = $middleware->handle($makeRequest('idem-001', '{"amount":500}'), $handler, 'required');
+        $this->assertSame(201, $first->getStatusCode());
+        $this->assertSame(1, $calls);
+
+        // Replay with identical key and payload must not execute handler again
+        $replay = $middleware->handle($makeRequest('idem-001', '{"amount":500}'), $handler, 'required');
+        $this->assertSame(201, $replay->getStatusCode());
+        $this->assertSame('true', $replay->headers->get('X-Idempotent-Replay'));
+        $this->assertSame(1, $calls);
+
+        // Same key with different payload must return 422
+        $conflict = $middleware->handle($makeRequest('idem-001', '{"amount":999}'), $handler, 'required');
+        $this->assertSame(422, $conflict->getStatusCode());
+
+        // Missing header in required mode must return 400
+        $missing = $middleware->handle(Request::create('/api/payments/charge', 'POST'), $handler, 'required');
+        $this->assertSame(400, $missing->getStatusCode());
+    }
+
+    public function test_image_optimization_service_handles_upload_gracefully(): void
+    {
+        $service = app(ImageOptimizationService::class);
+        $tempDir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'sms_img_opt_' . uniqid();
+        @mkdir($tempDir, 0755, true);
+
+        // Minimal 1x1 PNG bytes (no GD dependency needed to create test fixture)
+        $pngBytes = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==');
+        $tmpFile = $tempDir . DIRECTORY_SEPARATOR . 'sample.png';
+        file_put_contents($tmpFile, $pngBytes);
+
+        try {
+            $uploaded = new UploadedFile($tmpFile, 'sample.png', 'image/png', null, true);
+            $result = $service->storeOptimized($uploaded, $tempDir, 'hero_test');
+
+            $this->assertFileExists($result['path']);
+            if ($service->supportsWebp()) {
+                $this->assertTrue($result['converted']);
+                $this->assertSame('webp', $result['format']);
+            } else {
+                $this->assertFalse($result['converted']);
+                $this->assertSame('png', $result['format']);
+            }
+        } finally {
+            foreach (glob($tempDir . DIRECTORY_SEPARATOR . '*') ?: [] as $f) {
+                @unlink($f);
+            }
+            @rmdir($tempDir);
+        }
+    }
+}

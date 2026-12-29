@@ -84,27 +84,47 @@ class HomeController extends Controller
                 ->get();
 
             $session = Qs::getCurrentSession();
+            $childUserIds = $children->pluck('user_id')->filter()->values()->all();
+            $childRecordIds = $children->pluck('id')->filter()->values()->all();
 
-            foreach ($children as $ch) {
-                // Outstanding fee balance for current session
-                $ch->outstanding_fees = (float) \App\Models\PaymentRecord::where('student_id', $ch->user_id)
+            // Batched aggregates eliminate 3N per-child queries
+            $outstandingByStudent = !empty($childUserIds)
+                ? \App\Models\PaymentRecord::whereIn('student_id', $childUserIds)
                     ->where('year', $session)
                     ->where('paid', 0)
-                    ->sum('balance');
+                    ->selectRaw('student_id, COALESCE(SUM(balance), 0) AS total_balance')
+                    ->groupBy('student_id')
+                    ->pluck('total_balance', 'student_id')
+                : collect();
 
-                // Attendance summary
-                $attRecords = \App\Models\StudentAttendance::where('student_record_id', $ch->id)->get();
-                $totalAtt = $attRecords->count();
-                $presentAtt = $attRecords->whereIn('status', ['present', 'late'])->count();
+            $attendanceByStudent = !empty($childRecordIds)
+                ? \App\Models\StudentAttendance::whereIn('student_record_id', $childRecordIds)
+                    ->selectRaw("student_record_id, COUNT(*) AS total_count, SUM(CASE WHEN status IN ('present', 'late') THEN 1 ELSE 0 END) AS present_count")
+                    ->groupBy('student_record_id')
+                    ->get()
+                    ->keyBy('student_record_id')
+                : collect();
+
+            $latestExamByStudent = !empty($childUserIds)
+                ? \App\Models\ExamRecord::whereIn('student_id', $childUserIds)
+                    ->where('year', $session)
+                    ->orderBy('id', 'desc')
+                    ->get(['student_id', 'gpa', 'grade'])
+                    ->unique('student_id')
+                    ->keyBy('student_id')
+                : collect();
+
+            foreach ($children as $ch) {
+                $ch->outstanding_fees = (float) ($outstandingByStudent[$ch->user_id] ?? 0);
+
+                $attRow = $attendanceByStudent->get($ch->id);
+                $totalAtt = $attRow ? (int) $attRow->total_count : 0;
+                $presentAtt = $attRow ? (int) $attRow->present_count : 0;
                 $ch->attendance_pct = $totalAtt > 0 ? round(($presentAtt / $totalAtt) * 100, 1) : null;
                 $ch->attendance_total = $totalAtt;
                 $ch->attendance_present = $presentAtt;
 
-                // Latest published exam result
-                $latestExamRecord = \App\Models\ExamRecord::where('student_id', $ch->user_id)
-                    ->where('year', $session)
-                    ->orderBy('id', 'desc')
-                    ->first();
+                $latestExamRecord = $latestExamByStudent->get($ch->user_id);
                 $ch->latest_gpa = $latestExamRecord ? $latestExamRecord->gpa : null;
                 $ch->latest_grade = $latestExamRecord ? $latestExamRecord->grade : null;
             }

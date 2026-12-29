@@ -29,9 +29,11 @@ Route::get('/sitemap.xml', function () {
 })->name('sitemap');
 Route::get('/locale/{lang}', 'HomeController@set_locale')->name('set_locale');
 Route::get('/health', 'HealthCheckController@check')->name('health');
+Route::get('/ready', 'HealthCheckController@readiness')->name('ready');
 Route::get('/health/liveness', 'HealthCheckController@liveness')->name('health.liveness');
 Route::get('/health/readiness', 'HealthCheckController@readiness')->name('health.readiness');
 Route::get('/health/diagnostic', 'HealthCheckController@diagnostic')->name('health.diagnostic');
+Route::get('/health/metrics', 'HealthCheckController@metrics')->name('health.metrics');
 
 /* Progressive Web App (PWA) Routes */
 Route::get('/manifest.json', 'PwaController@manifest')->name('pwa.manifest');
@@ -458,7 +460,7 @@ Route::group(['middleware' => ['auth', 'no_store']], function () {
         Route::get('get_lga/{state_id}', 'AjaxController@get_lga')->name('get_lga');
         Route::get('get_class_sections/{class_id}', 'AjaxController@get_class_sections')->name('get_class_sections');
         Route::get('get_class_subjects/{class_id}', 'AjaxController@get_class_subjects')->name('get_class_subjects');
-        Route::get('search-people', 'AjaxController@searchPeople')->name('ajax.search_people');
+        Route::get('search-people', 'AjaxController@searchPeople')->name('ajax.search_people')->middleware('throttle:search');
         Route::get('search-universal', 'AjaxController@searchUniversal')->name('ajax.search_universal')->middleware('auth');
     });
 

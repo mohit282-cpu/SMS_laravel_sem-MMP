@@ -12,17 +12,44 @@ use Illuminate\Support\Facades\Cache;
 
 class NepalLocationController extends Controller
 {
+    /**
+     * Paginate a collection with bounded default/max limits while keeping
+     * backward-compatible {data: [...], meta: {...}} JSON structure.
+     */
+    protected function paginateCollection(Request $request, $items, int $defaultPerPage = 50, int $maxPerPage = 200): JsonResponse
+    {
+        $collection = $items instanceof \Illuminate\Support\Collection ? $items : collect($items);
+        $total = $collection->count();
+        $perPage = (int) $request->query('per_page', $defaultPerPage);
+        $perPage = max(1, min($maxPerPage, $perPage));
+        $page = max(1, (int) $request->query('page', 1));
+        $lastPage = max(1, (int) ceil($total / $perPage));
+        $sliced = $collection->forPage($page, $perPage)->values();
+
+        return response()->json([
+            'data' => $sliced,
+            'meta' => [
+                'current_page' => $page,
+                'per_page' => $perPage,
+                'total' => $total,
+                'last_page' => $lastPage,
+                'has_more' => $page < $lastPage,
+            ],
+        ]);
+    }
+
     public function provinces(Request $request): JsonResponse
     {
         $q = trim((string) $request->query('q', ''));
+        $ttl = (int) config('cache.ttls.locations', 3600);
 
         if ($q === '') {
-            $items = Cache::remember('nepal_loc_provinces', 3600, function () {
+            $items = Cache::remember('nepal_loc_provinces', $ttl, function () {
                 return NepalProvince::where('is_active', true)
                     ->orderBy('id')
                     ->get(['id', 'name', 'name_ne', 'code']);
             });
-            return response()->json(['data' => $items]);
+            return $this->paginateCollection($request, $items);
         }
 
         $items = NepalProvince::where('is_active', true)
@@ -33,7 +60,7 @@ class NepalLocationController extends Controller
             ->orderBy('id')
             ->get(['id', 'name', 'name_ne', 'code']);
 
-        return response()->json(['data' => $items]);
+        return $this->paginateCollection($request, $items);
     }
 
     public function districts(Request $request): JsonResponse
@@ -136,38 +163,40 @@ class NepalLocationController extends Controller
         return response()->json(['data' => [], 'message' => __('Ward data is unavailable for this local government.')]);
     }
 
-    public function apiProvinceDistricts(int $province): JsonResponse
+    public function apiProvinceDistricts(Request $request, int $province): JsonResponse
     {
         $prov = NepalProvince::where('is_active', true)->find($province);
         if (!$prov) {
             return response()->json(['message' => __('Province not found.')], 404);
         }
 
-        $items = Cache::remember('nepal_loc_districts_p_' . $prov->id, 3600, function () use ($prov) {
+        $ttl = (int) config('cache.ttls.locations', 3600);
+        $items = Cache::remember('nepal_loc_districts_p_' . $prov->id, $ttl, function () use ($prov) {
             return NepalDistrict::where('is_active', true)
                 ->where('province_id', $prov->id)
                 ->orderBy('name')
                 ->get(['id', 'province_id', 'name', 'name_ne', 'code']);
         });
 
-        return response()->json(['data' => $items]);
+        return $this->paginateCollection($request, $items);
     }
 
-    public function apiDistrictLocalGovernments(int $district): JsonResponse
+    public function apiDistrictLocalGovernments(Request $request, int $district): JsonResponse
     {
         $dist = NepalDistrict::where('is_active', true)->find($district);
         if (!$dist) {
             return response()->json(['message' => __('District not found.')], 404);
         }
 
-        $items = Cache::remember('nepal_loc_locals_d_' . $dist->id, 3600, function () use ($dist) {
+        $ttl = (int) config('cache.ttls.locations', 3600);
+        $items = Cache::remember('nepal_loc_locals_d_' . $dist->id, $ttl, function () use ($dist) {
             return NepalLocalLevel::where('is_active', true)
                 ->where('district_id', $dist->id)
                 ->orderBy('name')
                 ->get(['id', 'district_id', 'name', 'name_ne', 'level_type', 'total_wards', 'code']);
         });
 
-        return response()->json(['data' => $items]);
+        return $this->paginateCollection($request, $items);
     }
 
     public function apiShowLocalGovernment(int $id): JsonResponse

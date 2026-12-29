@@ -368,8 +368,8 @@ class Qs
     public static function getSetting($type)
     {
         try {
-            $setting = Setting::where('type', $type)->first();
-            return $setting ? $setting->description : null;
+            $map = app(\App\Services\CacheService::class)->getSettingsMap();
+            return array_key_exists($type, $map) ? $map[$type] : null;
         } catch (\Illuminate\Database\QueryException $e) {
             // SQLSTATE 42S02: Base table or view not found (e.g. during route:list before migrations)
             if ($e->getCode() === '42S02' || str_contains($e->getMessage(), 'Base table or view not found') || str_contains($e->getMessage(), "doesn't exist")) {

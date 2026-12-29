@@ -4,12 +4,15 @@ namespace App\Repositories;
 
 
 use App\Models\Setting;
+use App\Services\CacheService;
 
 class SettingRepo
 {
     public function update($type, $desc)
     {
-        return Setting::updateOrCreate(['type' => $type], ['description' => $desc]);
+        $setting = Setting::updateOrCreate(['type' => $type], ['description' => $desc]);
+        app(CacheService::class)->forgetSettings();
+        return $setting;
     }
 
     public function getSetting($type)
@@ -19,6 +22,6 @@ class SettingRepo
 
     public function all()
     {
-        return Setting::all();
+        return app(CacheService::class)->getSettingsCollection();
     }
 }

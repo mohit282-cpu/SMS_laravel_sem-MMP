@@ -17,6 +17,9 @@
             $el.select2('destroy');
         }
 
+        var activeXhr = null;
+        var activeAbortController = null;
+
         var options = {
             width: '100%',
             placeholder: placeholder,
@@ -25,8 +28,38 @@
             ajax: {
                 url: searchUrl,
                 dataType: 'json',
-                delay: 220,
+                delay: 300,
                 cache: true,
+                transport: function (params, success, failure) {
+                    if (activeAbortController && typeof activeAbortController.abort === 'function') {
+                        activeAbortController.abort();
+                    }
+                    if (activeXhr && typeof activeXhr.abort === 'function') {
+                        activeXhr.abort();
+                    }
+
+                    activeAbortController = typeof AbortController === 'function' ? new AbortController() : null;
+                    var request = $.ajax(params);
+                    activeXhr = request;
+
+                    if (activeAbortController) {
+                        activeAbortController.signal.addEventListener('abort', function () {
+                            if (request && request.readyState !== 4 && typeof request.abort === 'function') {
+                                request.abort();
+                            }
+                        });
+                    }
+
+                    request.then(success);
+                    request.fail(function (jqXHR, textStatus, errorThrown) {
+                        if (textStatus === 'abort') {
+                            return;
+                        }
+                        failure(jqXHR, textStatus, errorThrown);
+                    });
+
+                    return request;
+                },
                 data: function (params) {
                     var payload = {
                         type: searchType,

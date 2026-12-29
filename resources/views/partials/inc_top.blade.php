@@ -46,6 +46,7 @@ body{margin:0;font-family:"IBM Plex Sans","Noto Sans Devanagari",system-ui,-appl
 <link href="{{ Qs::versionedAsset('assets/css/app.bundle.min.css') }}" rel="stylesheet" type="text/css" media="print" onload="this.media='all'">
 <link href="{{ Qs::versionedAsset('assets/css/pwa.css') }}" rel="stylesheet" type="text/css" media="print" onload="this.media='all'">
 <link href="{{ Qs::versionedAsset('assets/css/sms-design-system.css') }}" rel="stylesheet" type="text/css" media="print" onload="this.media='all'">
+<link href="{{ Qs::versionedAsset('assets/css/ux-polish.css') }}" rel="stylesheet" type="text/css" media="print" onload="this.media='all'">
 <noscript>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" type="text/css">
     <link href="{{ Qs::versionedAsset('assets/css/app.bundle.min.css') }}" rel="stylesheet" type="text/css">

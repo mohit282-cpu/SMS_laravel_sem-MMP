@@ -18,13 +18,13 @@ class LandingController extends Controller
      */
     protected function getSetting($key, $default = '')
     {
-        $setting = Setting::where('type', $key)->first();
-        return $setting ? $setting->description : $default;
+        $map = app(\App\Services\CacheService::class)->getSettingsMap();
+        return array_key_exists($key, $map) ? $map[$key] : $default;
     }
 
     protected function getCommonSettings(): array
     {
-        $allSettings = Setting::all()->pluck('description', 'type');
+        $allSettings = collect(app(\App\Services\CacheService::class)->getSettingsMap());
         $settings = $allSettings->toArray();
 
         $settings['system_name'] = $allSettings->get('system_name') ?: Qs::getSystemName();

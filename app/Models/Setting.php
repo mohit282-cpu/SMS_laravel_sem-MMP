@@ -8,6 +8,16 @@ class Setting extends Eloquent
 {
     protected $fillable = ['type', 'description'];
 
+    protected static function booted(): void
+    {
+        $flush = static function (): void {
+            app(\App\Services\CacheService::class)->forgetSettings();
+        };
+
+        static::saved($flush);
+        static::deleted($flush);
+    }
+
     public function getDescriptionAttribute($value)
     {
         if ($this->type === 'logo') {

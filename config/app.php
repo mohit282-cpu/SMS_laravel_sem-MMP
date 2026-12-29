@@ -112,6 +112,22 @@ return [
 
     'health_key' => env('HEALTH_CHECK_SECRET'),
 
+    'csp_report_only' => env('CSP_REPORT_ONLY', ''),
+
+    'http_timeout' => (int) env('HTTP_TIMEOUT', 10),
+    'http_connect_timeout' => (int) env('HTTP_CONNECT_TIMEOUT', 5),
+    'slow_request_ms' => (int) env('SLOW_REQUEST_MS', 1000),
+    'slow_query_ms' => (int) env('SLOW_QUERY_MS', 250),
+    'p95_alert_ms' => (int) env('P95_ALERT_MS', 800),
+    'otel_endpoint' => env('OTEL_EXPORTER_OTLP_ENDPOINT', ''),
+
+    'rate_limits' => [
+        'api' => (int) env('RATE_LIMIT_API', 60),
+        'auth' => (int) env('RATE_LIMIT_AUTH', 10),
+        'search' => (int) env('RATE_LIMIT_SEARCH', 60),
+        'mutations' => (int) env('RATE_LIMIT_MUTATIONS', 30),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Autoloaded Service Providers

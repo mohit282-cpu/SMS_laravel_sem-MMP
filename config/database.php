@@ -52,6 +52,10 @@ return [
             'prefix' => '',
             'strict' => true,
             'engine' => null,
+            'options' => extension_loaded('pdo_mysql') ? [
+                PDO::ATTR_TIMEOUT => (int) env('DB_TIMEOUT', 5),
+                PDO::ATTR_EMULATE_PREPARES => false,
+            ] : [],
         ],
 
         'mysql_test' => [
@@ -80,6 +84,9 @@ return [
             'prefix' => '',
             'schema' => 'public',
             'sslmode' => 'prefer',
+            'options' => extension_loaded('pdo_pgsql') ? [
+                PDO::ATTR_TIMEOUT => (int) env('DB_TIMEOUT', 5),
+            ] : [],
         ],
 
         'sqlsrv' => [

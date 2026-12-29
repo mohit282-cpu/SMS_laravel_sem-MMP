@@ -90,4 +90,20 @@ return [
 
     'prefix' => env('CACHE_PREFIX', Str::slug(env('APP_NAME', 'laravel'), '_').'_cache'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Application Cache TTLs (seconds)
+    |--------------------------------------------------------------------------
+    |
+    | Centralized TTL configuration for frequently read, rarely changing data.
+    |
+    */
+
+    'ttls' => [
+        'settings' => (int) env('CACHE_SETTINGS_TTL', 600),
+        'public' => (int) env('CACHE_PUBLIC_TTL', 300),
+        'locations' => (int) env('CACHE_LOCATIONS_TTL', 3600),
+        'dashboard' => (int) env('CACHE_DASHBOARD_TTL', 120),
+    ],
+
 ];

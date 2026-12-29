@@ -160,9 +160,19 @@ class LandingSettingsController extends Controller
                 if (!is_dir($uploadDir)) {
                     mkdir($uploadDir, 0755, true);
                 }
-                $ext = $file->getClientOriginalExtension() ?: 'bin';
-                $filename = $targetSetting . '_' . time() . '.' . preg_replace('/[^a-zA-Z0-9]/', '', $ext);
-                $file->move($uploadDir, $filename);
+                $ext = strtolower($file->getClientOriginalExtension() ?: 'bin');
+                $baseName = $targetSetting . '_' . time();
+                $skipWebp = in_array($targetSetting, ['hero_video_url', 'landing_favicon'], true)
+                    || in_array($ext, ['mp4', 'webm', 'ogg', 'ico', 'svg', 'gif'], true);
+
+                if ($skipWebp) {
+                    $filename = $baseName . '.' . preg_replace('/[^a-zA-Z0-9]/', '', $ext);
+                    $file->move($uploadDir, $filename);
+                } else {
+                    $stored = app(\App\Services\ImageOptimizationService::class)
+                        ->storeOptimized($file, $uploadDir, $baseName);
+                    $filename = $stored['filename'];
+                }
                 $validated[$targetSetting] = 'landing_assets/uploads/' . $filename;
 
                 // Delete old file from disk when replacing

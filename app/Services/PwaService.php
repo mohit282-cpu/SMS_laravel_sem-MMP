@@ -298,8 +298,8 @@ class PwaService
 
             $clientConfig = [
                 'allow_redirects' => false,
-                'timeout' => 10,
-                'connect_timeout' => 5,
+                'timeout' => (int) config('app.http_timeout', 10),
+                'connect_timeout' => (int) config('app.http_connect_timeout', 5),
             ];
             $caBundle = $this->resolveCaBundlePath();
             if ($caBundle !== null) {
@@ -320,7 +320,28 @@ class PwaService
             }
 
             $lastFailureReason = null;
-            foreach ($webPush->flush() as $report) {
+            $breaker = app(\App\Services\CircuitBreaker::class);
+            $reports = $breaker->call(
+                'web_push',
+                function () use ($webPush) {
+                    return iterator_to_array($webPush->flush(), false);
+                },
+                function () {
+                    return null;
+                }
+            );
+
+            if ($reports === null) {
+                return [
+                    'status' => 'failed',
+                    'sent' => 0,
+                    'expired' => 0,
+                    'failed' => count($validSubscriptions),
+                    'reason' => 'Push gateway circuit breaker open; retry deferred.',
+                ];
+            }
+
+            foreach ($reports as $report) {
                 $endpoint = $report->getEndpoint();
                 $hash = hash('sha256', $endpoint);
 

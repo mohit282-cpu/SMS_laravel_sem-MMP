@@ -132,7 +132,7 @@
                         $pImgSrc = str_starts_with($pImgPath, 'http') ? $pImgPath : (file_exists(public_path($pImgPath)) ? asset($pImgPath) : asset($def['image']));
                     @endphp
                     <div class="stream-card scroll-anim" data-anim="{{ $def['anim'] }}">
-                        <img src="{{ $pImgSrc }}" alt="{{ $pTitle }}" class="stream-card-img">
+                        <img src="{{ $pImgSrc }}" alt="{{ $pTitle }}" class="stream-card-img" loading="lazy" decoding="async" width="480" height="280" style="aspect-ratio: 16 / 9; object-fit: cover;">
                         <div class="stream-card-body">
                             <h3>{{ $pTitle }}</h3>
                             <p>{{ $pDesc }}</p>
@@ -174,8 +174,8 @@
                         $fImgSrc = str_starts_with($fImgPath, 'http') ? $fImgPath : (file_exists(public_path($fImgPath)) ? asset($fImgPath) : asset($def['image']));
                     @endphp
                     <div class="facility-card scroll-anim" data-anim="{{ $def['anim'] }}">
-                        <div class="facility-img-wrap">
-                            <img src="{{ $fImgSrc }}" alt="{{ $fTitle }}">
+                        <div class="facility-img-wrap" style="aspect-ratio: 16 / 10;">
+                            <img src="{{ $fImgSrc }}" alt="{{ $fTitle }}" loading="lazy" decoding="async" width="480" height="300" style="width: 100%; height: 100%; object-fit: cover;">
                         </div>
                         <div class="facility-body">
                             <h3>{{ $fTitle }}</h3>
@@ -207,7 +207,7 @@
             <div class="leadership-grid">
                 <div class="leader-card scroll-anim" data-anim="left">
                     <div class="leader-header-block">
-                        <img src="{{ $principalImgSrc }}" alt="{{ !empty($settings['principal_name']) ? $settings['principal_name'] : 'Er. Sudip Adhikary' }}" class="leader-avatar-lg">
+                        <img src="{{ $principalImgSrc }}" alt="{{ !empty($settings['principal_name']) ? $settings['principal_name'] : 'Er. Sudip Adhikary' }}" class="leader-avatar-lg" loading="lazy" decoding="async" width="84" height="84">
                         <div>
                             <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--primary-navy);">{{ !empty($settings['principal_name']) ? $settings['principal_name'] : 'Er. Sudip Adhikary' }}</h3>
                             <p style="font-size: 0.85rem; color: var(--accent-gold); font-weight: 700; margin-top: 0.2rem;">{{ !empty($settings['principal_title']) ? $settings['principal_title'] : 'Principal, Manmohan Memorial Polytechnic' }}</p>
@@ -221,7 +221,7 @@
 
                 <div class="leader-card scroll-anim" data-anim="right">
                     <div class="leader-header-block">
-                        <img src="{{ $directorImgSrc }}" alt="{{ !empty($settings['director_name']) ? $settings['director_name'] : 'Mr. Ishwor Pokharel' }}" class="leader-avatar-lg">
+                        <img src="{{ $directorImgSrc }}" alt="{{ !empty($settings['director_name']) ? $settings['director_name'] : 'Mr. Ishwor Pokharel' }}" class="leader-avatar-lg" loading="lazy" decoding="async" width="84" height="84">
                         <div>
                             <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--primary-navy);">{{ !empty($settings['director_name']) ? $settings['director_name'] : 'Mr. Ishwor Pokharel' }}</h3>
                             <p style="font-size: 0.85rem; color: var(--accent-gold); font-weight: 700; margin-top: 0.2rem;">{{ !empty($settings['director_title']) ? $settings['director_title'] : 'President, Manmohan Memorial Polytechnic' }}</p>
@@ -304,7 +304,7 @@
                             @if($imgCount > 1)
                                 <span class="multi-photo-badge"><x-icon name="camera" size="13" /> {{ $imgCount }} Photos</span>
                             @endif
-                            <img src="{{ asset($firstImg) }}" alt="{{ $event->title }}">
+                            <img src="{{ asset($firstImg) }}" alt="{{ $event->title }}" loading="lazy" decoding="async" width="480" height="280" style="width: 100%; height: 100%; object-fit: cover;">
                         </div>
                         <div class="event-body">
                             <div class="event-date"><x-icon name="calendar" size="14" /> {{ $event->event_date_bs }} B.S.</div>
