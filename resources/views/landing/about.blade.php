@@ -47,21 +47,21 @@
                 <div class="scroll-anim" data-anim="left">
                     <span class="section-tag">Established {{ $estYear }}</span>
                     <h2 class="section-h2">A Legacy of Technical &amp; Engineering Education</h2>
-                    <p style="font-size: 1.05rem; color: var(--text-body); line-height: 1.7; margin-bottom: 1.25rem;">
+                    <p style="font-size: 1.05rem; color: var(--text-body); line-height: 1.7; margin-bottom: 1.25rem; max-width: 68ch; text-wrap: pretty;">
                         Founded in {{ $estYear }}, {{ $schoolName }} is a premier constituent technical college of Manmohan Technical University (MTU) located in Budhiganga-4, Hathimuda, Morang, Koshi Province.
                     </p>
-                    <p style="font-size: 1rem; color: var(--text-body); line-height: 1.7; margin-bottom: 1.75rem;">
+                    <p style="font-size: 1rem; color: var(--text-body); line-height: 1.7; margin-bottom: 1.75rem; max-width: 68ch; text-wrap: pretty;">
                         Affiliated with the Council for Technical Education and Vocational Training (CTEVT), Nepal, our campus trains {{ $statStudents }} diploma scholars across 3-year / 6-semester engineering programs in Information Technology, Civil, Electrical, Mechanical, and Electronics Engineering, alongside On-the-Job Training (OJT) and skill development programs.
                     </p>
 
                     <div class="admin-grid-2col">
-                        <div style="background-color: #EAF0F5; padding: 1.25rem; border-radius: var(--radius-md); border-left: 4px solid #1A3D63;">
+                        <div style="background-color: #EAF0F5; padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
                             <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--primary-navy);">CTEVT Affiliated</h3>
-                            <p style="font-size: 0.875rem; color: var(--text-body); margin-bottom: 0;">Government-recognized 3-year / 6-semester Diploma in Engineering programs with continuous assessment.</p>
+                            <p style="font-size: 0.875rem; color: var(--text-body); margin-bottom: 0; text-wrap: pretty;">Government-recognized 3-year / 6-semester Diploma in Engineering programs with continuous assessment.</p>
                         </div>
-                        <div style="background-color: #EAF0F5; padding: 1.25rem; border-radius: var(--radius-md); border-left: 4px solid #4A7FA7;">
+                        <div style="background-color: #EAF0F5; padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
                             <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--primary-navy);">MTU Constituent College</h3>
-                            <p style="font-size: 0.875rem; color: var(--text-body); margin-bottom: 0;">Practice-school laboratories, industrial workshops, and Morang-Sunsari corridor OJT placements.</p>
+                            <p style="font-size: 0.875rem; color: var(--text-body); margin-bottom: 0; text-wrap: pretty;">Practice-school laboratories, industrial workshops, and Morang-Sunsari corridor OJT placements.</p>
                         </div>
                     </div>
                 </div>
@@ -77,7 +77,6 @@
     <section class="section section-alt">
         <div class="container">
             <div class="section-header">
-                <div class="section-tag">Guiding Principles</div>
                 <h2 class="section-h2">Vision, Mission &amp; Core Values</h2>
             </div>
 
@@ -88,7 +87,7 @@
                             <x-icon name="eye" size="22" />
                         </div>
                         <h3>Our Vision</h3>
-                        <p style="margin-bottom: 0;">To be Nepal's benchmark polytechnic institute producing competent, ethical, and self-reliant engineering technicians for national and global industry.</p>
+                        <p style="margin-bottom: 0; text-wrap: pretty;">To be Nepal's benchmark polytechnic institute producing competent, ethical, and self-reliant engineering technicians for national and global industry.</p>
                     </div>
                 </div>
 
@@ -98,7 +97,7 @@
                             <x-icon name="file-text" size="22" />
                         </div>
                         <h3>Our Mission</h3>
-                        <p style="margin-bottom: 0;">To deliver CTEVT-affiliated semester-system technical education integrating rigorous engineering theory, hands-on workshops, and industrial OJT.</p>
+                        <p style="margin-bottom: 0; text-wrap: pretty;">To deliver CTEVT-affiliated semester-system technical education integrating rigorous engineering theory, hands-on workshops, and industrial OJT.</p>
                     </div>
                 </div>
 
@@ -108,7 +107,7 @@
                             <x-icon name="shield-check" size="22" />
                         </div>
                         <h3>Core Values</h3>
-                        <p style="margin-bottom: 0;">Technical Competency, Integrity, Industrial Safety, Inclusive Scholarships, and Lifelong Innovation.</p>
+                        <p style="margin-bottom: 0; text-wrap: pretty;">Technical Competency, Integrity, Industrial Safety, Inclusive Scholarships, and Lifelong Innovation.</p>
                     </div>
                 </div>
             </div>
@@ -119,7 +118,6 @@
     <section class="section">
         <div class="container">
             <div class="section-header">
-                <div class="section-tag">Executive Directorate</div>
                 <h2 class="section-h2">Academic Leadership Team</h2>
             </div>
 

@@ -18,8 +18,8 @@
     --surface-white: #FFFFFF;
     --accent-blue: #1A3D63;
     --accent-blue-hover: #0A1931;
-    --accent-gold: #4A7FA7;
-    --accent-gold-hover: #1A3D63;
+    --accent-gold: #1A3D63;
+    --accent-gold-hover: #0A1931;
     --dark-section: #0A1931;
     --border-subtle: #D8E2EB;
     --border-dark: rgba(179, 207, 229, 0.18);
@@ -180,7 +180,7 @@ video {
 }
 
 .brand-subtitle {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     color: var(--text-muted);
     font-weight: 600;
     display: block;
@@ -340,7 +340,7 @@ video {
     }
 
     .brand-subtitle {
-        font-size: 0.65rem;
+        font-size: 0.72rem;
     }
 
     .main-nav-list {
@@ -909,10 +909,18 @@ video {
     color: var(--text-body);
     line-height: 1.7;
     font-style: italic;
-    background-color: #f8fafc;
-    padding: 1.25rem;
-    border-radius: var(--radius-md);
-    border-left: 4px solid var(--accent-blue);
+    background-color: transparent;
+    padding: 1rem 0 0 0;
+    margin-top: 0.75rem;
+    border-radius: 0;
+    border-left: 0;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.facility-body h3,
+.event-body h3,
+.stream-card-body h3 {
+    text-wrap: balance;
 }
 
 /* Gallery & Events Cards with Interactive Hover Badge */
@@ -1487,7 +1495,7 @@ input:checked+.slider-round:before {
     }
 
     .brand-subtitle {
-        font-size: clamp(0.64rem, 2.4vw, 0.72rem);
+        font-size: 0.72rem;
         line-height: 1.2;
         white-space: nowrap;
         overflow: hidden;
@@ -1588,7 +1596,7 @@ input:checked+.slider-round:before {
     }
 
     .brand-subtitle {
-        font-size: 0.62rem;
+        font-size: 0.7rem;
         display: block !important;
     }
 

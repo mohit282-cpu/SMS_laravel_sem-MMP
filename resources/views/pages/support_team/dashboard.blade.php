@@ -5,7 +5,7 @@
     {{-- Operational Dashboard Header --}}
     <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-4 pb-3 border-bottom">
         <div>
-            <h2 class="font-weight-semibold text-dark mb-1" style="font-size: 1.35rem;">{{ __('Welcome back') }}, {{ Auth::user()->name }}</h2>
+            <h2 class="font-weight-semibold text-dark mb-1" style="font-size: 1.25rem;">{{ __('Welcome back') }}, {{ Auth::user()->name }}</h2>
             <div class="text-muted small">
                 {{ \App\Helpers\NepaliHelper::formatDualDate(date('Y-m-d')) }}
             </div>
@@ -667,14 +667,14 @@
                         <i class="icon-users4"></i>
                     </div>
                     <div>
-                        <h2 class="card-title mb-0" style="font-size: 1.15rem;">{{ __('Guardian Portal — My Wards') }}</h2>
+                        <h2 class="card-title mb-0" style="font-size: 1rem;">{{ __('Guardian Portal — My Wards') }}</h2>
                         <span class="text-muted font-size-sm">{{ __('Overview of semester progress, attendance, and fee status for your linked diploma students') }}</span>
                     </div>
                 </div>
 
                 @if(!empty($children) && $children->count() > 1)
                     <div class="mt-2 mt-md-0">
-                        <span class="badge badge-primary py-1 px-2" style="font-size: 0.82rem;">
+                        <span class="badge badge-primary py-1 px-2" style="font-size: 0.75rem;">
                             <i class="icon-user-check mr-1" aria-hidden="true"></i>{{ __(':count Children Linked', ['count' => $children->count()]) }}
                         </span>
                     </div>
@@ -901,7 +901,7 @@
                                             <span class="badge {{ $ev->category_badge ?? 'badge-primary' }} mb-1 font-size-xs text-uppercase">
                                                 {{ $ev->category_name ?? 'Event' }}
                                             </span>
-                                            <h3 class="h6 font-weight-semibold text-dark mb-1 font-size-sm">
+                                            <h3 class="h6 font-weight-semibold text-dark mb-1 font-size-sm" style="text-wrap: balance;">
                                                 <a href="#eventDetailsModal" class="text-dark event-preview-link"
                                                    data-title="{{ $ev->title }}"
                                                    data-type="{{ $ev->category_name }}"
@@ -927,7 +927,7 @@
                     @else
                         <div class="text-center py-4 px-3">
                             <i class="icon-calendar3 icon-2x text-muted mb-2 d-block" aria-hidden="true"></i>
-                            <p class="text-muted font-size-sm mb-0">{{ __('No upcoming events or holidays scheduled.') }}</p>
+                            <p class="text-muted font-size-sm mb-0" style="text-wrap: pretty;">{{ __('No upcoming events or holidays scheduled.') }}</p>
                         </div>
                     @endif
                 </div>
@@ -953,7 +953,7 @@
                                             <span class="badge badge-light border font-size-xs text-uppercase font-weight-bold mb-1">
                                                 {{ $nt->notice_type ?? 'Notice' }}
                                             </span>
-                                            <h3 class="h6 font-weight-semibold text-dark mb-1 font-size-sm">
+                                            <h3 class="h6 font-weight-semibold text-dark mb-1 font-size-sm" style="text-wrap: balance;">
                                                 <a href="{{ route('notices.show', $nt->id) }}" class="text-dark">
                                                     {{ $nt->title }}
                                                 </a>

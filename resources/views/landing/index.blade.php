@@ -117,7 +117,6 @@
     <section class="section">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">{{ !empty($settings['programs_tag']) ? $settings['programs_tag'] : 'CTEVT Diploma Programs' }}</span>
                 <h2 class="section-h2">{{ !empty($settings['programs_title']) ? $settings['programs_title'] : 'Our Diploma Programs (3 Years / 6 Semesters)' }}</h2>
                 <p class="section-desc prose-constrained">{{ !empty($settings['programs_subtitle']) ? $settings['programs_subtitle'] : 'CTEVT-affiliated diploma engineering programs combining classroom theory, workshops, and practical industrial training.' }}</p>
             </div>
@@ -160,7 +159,6 @@
     <section class="section section-alt">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">{{ !empty($settings['facilities_tag']) ? $settings['facilities_tag'] : 'Why Choose MMP' }}</span>
                 <h2 class="section-h2">{{ !empty($settings['facilities_title']) ? $settings['facilities_title'] : 'Campus Facilities & Technical Resources' }}</h2>
                 <p class="section-desc prose-constrained">{{ !empty($settings['facilities_subtitle']) ? $settings['facilities_subtitle'] : 'Practice-school engineering laboratories, industrial workshops, and career-oriented technical training in Budhiganga-4, Morang.' }}</p>
             </div>
@@ -199,7 +197,6 @@
     <section class="section">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">{{ !empty($settings['leadership_tag']) ? $settings['leadership_tag'] : 'Presidents & Principal' }}</span>
                 <h2 class="section-h2">{{ !empty($settings['leadership_title']) ? $settings['leadership_title'] : 'Institutional Leadership' }}</h2>
                 <p class="section-desc prose-constrained">{{ !empty($settings['leadership_subtitle']) ? $settings['leadership_subtitle'] : 'Messages from the leadership guiding Manmohan Memorial Polytechnic.' }}</p>
             </div>
@@ -243,7 +240,6 @@
         <div class="container">
             <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
                 <div>
-                    <span class="section-tag">{{ !empty($settings['notices_tag']) ? $settings['notices_tag'] : 'Notice Board' }}</span>
                     <h2 class="section-h2" style="margin-bottom: 0;">{{ !empty($settings['notices_title']) ? $settings['notices_title'] : 'Recent Official Notices' }}</h2>
                 </div>
                 <a href="{{ route('login') }}" class="btn btn-outline btn-sm">View All in Portal</a>
@@ -258,9 +254,9 @@
                                 <span style="font-size: 0.8rem; color: #64748b; font-weight: 600;">{{ $notice->notice_date_bs }} B.S.</span>
                             @endif
                         </div>
-                        <h3 style="font-size: 1rem; font-weight: 700; color: var(--primary-navy); margin: 0.25rem 0 0; line-height: 1.4;">{{ $notice->title }}</h3>
+                        <h3 style="font-size: 1rem; font-weight: 700; color: var(--primary-navy); margin: 0.25rem 0 0; line-height: 1.4; text-wrap: balance;">{{ $notice->title }}</h3>
                         @if(!empty($notice->content))
-                            <p style="font-size: 0.875rem; color: #475569; margin: 0; line-height: 1.5;">{{ \Illuminate\Support\Str::limit(strip_tags($notice->content), 140, '...') }}</p>
+                            <p style="font-size: 0.875rem; color: #475569; margin: 0; line-height: 1.5; text-wrap: pretty;">{{ \Illuminate\Support\Str::limit(strip_tags($notice->content), 140, '...') }}</p>
                         @endif
                     </div>
                 @endforeach
@@ -275,7 +271,6 @@
         <div class="container">
             <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem;">
                 <div>
-                    <span class="section-tag">{{ !empty($settings['events_tag']) ? $settings['events_tag'] : 'Campus Life' }}</span>
                     <h2 class="section-h2" style="margin-bottom: 0;">{{ !empty($settings['events_title']) ? $settings['events_title'] : 'Recent Happenings & Events' }}</h2>
                 </div>
                 <a href="{{ route('landing.events') }}" class="btn btn-outline btn-sm">{{ !empty($settings['events_cta_text']) ? $settings['events_cta_text'] : 'View all gallery events' }}</a>

@@ -49,6 +49,10 @@
         border-color: var(--accent-blue);
         background-color: #ffffff;
     }
+    .form-control::placeholder {
+        color: #52606d;
+        opacity: 1;
+    }
     .info-item {
         padding-bottom: 1.2rem;
         border-bottom: 1px solid var(--border-subtle);
@@ -65,7 +69,6 @@
     <section class="section section-alt" style="padding: 6.5rem 0 2rem 0;">
         <div class="container">
             <div style="text-align: center;">
-                <span class="section-tag">Admissions Office</span>
                 <h1 class="section-h2" style="margin-top: 0.25rem;">Contact & Admissions Desk</h1>
                 <p class="section-desc prose-constrained">Reach out to our administration desk for inquiries regarding admissions, campus visits, or academic programs.</p>
             </div>
@@ -83,9 +86,9 @@
                     <p style="font-size: 0.875rem; color: var(--text-body); margin-bottom: 1.5rem;">Submit your details below and our admissions desk will get back to you.</p>
 
                     @if(!$admissionsOpen)
-                        <div style="background-color: #fffbeb; border: 1px solid #fcd34d; color: #92400e; padding: 0.9rem 1rem; border-radius: var(--radius-sm); margin-bottom: 1.25rem; font-size: 0.875rem;">
+                        <p style="color: #92400e; padding: 0 0 1rem 0; margin: 0 0 1.25rem 0; border-bottom: 1px solid #f59e0b; font-size: 0.875rem; line-height: 1.5; text-wrap: pretty;">
                             <strong>Admissions Notice:</strong> Online admissions are currently closed for this cycle. You may still submit a general inquiry below and our administration desk will respond.
-                        </div>
+                        </p>
                     @endif
 
                     @if(session('success_msg'))

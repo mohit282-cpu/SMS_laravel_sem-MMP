@@ -545,11 +545,11 @@ a:hover {
 }
 
 .sms-sidebar-section-label {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: rgba(179, 207, 229, 0.65);
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: rgba(214, 227, 238, 0.85);
   padding: 0.85rem 1.2rem 0.3rem;
 }
 
@@ -1006,10 +1006,112 @@ a:hover {
   background-color: var(--color-white);
 }
 
-.btn-outline-primary:hover {
-  background-color: var(--color-navy-800);
-  border-color: var(--color-navy-800);
+.btn-outline-primary:hover,
+.btn-outline-primary:active,
+.btn-outline-primary.active,
+.show > .btn-outline-primary.dropdown-toggle {
+  background-color: var(--color-navy-800) !important;
+  border-color: var(--color-navy-800) !important;
+  color: var(--color-white) !important;
+}
+
+.btn-outline-secondary {
+  color: #4A5568;
+  border-color: #CBD5E1;
+  background-color: var(--color-white);
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-secondary:active,
+.btn-outline-secondary.active {
+  background-color: #4A5568;
+  border-color: #4A5568;
   color: var(--color-white);
+}
+
+/* Impeccable typography floor & wrapping polish */
+.font-size-xs {
+  font-size: 0.75rem !important;
+}
+
+small,
+.small {
+  font-size: 0.78rem;
+}
+
+p.text-muted.font-size-sm {
+  text-wrap: pretty;
+}
+
+.list-group-item h3.h6 {
+  text-wrap: balance;
+}
+
+/* ==========================================================================
+   Usability & Consistency System Consolidation (Dashboard / Shared Shell)
+   1. Unified Button System (<= 5 distinct visual styles)
+   2. Unified Type Scale (0.75rem, 0.875rem, 1rem, 1.25rem, 1.5rem)
+   3. Unified Text Color Palette (<= 12 distinct text colors)
+   4. Unified Border Radius Scale (0, 6px, 10px, 9999px)
+   ========================================================================== */
+.content .btn {
+  border-radius: 6px;
+}
+
+.content .btn-outline-success,
+.content .btn-outline-info,
+.content .btn-outline-warning,
+.content .btn-outline-secondary,
+.content .btn-outline-danger {
+  color: #1A3D63;
+  border-color: #CBD5E1;
+  background-color: #FFFFFF;
+}
+
+.content .btn-outline-success:hover,
+.content .btn-outline-info:hover,
+.content .btn-outline-warning:hover,
+.content .btn-outline-secondary:hover,
+.content .btn-outline-danger:hover {
+  color: #FFFFFF;
+  border-color: #1A3D63;
+  background-color: #1A3D63;
+}
+
+/* Consolidated text color palette */
+.content .text-secondary,
+.content .text-muted {
+  color: #4A5568 !important;
+}
+
+.content .text-info,
+.content .text-primary {
+  color: #1A3D63 !important;
+}
+
+.content .text-orange,
+.content .text-warning {
+  color: #B45309 !important;
+}
+
+.content .text-success {
+  color: #1E6B3A !important;
+}
+
+.content .text-danger {
+  color: #B91C1C !important;
+}
+
+/* Unified card & tile radius */
+.content .card,
+.content .sms-stat-card,
+.content .sms-task-card,
+.content .alert {
+  border-radius: 10px !important;
+}
+
+.content .badge {
+  border-radius: 6px;
 }
 
 .btn-secondary {
@@ -2196,18 +2298,16 @@ a:hover {
 }
 
 .sms-program-card {
-  background: var(--color-white);
-  border: 1px solid var(--color-slate-200);
-  border-left: 4px solid var(--color-navy-800);
-  border-radius: var(--sms-radius-md);
-  padding: 1.1rem 1.25rem;
-  box-shadow: var(--sms-shadow-sm);
-  transition: border-color var(--sms-transition), box-shadow var(--sms-transition);
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--color-slate-200);
+  border-radius: 0;
+  padding: 0.9rem 0.25rem;
+  transition: background-color var(--sms-transition);
 }
 
 .sms-program-card:hover {
-  border-color: var(--color-steel-500);
-  box-shadow: var(--sms-shadow-md);
+  background-color: #F6FAFD;
 }
 
 .sms-transcript-sheet {

@@ -80,6 +80,7 @@
             </div>
 
             <!-- Events Grid -->
+            <h2 class="sr-only">Recent Campus Events</h2>
             <div class="events-grid">
                 @foreach($events as $ev)
                     @php
@@ -161,9 +162,8 @@
             @if(!empty($campusVideos) || !empty($campusPhotos))
                 <div style="margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--border-subtle);">
                     <div class="section-header" style="margin-bottom: 2rem;">
-                        <span class="section-tag">Campus Media Archive</span>
                         <h2 class="section-h2">Campus Videos &amp; Photo Gallery</h2>
-                        <p class="section-desc prose-constrained">Official campus videos, department showcases, leadership portraits, and notice/event photographs.</p>
+                        <p class="section-desc prose-constrained" style="text-wrap: pretty;">Official campus videos, department showcases, leadership portraits, and notice/event photographs.</p>
                     </div>
 
                     @if(!empty($campusVideos))
