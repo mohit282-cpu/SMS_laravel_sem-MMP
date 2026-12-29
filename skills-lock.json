@@ -1,116 +1,123 @@
 {
-  "version": 2,
   "skills": {
     "animate": {
-      "source": "emilkowalski/skill",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/animate/SKILL.md",
-      "computedHash": ""
+      "source": "emilkowalski/skill",
+      "sourceType": "github"
     },
     "animate-expo": {
-      "source": "emilkowalski/skill",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/animate-expo/SKILL.md",
-      "computedHash": ""
+      "source": "emilkowalski/skill",
+      "sourceType": "github"
     },
     "animation-performance": {
-      "source": "emilkowalski/skill",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/animation-performance/SKILL.md",
-      "computedHash": ""
+      "source": "emilkowalski/skill",
+      "sourceType": "github"
     },
     "animation-vocabulary": {
-      "source": "emilkowalski/skill",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/animation-vocabulary/SKILL.md",
-      "computedHash": ""
+      "source": "emilkowalski/skill",
+      "sourceType": "github"
     },
     "apple-design": {
-      "source": "emilkowalski/skill",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/apple-design/SKILL.md",
-      "computedHash": ""
+      "source": "emilkowalski/skill",
+      "sourceType": "github"
     },
     "ask-sonner": {
-      "source": "emilkowalski/skill",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/ask-sonner/SKILL.md",
-      "computedHash": ""
+      "source": "emilkowalski/skill",
+      "sourceType": "github"
     },
     "break-ui": {
-      "source": "emilkowalski/skill",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/break-ui/SKILL.md",
-      "computedHash": ""
+      "source": "emilkowalski/skill",
+      "sourceType": "github"
     },
     "emil-design-eng": {
-      "source": "emilkowalski/skill",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/emil-design-eng/SKILL.md",
-      "computedHash": ""
+      "source": "emilkowalski/skill",
+      "sourceType": "github"
     },
     "find-animation-opportunities": {
-      "source": "emilkowalski/skill",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/find-animation-opportunities/SKILL.md",
-      "computedHash": ""
+      "source": "emilkowalski/skill",
+      "sourceType": "github"
     },
     "frontend-design": {
-      "source": "anthropics/skills",
       "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
-      "sourceType": "github",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
       "skillPath": "skills/frontend-design/SKILL.md",
-      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c"
+      "source": "anthropics/skills",
+      "sourceType": "github"
     },
     "improve-animations": {
-      "source": "emilkowalski/skill",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/improve-animations/SKILL.md",
-      "computedHash": ""
+      "source": "emilkowalski/skill",
+      "sourceType": "github"
     },
     "mobile-native": {
-      "source": "emilkowalski/skill",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/mobile-native/SKILL.md",
-      "computedHash": ""
+      "source": "emilkowalski/skill",
+      "sourceType": "github"
     },
     "pick-ui-library": {
-      "source": "emilkowalski/skill",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/pick-ui-library/SKILL.md",
-      "computedHash": ""
+      "source": "emilkowalski/skill",
+      "sourceType": "github"
     },
     "prototype": {
-      "source": "emilkowalski/skill",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/prototype/SKILL.md",
-      "computedHash": ""
+      "source": "emilkowalski/skill",
+      "sourceType": "github"
     },
     "review-animations": {
-      "source": "emilkowalski/skill",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/review-animations/SKILL.md",
-      "computedHash": ""
+      "source": "emilkowalski/skill",
+      "sourceType": "github"
+    },
+    "ui-ux-pro-max": {
+      "commit": "c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6",
+      "computedHash": "c0ef2d65d90faebbd6e7a6b2a3a0345f88c514d0e457f055dcafe3b90755c89c",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
     },
     "web-design-guidelines": {
-      "source": "vercel-labs/agent-skills",
       "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
-      "sourceType": "github",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
       "skillPath": "skills/web-design-guidelines/SKILL.md",
-      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71"
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
     },
     "webapp-testing": {
-      "source": "anthropics/skills",
       "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
-      "sourceType": "github",
+      "computedHash": "48cd9a742a59250edec6db89cf081ef5465f365e2133f6d6c5e29c380b754b7d",
       "skillPath": "skills/webapp-testing/SKILL.md",
-      "computedHash": "48cd9a742a59250edec6db89cf081ef5465f365e2133f6d6c5e29c380b754b7d"
+      "source": "anthropics/skills",
+      "sourceType": "github"
     },
     "write-swift": {
-      "source": "emilkowalski/skill",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/write-swift/SKILL.md",
-      "computedHash": ""
+      "source": "emilkowalski/skill",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

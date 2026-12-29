@@ -163,18 +163,18 @@
         <form method="GET" action="{{ route('audit_logs.index') }}" id="auditFilterForm">
             <div class="row align-items-end">
                 <div class="col-md-3 col-sm-6 mb-2">
-                    <label class="font-weight-semibold text-secondary small mb-1">{{ __('Search') }}</label>
+                    <label class="font-weight-semibold text-secondary small mb-1" for="search">{{ __('Search') }}</label>
                     <div class="input-group input-group-sm">
                         <div class="input-group-prepend">
                             <span class="input-group-text bg-white"><i class="icon-search4"></i></span>
                         </div>
-                        <input type="text" name="search" value="{{ request('search') }}" class="form-control" placeholder="{{ __('Actor, description, IP...') }}">
+                        <input type="text" name="search" value="{{ old('search', request('search')) }}" class="form-control" placeholder="{{ __('Actor, description, IP...') }}" id="search">
                     </div>
                 </div>
 
                 <div class="col-md-2 col-sm-6 mb-2">
-                    <label class="font-weight-semibold text-secondary small mb-1">{{ __('Category') }}</label>
-                    <select name="category" class="form-control form-control-sm">
+                    <label class="font-weight-semibold text-secondary small mb-1" for="category">{{ __('Category') }}</label>
+                    <select name="category" class="form-control form-control-sm" id="category">
                         <option value="all">{{ __('All Categories') }}</option>
                         @foreach($categories as $catKey => $catLabel)
                             <option value="{{ $catKey }}" {{ request('category') === $catKey ? 'selected' : '' }}>{{ $catLabel }}</option>
@@ -183,8 +183,8 @@
                 </div>
 
                 <div class="col-md-2 col-sm-6 mb-2">
-                    <label class="font-weight-semibold text-secondary small mb-1">{{ __('Status') }}</label>
-                    <select name="status" class="form-control form-control-sm">
+                    <label class="font-weight-semibold text-secondary small mb-1" for="status">{{ __('Status') }}</label>
+                    <select name="status" class="form-control form-control-sm" id="status">
                         <option value="all">{{ __('All Statuses') }}</option>
                         <option value="success" {{ request('status') === 'success' ? 'selected' : '' }}>{{ __('Success') }}</option>
                         <option value="failure" {{ request('status') === 'failure' ? 'selected' : '' }}>{{ __('Failure') }}</option>
@@ -192,8 +192,8 @@
                 </div>
 
                 <div class="col-md-2 col-sm-6 mb-2">
-                    <label class="font-weight-semibold text-secondary small mb-1">{{ __('Actor') }}</label>
-                    <select name="actor_id" class="form-control form-control-sm">
+                    <label class="font-weight-semibold text-secondary small mb-1" for="actor_id">{{ __('Actor') }}</label>
+                    <select name="actor_id" class="form-control form-control-sm" id="actor_id">
                         <option value="all">{{ __('All Actors') }}</option>
                         @foreach($actors as $actor)
                             <option value="{{ $actor->id }}" {{ request('actor_id') == $actor->id ? 'selected' : '' }}>
@@ -205,12 +205,12 @@
 
                 <div class="col-md-3 col-sm-12 mb-2 d-flex">
                     <div class="mr-1 flex-fill">
-                        <label class="font-weight-semibold text-secondary small mb-1">{{ __('From') }}</label>
-                        <input type="date" name="from" value="{{ request('from') }}" class="form-control form-control-sm">
+                        <label class="font-weight-semibold text-secondary small mb-1" for="from">{{ __('From') }}</label>
+                        <input type="date" name="from" value="{{ old('from', request('from')) }}" class="form-control form-control-sm" id="from">
                     </div>
                     <div class="flex-fill">
                         <label class="font-weight-semibold text-secondary small mb-1">{{ __('To') }}</label>
-                        <input type="date" name="to" value="{{ request('to') }}" class="form-control form-control-sm">
+                        <input type="date" name="to" value="{{ old('to', request('to')) }}" class="form-control form-control-sm">
                     </div>
                 </div>
             </div>
@@ -239,14 +239,14 @@
             <table class="table table-hover table-striped mb-0 align-middle" id="auditLogsTable">
                 <thead class="bg-light text-secondary text-uppercase font-weight-bold" style="font-size: 0.72rem; letter-spacing: 0.04em;">
                     <tr>
-                        <th style="width: 50px;">#</th>
-                        <th style="min-width: 140px;">{{ __('Event / Category') }}</th>
-                        <th style="min-width: 180px;">{{ __('Actor') }}</th>
-                        <th>{{ __('Description') }}</th>
-                        <th style="min-width: 130px;">{{ __('Network / Ref') }}</th>
-                        <th style="min-width: 160px;">{{ __('Timestamp (AD / BS)') }}</th>
-                        <th style="width: 90px;" class="text-center">{{ __('Status') }}</th>
-                        <th style="width: 80px;" class="text-center">{{ __('Action') }}</th>
+                        <th scope="col" style="width: 50px;">#</th>
+                        <th scope="col" style="min-width: 140px;">{{ __('Event / Category') }}</th>
+                        <th scope="col" style="min-width: 180px;">{{ __('Actor') }}</th>
+                        <th scope="col">{{ __('Description') }}</th>
+                        <th scope="col" style="min-width: 130px;">{{ __('Network / Ref') }}</th>
+                        <th scope="col" style="min-width: 160px;">{{ __('Timestamp (AD / BS)') }}</th>
+                        <th scope="col" style="width: 90px;" class="text-center">{{ __('Status') }}</th>
+                        <th scope="col" style="width: 80px;" class="text-center">{{ __('Action') }}</th>
                     </tr>
                 </thead>
                 <tbody id="auditLogsTbody">

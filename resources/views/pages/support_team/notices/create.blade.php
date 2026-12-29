@@ -20,12 +20,12 @@
                 @csrf
                 <div class="row">
                     <div class="col-md-8 form-group">
-                        <label class="font-weight-semibold">{{ __('Title') }} <span class="text-danger">*</span></label>
-                        <input type="text" name="title" value="{{ old('title') }}" class="form-control" required maxlength="255">
+                        <label class="font-weight-semibold" for="title">{{ __('Title') }} <span class="text-danger">*</span></label>
+                        <input type="text" name="title" value="{{ old('title') }}" class="form-control" required maxlength="255" id="title">
                     </div>
                     <div class="col-md-4 form-group">
-                        <label class="font-weight-semibold">{{ __('Target Audience') }}</label>
-                        <select name="role_visibility" class="form-control">
+                        <label class="font-weight-semibold" for="role_visibility">{{ __('Target Audience') }}</label>
+                        <select name="role_visibility" class="form-control" id="role_visibility">
                             <option value="all" {{ old('role_visibility') === 'all' ? 'selected' : '' }}>{{ __('All Users') }}</option>
                             <option value="student" {{ old('role_visibility') === 'student' ? 'selected' : '' }}>{{ __('Students') }}</option>
                             <option value="parent" {{ old('role_visibility') === 'parent' ? 'selected' : '' }}>{{ __('Parents') }}</option>
@@ -35,8 +35,8 @@
                         </select>
                     </div>
                     <div class="col-md-6 form-group">
-                        <label class="font-weight-semibold">{{ __('Class (Optional)') }}</label>
-                        <select name="my_class_id" class="form-control select-search">
+                        <label class="font-weight-semibold" for="my_class_id">{{ __('Class (Optional)') }}</label>
+                        <select name="my_class_id" class="form-control select-search" id="my_class_id">
                             <option value="">{{ __('All Classes') }}</option>
                             @foreach($my_classes as $c)
                                 <option value="{{ $c->id }}" {{ old('my_class_id') == $c->id ? 'selected' : '' }}>{{ $c->name }}</option>
@@ -44,8 +44,8 @@
                         </select>
                     </div>
                     <div class="col-md-6 form-group">
-                        <label class="font-weight-semibold">{{ __('Notice Date (BS)') }}</label>
-                        <input type="text" name="notice_date_bs" value="{{ old('notice_date_bs') }}" class="form-control" placeholder="YYYY-MM-DD">
+                        <label class="font-weight-semibold" for="notice_date_bs">{{ __('Notice Date (BS)') }}</label>
+                        <input type="text" name="notice_date_bs" value="{{ old('notice_date_bs') }}" class="form-control" placeholder="YYYY-MM-DD" id="notice_date_bs">
                     </div>
                     <div class="col-md-12 form-group">
                         <label class="font-weight-semibold">{{ __('Content') }} <span class="text-danger">*</span></label>

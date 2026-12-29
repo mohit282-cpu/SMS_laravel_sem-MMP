@@ -29,7 +29,7 @@
                 <div class="tab-pane fade show active" id="wl-logs">
                     <div class="table-responsive">
                         <table class="table table-hover">
-                            <thead><tr><th>{{ __('Student') }}</th><th>{{ __('Category') }}</th><th>{{ __('Title') }}</th><th>{{ __('Points / Vitals') }}</th><th>{{ __('Date (BS)') }}</th></tr></thead>
+                            <thead><tr><th scope="col">{{ __('Student') }}</th><th scope="col">{{ __('Category') }}</th><th scope="col">{{ __('Title') }}</th><th scope="col">{{ __('Points / Vitals') }}</th><th scope="col">{{ __('Date (BS)') }}</th></tr></thead>
                             <tbody>
                                 @forelse($logs as $log)
                                     <tr>
@@ -53,14 +53,14 @@
                         <form method="POST" action="{{ route('wellness.groups.store') }}" class="mb-4 p-3 bg-light rounded border">
                             @csrf
                             <div class="row align-items-end">
-                                <div class="col-md-4 form-group mb-md-0"><label>{{ __('Group / Club Name') }} *</label><input type="text" name="name" class="form-control" required placeholder="Red Cross / Football Team"></div>
+                                <div class="col-md-4 form-group mb-md-0"><label for="name">{{ __('Group / Club Name') }} *</label><input type="text" name="name" class="form-control" required placeholder="Red Cross / Football Team" id="name"></div>
                                 <div class="col-md-3 form-group mb-md-0">
-                                    <label>{{ __('Category') }}</label>
-                                    <select name="category" class="form-control"><option value="club">Club</option><option value="house">House</option><option value="sports">Sports</option><option value="bus">Bus Group</option><option value="academic">Academic</option></select>
+                                    <label for="category">{{ __('Category') }}</label>
+                                    <select name="category" class="form-control" id="category"><option value="club">Club</option><option value="house">House</option><option value="sports">Sports</option><option value="bus">Bus Group</option><option value="academic">Academic</option></select>
                                 </div>
                                 <div class="col-md-3 form-group mb-md-0">
-                                    <label>{{ __('In-charge') }}</label>
-                                    <select name="incharge_user_id" class="form-control" data-smart-search="staff" data-placeholder="{{ __('Search staff incharge (optional)...') }}"><option value="">{{ __('Optional') }}</option></select>
+                                    <label for="incharge_user_id">{{ __('In-charge') }}</label>
+                                    <select name="incharge_user_id" class="form-control" data-smart-search="staff" data-placeholder="{{ __('Search staff incharge (optional)...') }}" id="incharge_user_id"><option value="">{{ __('Optional') }}</option></select>
                                 </div>
                                 <div class="col-md-2"><button type="submit" class="btn btn-primary btn-block">{{ __('Create Group') }}</button></div>
                             </div>
@@ -106,7 +106,7 @@
                         <form method="POST" action="{{ route('wellness.logs.store') }}">
                             @csrf
                             <div class="row">
-                                <div class="col-md-4 form-group"><label>{{ __('Student') }} *</label><select name="student_record_id" class="form-control" data-smart-search="student_record" data-placeholder="{{ __('Search student by name or ADM no...') }}" required><option value="">{{ __('Search student...') }}</option></select></div>
+                                <div class="col-md-4 form-group"><label for="student_record_id">{{ __('Student') }} *</label><select name="student_record_id" class="form-control" data-smart-search="student_record" data-placeholder="{{ __('Search student by name or ADM no...') }}" required id="student_record_id"><option value="">{{ __('Search student...') }}</option></select></div>
                                 <div class="col-md-4 form-group">
                                     <label>{{ __('Category') }} *</label>
                                     <select name="category" class="form-control" required>
@@ -117,11 +117,11 @@
                                         <option value="eca">{{ __('ECA Achievement') }}</option>
                                     </select>
                                 </div>
-                                <div class="col-md-4 form-group"><label>{{ __('Points (+/-)') }}</label><input type="number" name="points" class="form-control" value="5"></div>
-                                <div class="col-md-6 form-group"><label>{{ __('Title') }} *</label><input type="text" name="title" class="form-control" required></div>
-                                <div class="col-md-3 form-group"><label>{{ __('Vitals / Health Summary') }}</label><input type="text" name="vitals_summary" class="form-control" placeholder="Temp / Height / Weight"></div>
-                                <div class="col-md-3 form-group"><label>{{ __('Date (BS)') }}</label><input type="text" name="log_date_bs" class="form-control" value="{{ \App\Helpers\NepaliHelper::adToBs(date('Y-m-d')) }}"></div>
-                                <div class="col-md-12 form-group"><label>{{ __('Notes / Action Taken') }}</label><textarea name="description" rows="2" class="form-control"></textarea></div>
+                                <div class="col-md-4 form-group"><label for="points">{{ __('Points (+/-)') }}</label><input type="number" name="points" class="form-control" value="5" id="points"></div>
+                                <div class="col-md-6 form-group"><label for="title">{{ __('Title') }} *</label><input type="text" name="title" class="form-control" required id="title"></div>
+                                <div class="col-md-3 form-group"><label for="vitals_summary">{{ __('Vitals / Health Summary') }}</label><input type="text" name="vitals_summary" class="form-control" placeholder="Temp / Height / Weight" id="vitals_summary"></div>
+                                <div class="col-md-3 form-group"><label for="log_date_bs">{{ __('Date (BS)') }}</label><input type="text" name="log_date_bs" class="form-control" value="{{ old('log_date_bs', \App\Helpers\NepaliHelper::adToBs(date('Y-m-d'))) }}" id="log_date_bs"></div>
+                                <div class="col-md-12 form-group"><label for="description">{{ __('Notes / Action Taken') }}</label><textarea name="description" rows="2" class="form-control" id="description"></textarea></div>
                             </div>
                             <button type="submit" class="btn btn-primary">{{ __('Save Entry') }}</button>
                         </form>

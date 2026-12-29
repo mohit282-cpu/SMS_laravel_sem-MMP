@@ -154,8 +154,6 @@
 
         navigator.serviceWorker.register(swPath, { scope: './' })
             .then(function (registration) {
-                console.log('[PWA] Service Worker registered with scope:', registration.scope);
-
                 // Listen for waiting service workers
                 registration.addEventListener('updatefound', function () {
                     var installingWorker = registration.installing;
@@ -290,12 +288,11 @@
         deferredInstallPrompt.prompt();
         deferredInstallPrompt.userChoice.then(function (choiceResult) {
             if (choiceResult.outcome === 'accepted') {
-                console.log('[PWA] User accepted the install prompt');
+                deferredInstallPrompt = null;
             } else {
-                console.log('[PWA] User dismissed the install prompt');
                 localStorage.setItem('pwa_install_dismissed_until', Date.now() + (7 * 24 * 60 * 60 * 1000));
+                deferredInstallPrompt = null;
             }
-            deferredInstallPrompt = null;
             var banner = document.getElementById('pwa-install-banner');
             if (banner) banner.style.display = 'none';
         });
@@ -308,7 +305,6 @@
     }
 
     window.addEventListener('appinstalled', function () {
-        console.log('[PWA] App successfully installed');
         var banner = document.getElementById('pwa-install-banner');
         if (banner) banner.style.display = 'none';
         localStorage.setItem('pwa_is_installed', 'true');
@@ -1241,7 +1237,6 @@
                     console.error('[PWA Attendance] Failed to save draft:', e);
                     if (callback) callback(e, null);
                 } else {
-                    console.log('[PWA Attendance] Draft saved successfully:', clientUuid);
                     if ('serviceWorker' in navigator && 'SyncManager' in window) {
                         navigator.serviceWorker.ready.then(function (reg) {
                             if (reg && reg.sync) {

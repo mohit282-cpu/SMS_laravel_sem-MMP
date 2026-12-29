@@ -47,27 +47,27 @@
                         @method('PUT')
 
                         <div class="form-group mb-3">
-                            <label class="font-weight-semibold">{{ __('Session / Batch Name') }}: <span class="text-danger">*</span></label>
-                            <input name="name" value="{{ old('name', $ay->name) }}" required type="text" class="form-control" placeholder="{{ __('e.g. 2082 or 2083') }}">
+                            <label class="font-weight-semibold" for="name">{{ __('Session / Batch Name') }}: <span class="text-danger">*</span></label>
+                            <input id="name" name="name" value="{{ old('name', $ay->name) }}" required type="text" class="form-control" placeholder="{{ __('e.g. 2082 or 2083') }}">
                             <span class="form-text text-muted font-size-xs">{{ __('The institutional batch year used across reports and billing.') }}</span>
                         </div>
 
                         <div class="form-group mb-3">
-                            <label class="font-weight-semibold">{{ __('Academic Year (BS)') }}: <span class="text-danger">*</span></label>
-                            <input name="year_bs" value="{{ old('year_bs', $ay->year_bs) }}" required type="number" min="2000" max="2090" class="form-control" placeholder="2083">
+                            <label class="font-weight-semibold" for="year_bs">{{ __('Academic Year (BS)') }}: <span class="text-danger">*</span></label>
+                            <input id="year_bs" name="year_bs" value="{{ old('year_bs', $ay->year_bs) }}" required type="number" min="2000" max="2090" class="form-control" placeholder="2083">
                             <span class="form-text text-muted font-size-xs">{{ __('Four-digit Bikram Sambat year.') }}</span>
                         </div>
 
                         <div class="row">
                             <div class="col-md-6 form-group mb-3">
-                                <label class="font-weight-semibold">{{ __('Start Date (BS)') }}: <span class="text-danger">*</span></label>
-                                <input name="start_date_bs" value="{{ old('start_date_bs', $ay->start_date_bs) }}" required type="text" class="form-control nepali-date" placeholder="YYYY-MM-DD (BS)">
+                                <label class="font-weight-semibold" for="start_date_bs">{{ __('Start Date (BS)') }}: <span class="text-danger">*</span></label>
+                                <input id="start_date_bs" name="start_date_bs" value="{{ old('start_date_bs', $ay->start_date_bs) }}" required type="text" class="form-control nepali-date" placeholder="YYYY-MM-DD (BS)">
                                 <span class="form-text text-muted font-size-xs">{{ __('Baishakh 1') }} ({{ $ay->start_date ? $ay->start_date->format('Y-m-d') : '' }} AD)</span>
                             </div>
 
                             <div class="col-md-6 form-group mb-3">
-                                <label class="font-weight-semibold">{{ __('End Date (BS)') }}: <span class="text-danger">*</span></label>
-                                <input name="end_date_bs" value="{{ old('end_date_bs', $ay->end_date_bs) }}" required type="text" class="form-control nepali-date" placeholder="YYYY-MM-DD (BS)">
+                                <label class="font-weight-semibold" for="end_date_bs">{{ __('End Date (BS)') }}: <span class="text-danger">*</span></label>
+                                <input id="end_date_bs" name="end_date_bs" value="{{ old('end_date_bs', $ay->end_date_bs) }}" required type="text" class="form-control nepali-date" placeholder="YYYY-MM-DD (BS)">
                                 <span class="form-text text-muted font-size-xs">{{ __('Chaitra 30') }} ({{ $ay->end_date ? $ay->end_date->format('Y-m-d') : '' }} AD)</span>
                             </div>
                         </div>

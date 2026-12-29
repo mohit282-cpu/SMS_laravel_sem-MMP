@@ -129,14 +129,14 @@
                         <table class="table table-hover table-striped datatable-button-html5-columns">
                             <thead class="thead-light">
                             <tr>
-                                <th style="width: 50px;">#</th>
-                                <th>{{ __('Examination Title') }}</th>
-                                <th>{{ __('Evaluation Type') }}</th>
-                                <th>{{ __('Academic Term') }}</th>
-                                <th>{{ __('Session') }}</th>
-                                <th>{{ __('Schedule (BS)') }}</th>
-                                <th>{{ __('Result Status') }}</th>
-                                <th class="text-center" style="width: 120px;">{{ __('Action') }}</th>
+                                <th scope="col" style="width: 50px;">#</th>
+                                <th scope="col">{{ __('Examination Title') }}</th>
+                                <th scope="col">{{ __('Evaluation Type') }}</th>
+                                <th scope="col">{{ __('Academic Term') }}</th>
+                                <th scope="col">{{ __('Session') }}</th>
+                                <th scope="col">{{ __('Schedule (BS)') }}</th>
+                                <th scope="col">{{ __('Result Status') }}</th>
+                                <th scope="col" class="text-center" style="width: 120px;">{{ __('Action') }}</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -308,15 +308,15 @@
                                     <form method="post" action="{{ route('exams.store') }}">
                                         @csrf
                                         <div class="form-group mb-3">
-                                            <label class="font-weight-semibold">{{ __('Examination Name') }}: <span class="text-danger">*</span></label>
-                                            <input name="name" value="{{ old('name') }}" required type="text" class="form-control" placeholder="{{ __('e.g. First Terminal Examination 2083') }}">
+                                            <label class="font-weight-semibold" for="name">{{ __('Examination Name') }}: <span class="text-danger">*</span></label>
+                                            <input name="name" value="{{ old('name') }}" required type="text" class="form-control" placeholder="{{ __('e.g. First Terminal Examination 2083') }}" id="name">
                                             <span class="form-text text-muted font-size-xs">{{ __('Official title displayed on marksheets, report cards, and student grade profiles.') }}</span>
                                         </div>
 
                                         <div class="row">
                                             <div class="col-md-6 form-group mb-3">
-                                                <label class="font-weight-semibold">{{ __('Evaluation Type') }}: <span class="text-danger">*</span></label>
-                                                <select class="form-control select" name="exam_type">
+                                                <label class="font-weight-semibold" for="exam_type">{{ __('Evaluation Type') }}: <span class="text-danger">*</span></label>
+                                                <select class="form-control select" name="exam_type" id="exam_type">
                                                     <option value="final">{{ __('End-Semester Final Examination (सत्रान्त परीक्षा)') }}</option>
                                                     <option value="internal">{{ __('Internal Assessment / Mid-Term (आन्तरिक मूल्याङ्कन)') }}</option>
                                                     <option value="practical">{{ __('Practical / Lab Viva (प्रयोगात्मक परीक्षा)') }}</option>
@@ -340,8 +340,8 @@
 
                                         <div class="row">
                                             <div class="col-md-6 form-group mb-3">
-                                                <label class="font-weight-semibold">{{ __('Program Scope (Optional)') }}:</label>
-                                                <select class="form-control select-search" name="program_id">
+                                                <label class="font-weight-semibold" for="program_id">{{ __('Program Scope (Optional)') }}:</label>
+                                                <select class="form-control select-search" name="program_id" id="program_id">
                                                     <option value="">{{ __('All Programs (College-wide)') }}</option>
                                                     @foreach(($programs ?? collect()) as $prog)
                                                         <option value="{{ $prog->id }}">{{ $prog->code }} - {{ $prog->name }}</option>
@@ -349,8 +349,8 @@
                                                 </select>
                                             </div>
                                             <div class="col-md-6 form-group mb-3">
-                                                <label class="font-weight-semibold">{{ __('Target Semester Cohort (Optional)') }}:</label>
-                                                <select class="form-control select-search" name="my_class_id">
+                                                <label class="font-weight-semibold" for="my_class_id">{{ __('Target Semester Cohort (Optional)') }}:</label>
+                                                <select class="form-control select-search" name="my_class_id" id="my_class_id">
                                                     <option value="">{{ __('All Semesters') }}</option>
                                                     @foreach(($my_classes ?? collect()) as $mc)
                                                         <option value="{{ $mc->id }}">{{ $mc->name }}</option>
@@ -361,21 +361,21 @@
 
                                         <div class="row">
                                             <div class="col-md-6 form-group mb-3">
-                                                <label class="font-weight-semibold">{{ __('Start Date (Bikram Sambat)') }}:</label>
-                                                <input name="start_date_bs" value="{{ old('start_date_bs') }}" type="text" class="form-control nepali-date" placeholder="YYYY-MM-DD (BS)">
+                                                <label class="font-weight-semibold" for="start_date_bs">{{ __('Start Date (Bikram Sambat)') }}:</label>
+                                                <input name="start_date_bs" value="{{ old('start_date_bs') }}" type="text" class="form-control nepali-date" placeholder="YYYY-MM-DD (BS)" id="start_date_bs">
                                                 <span class="form-text text-muted font-size-xs">{{ __('e.g. 2083-05-15') }}</span>
                                             </div>
 
                                             <div class="col-md-6 form-group mb-3">
-                                                <label class="font-weight-semibold">{{ __('End Date (Bikram Sambat)') }}:</label>
-                                                <input name="end_date_bs" value="{{ old('end_date_bs') }}" type="text" class="form-control nepali-date" placeholder="YYYY-MM-DD (BS)">
+                                                <label class="font-weight-semibold" for="end_date_bs">{{ __('End Date (Bikram Sambat)') }}:</label>
+                                                <input name="end_date_bs" value="{{ old('end_date_bs') }}" type="text" class="form-control nepali-date" placeholder="YYYY-MM-DD (BS)" id="end_date_bs">
                                                 <span class="form-text text-muted font-size-xs">{{ __('e.g. 2083-05-25') }}</span>
                                             </div>
                                         </div>
 
                                         <div class="form-group mb-3">
-                                            <label class="font-weight-semibold">{{ __('Initial Publication Status') }}:</label>
-                                            <select class="form-control select" name="status">
+                                            <label class="font-weight-semibold" for="status">{{ __('Initial Publication Status') }}:</label>
+                                            <select class="form-control select" name="status" id="status">
                                                 <option value="draft">{{ __('Draft (मस्यौदा) — Hidden from students') }}</option>
                                                 <option value="scheduled">{{ __('Scheduled (तालिकाबद्ध) — Calendar visible') }}</option>
                                                 <option value="ongoing">{{ __('Ongoing (सञ्चालनमा) — Exams in progress') }}</option>
@@ -385,8 +385,8 @@
                                         </div>
 
                                         <div class="form-group mb-4">
-                                            <label class="font-weight-semibold">{{ __('Description / Guidelines') }}:</label>
-                                            <textarea name="description" class="form-control" rows="2" placeholder="{{ __('Optional exam guidelines, instructions, or evaluation criteria') }}">{{ old('description') }}</textarea>
+                                            <label class="font-weight-semibold" for="description">{{ __('Description / Guidelines') }}:</label>
+                                            <textarea name="description" class="form-control" rows="2" placeholder="{{ __('Optional exam guidelines, instructions, or evaluation criteria') }}" id="description">{{ old('description') }}</textarea>
                                         </div>
 
                                         <div class="text-right">

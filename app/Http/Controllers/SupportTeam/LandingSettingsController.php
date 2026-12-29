@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AdmissionInquiry;
 use App\Models\EntranceResult;
 use App\Models\Setting;
+use App\Services\CacheService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -24,7 +25,7 @@ class LandingSettingsController extends Controller
      */
     public function index()
     {
-        $settings = Setting::all()->pluck('description', 'type');
+        $settings = collect(app(CacheService::class)->getSettingsMap());
 
         $hasInquiriesTable = Schema::hasTable('admission_inquiries');
         $hasResultsTable = Schema::hasTable('entrance_results');

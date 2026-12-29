@@ -46,7 +46,7 @@
                                                     Date <span class="text-danger">*</span></label>
                                                 <div class="col-lg-9">
                                                     <input id="edit-exam-date-{{ $tt->id }}" autocomplete="off" name="exam_date"
-                                                           value="{{ $tt->exam_date }}" required
+                                                           value="{{ old('exam_date', $tt->exam_date) }}" required
                                                            type="text" class="form-control date-pick"
                                                            placeholder="Select Date...">
                                                 </div>
@@ -99,7 +99,7 @@
                                             <div class="form-group row clz-custom-label-group" style="{{ ($tt->entry_type ?? 'subject') === 'subject' ? 'display:none;' : '' }}">
                                                 <label for="edit-label-{{ $tt->id }}" class="col-lg-3 col-form-label font-weight-semibold">{{ __('Label') }}</label>
                                                 <div class="col-lg-9">
-                                                    <input id="edit-label-{{ $tt->id }}" type="text" class="form-control" name="custom_label" value="{{ $tt->custom_label }}">
+                                                    <input id="edit-label-{{ $tt->id }}" type="text" class="form-control" name="custom_label" value="{{ old('custom_label', $tt->custom_label) }}">
                                                 </div>
                                             </div>
                                         @endif
@@ -155,10 +155,10 @@
                                             <div class="form-group row">
                                                 <label for="edit-inst-{{ $tt->id }}" class="col-lg-3 col-form-label font-weight-semibold">{{ __('Instructor') }}</label>
                                                 <div class="col-lg-5 mb-2 mb-lg-0">
-                                                    <input id="edit-inst-{{ $tt->id }}" type="text" class="form-control" name="instructor_label" value="{{ $tt->instructor_label }}" placeholder="{{ __('Initials') }}">
+                                                    <input id="edit-inst-{{ $tt->id }}" type="text" class="form-control" name="instructor_label" value="{{ old('instructor_label', $tt->instructor_label) }}" placeholder="{{ __('Initials') }}">
                                                 </div>
                                                 <div class="col-lg-4">
-                                                    <input type="text" class="form-control" name="room" value="{{ $tt->room }}" placeholder="{{ __('Room') }}">
+                                                    <input type="text" class="form-control" name="room" value="{{ old('room', $tt->room) }}" placeholder="{{ __('Room') }}">
                                                 </div>
                                             </div>
 

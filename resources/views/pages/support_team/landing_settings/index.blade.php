@@ -85,7 +85,7 @@
 
         <div class="col-sm-6 col-xl-3 mb-3 mb-xl-0">
             @php $isOpen = ($settings['admissions_open'] ?? '1') === '1'; @endphp
-            <div class="card sms-stat-card border-0 shadow-sm h-100" style="border-radius: 12px; border-left: 4px solid {{ $isOpen ? '#10b981' : '#ef4444' }} !important;">
+            <div class="card sms-stat-card border-0 shadow-sm h-100" style="border-radius: 10px;">
                 <div class="card-body p-3">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
@@ -131,7 +131,7 @@
         </div>
 
         <div class="card-body p-3 p-md-4">
-            <form method="post" action="{{ route('landing_settings.update') }}" enctype="multipart/form-data">
+            <form method="post" action="{{ route('landing_settings.update') }}" enctype="multipart/form-data" data-warn-unsaved="true">
                 @csrf
 
                 {{-- Section 1: Admissions Banner Status --}}
@@ -232,23 +232,23 @@
 
                     {{-- College Identity --}}
                     <div class="form-group row mb-4">
-                        <label class="col-lg-3 col-form-label font-weight-semibold text-dark">{{ __('College / System Name') }}:</label>
+                        <label class="col-lg-3 col-form-label font-weight-semibold text-dark" for="system_name">{{ __('College / System Name') }}:</label>
                         <div class="col-lg-9">
-                            <input name="system_name" value="{{ $settings['system_name'] ?? 'Manmohan Memorial Polytechnic' }}" type="text" class="form-control" required>
+                            <input name="system_name" value="{{ old('system_name', $settings['system_name'] ?? 'Manmohan Memorial Polytechnic') }}" type="text" class="form-control" required id="system_name">
                         </div>
                     </div>
 
                     <div class="form-group row mb-4">
-                        <label class="col-lg-3 col-form-label font-weight-semibold text-dark">{{ __('System Title / Tagline') }}:</label>
+                        <label class="col-lg-3 col-form-label font-weight-semibold text-dark" for="system_title">{{ __('System Title / Tagline') }}:</label>
                         <div class="col-lg-9">
-                            <input name="system_title" value="{{ $settings['system_title'] ?? 'MMP' }}" type="text" class="form-control">
+                            <input name="system_title" value="{{ old('system_title', $settings['system_title'] ?? 'MMP') }}" type="text" class="form-control" id="system_title">
                         </div>
                     </div>
 
                     <div class="form-group row mb-4">
                         <label class="col-lg-3 col-form-label font-weight-semibold text-dark">{{ __('College Logo') }}:</label>
                         <div class="col-lg-5 mb-2 mb-lg-0">
-                            <input name="landing_logo" value="{{ $settings['landing_logo'] ?? 'landing_assets/uploads/mmp_brand_logo.png' }}" type="text" class="form-control" placeholder="landing_assets/uploads/mmp_brand_logo.png">
+                            <input name="landing_logo" value="{{ old('landing_logo', $settings['landing_logo'] ?? 'landing_assets/uploads/mmp_brand_logo.png') }}" type="text" class="form-control" placeholder="landing_assets/uploads/mmp_brand_logo.png">
                         </div>
                         <div class="col-lg-4">
                             <input name="landing_logo_file" type="file" accept="image/*" class="form-control-file font-size-sm">
@@ -258,7 +258,7 @@
                     <div class="form-group row mb-0">
                         <label class="col-lg-3 col-form-label font-weight-semibold text-dark">{{ __('Site Favicon') }}:</label>
                         <div class="col-lg-5 mb-2 mb-lg-0">
-                            <input name="landing_favicon" value="{{ $settings['landing_favicon'] ?? 'global_assets/images/favicon.png' }}" type="text" class="form-control" placeholder="global_assets/images/favicon.png">
+                            <input name="landing_favicon" value="{{ old('landing_favicon', $settings['landing_favicon'] ?? 'global_assets/images/favicon.png') }}" type="text" class="form-control" placeholder="global_assets/images/favicon.png">
                         </div>
                         <div class="col-lg-4">
                             <input name="landing_favicon_file" type="file" accept="image/*" class="form-control-file font-size-sm">
@@ -268,7 +268,7 @@
                     <div class="form-group row mb-0">
                         <label class="col-lg-3 col-form-label font-weight-semibold text-dark">{{ __('Campus Prospectus Image') }}:</label>
                         <div class="col-lg-5 mb-2 mb-lg-0">
-                            <input name="pamphlet_image" value="{{ $settings['pamphlet_image'] ?? 'landing_assets/images/school_pamphlet.jpg' }}" type="text" class="form-control" placeholder="landing_assets/images/school_pamphlet.jpg">
+                            <input name="pamphlet_image" value="{{ old('pamphlet_image', $settings['pamphlet_image'] ?? 'landing_assets/images/school_pamphlet.jpg') }}" type="text" class="form-control" placeholder="landing_assets/images/school_pamphlet.jpg">
                         </div>
                         <div class="col-lg-4">
                             <input name="pamphlet_image_file" type="file" accept="image/*" class="form-control-file font-size-sm">
@@ -276,40 +276,40 @@
                     </div>
 
                     <div class="form-group row">
-                        <label class="col-lg-3 col-form-label font-weight-semibold text-dark">{{ __('Admissions Badge Text') }}:</label>
+                        <label class="col-lg-3 col-form-label font-weight-semibold text-dark" for="hero_badge_text">{{ __('Admissions Badge Text') }}:</label>
                         <div class="col-lg-9">
-                            <input name="hero_badge_text" value="{{ $settings['hero_badge_text'] ?? 'Admissions open for academic session 2083/84 B.S.' }}" type="text" class="form-control">
+                            <input name="hero_badge_text" value="{{ old('hero_badge_text', $settings['hero_badge_text'] ?? 'Admissions open for academic session 2083/84 B.S.') }}" type="text" class="form-control" id="hero_badge_text">
                         </div>
                     </div>
 
                     <div class="form-group row">
-                        <label class="col-lg-3 col-form-label font-weight-semibold text-dark">{{ __('Hero Main Heading') }}:</label>
+                        <label class="col-lg-3 col-form-label font-weight-semibold text-dark" for="hero_title">{{ __('Hero Main Heading') }}:</label>
                         <div class="col-lg-9">
-                            <input name="hero_title" value="{{ $settings['hero_title'] ?? 'Inspiring Academic Excellence, Leadership & Character.' }}" type="text" class="form-control" required>
+                            <input name="hero_title" value="{{ old('hero_title', $settings['hero_title'] ?? 'Inspiring Academic Excellence, Leadership & Character.') }}" type="text" class="form-control" required id="hero_title">
                         </div>
                     </div>
 
                     <div class="form-group row">
-                        <label class="col-lg-3 col-form-label font-weight-semibold text-dark">{{ __('Hero Subtitle / Description') }}:</label>
+                        <label class="col-lg-3 col-form-label font-weight-semibold text-dark" for="hero_subtitle">{{ __('Hero Subtitle / Description') }}:</label>
                         <div class="col-lg-9">
-                            <textarea name="hero_subtitle" rows="3" class="form-control" required>{{ $settings['hero_subtitle'] ?? 'Nurturing young minds from Early Childhood through Grade 12 with forward-thinking STEM laboratories, comprehensive humanities, and dedicated character discipline in Koshi Province.' }}</textarea>
+                            <textarea name="hero_subtitle" rows="3" class="form-control" required id="hero_subtitle">{{ old('hero_subtitle', $settings['hero_subtitle'] ?? 'Nurturing young minds from Early Childhood through Grade 12 with forward-thinking STEM laboratories, comprehensive humanities, and dedicated character discipline in Koshi Province.') }}</textarea>
                         </div>
                     </div>
 
                     <div class="form-group row">
                         <label class="col-lg-3 col-form-label font-weight-semibold text-dark">{{ __('Hero CTA Buttons') }}:</label>
                         <div class="col-lg-4 mb-2 mb-lg-0">
-                            <input name="hero_cta_primary_text" value="{{ $settings['hero_cta_primary_text'] ?? 'Explore campus life & events' }}" type="text" class="form-control" placeholder="Primary button label">
+                            <input name="hero_cta_primary_text" value="{{ old('hero_cta_primary_text', $settings['hero_cta_primary_text'] ?? 'Explore campus life & events') }}" type="text" class="form-control" placeholder="Primary button label">
                         </div>
                         <div class="col-lg-5">
-                            <input name="hero_cta_secondary_text" value="{{ $settings['hero_cta_secondary_text'] ?? 'Admissions inquiry' }}" type="text" class="form-control" placeholder="Secondary button label">
+                            <input name="hero_cta_secondary_text" value="{{ old('hero_cta_secondary_text', $settings['hero_cta_secondary_text'] ?? 'Admissions inquiry') }}" type="text" class="form-control" placeholder="Secondary button label">
                         </div>
                     </div>
 
                     <div class="form-group row">
                         <label class="col-lg-3 col-form-label font-weight-semibold text-dark">{{ __('Hero Background Video (MP4)') }}:</label>
                         <div class="col-lg-5 mb-2 mb-lg-0">
-                            <input name="hero_video_url" value="{{ $settings['hero_video_url'] ?? 'landing_assets/videos/hero-drone.mp4' }}" type="text" class="form-control" placeholder="landing_assets/videos/hero-drone.mp4">
+                            <input name="hero_video_url" value="{{ old('hero_video_url', $settings['hero_video_url'] ?? 'landing_assets/videos/hero-drone.mp4') }}" type="text" class="form-control" placeholder="landing_assets/videos/hero-drone.mp4">
                         </div>
                         <div class="col-lg-4">
                             <input name="hero_video_file" type="file" accept="video/mp4,video/webm,video/ogg" class="form-control-file font-size-sm">
@@ -319,7 +319,7 @@
                     <div class="form-group row">
                         <label class="col-lg-3 col-form-label font-weight-semibold text-dark">{{ __('Hero Poster Image') }}:</label>
                         <div class="col-lg-5 mb-2 mb-lg-0">
-                            <input name="hero_poster_url" value="{{ $settings['hero_poster_url'] ?? 'landing_assets/images/facilities/robotics_lab.jpg' }}" type="text" class="form-control" placeholder="landing_assets/images/facilities/robotics_lab.jpg">
+                            <input name="hero_poster_url" value="{{ old('hero_poster_url', $settings['hero_poster_url'] ?? 'landing_assets/images/facilities/robotics_lab.jpg') }}" type="text" class="form-control" placeholder="landing_assets/images/facilities/robotics_lab.jpg">
                         </div>
                         <div class="col-lg-4">
                             <input name="hero_poster_file" type="file" accept="image/*" class="form-control-file font-size-sm">
@@ -329,10 +329,10 @@
                     <div class="form-group row mb-0">
                         <label class="col-lg-3 col-form-label font-weight-semibold text-dark">{{ __('Established Heritage & Location') }}:</label>
                         <div class="col-lg-5 mb-2 mb-lg-0">
-                            <input name="established_year" value="{{ $settings['established_year'] ?? '2052 B.S. (1995 A.D.)' }}" type="text" class="form-control" placeholder="Established Year">
+                            <input name="established_year" value="{{ old('established_year', $settings['established_year'] ?? '2052 B.S. (1995 A.D.)') }}" type="text" class="form-control" placeholder="Established Year">
                         </div>
                         <div class="col-lg-4">
-                            <input name="landing_location_tag" value="{{ $settings['landing_location_tag'] ?? 'Koshi Province' }}" type="text" class="form-control" placeholder="Header Location Tag">
+                            <input name="landing_location_tag" value="{{ old('landing_location_tag', $settings['landing_location_tag'] ?? 'Koshi Province') }}" type="text" class="form-control" placeholder="Header Location Tag">
                         </div>
                     </div>
                 </div>
@@ -347,12 +347,12 @@
                         <div class="col-md-3 mb-3 mb-md-0">
                             <div class="p-3 bg-light rounded border h-100">
                                 <div class="form-group mb-2">
-                                    <label class="font-weight-semibold text-dark">{{ __('Institutional Legacy Value') }}:</label>
-                                    <input name="stat_experience" value="{{ $settings['stat_experience'] ?? '30+' }}" type="text" class="form-control" placeholder="e.g. 30+">
+                                    <label class="font-weight-semibold text-dark" for="stat_experience">{{ __('Institutional Legacy Value') }}:</label>
+                                    <input name="stat_experience" value="{{ old('stat_experience', $settings['stat_experience'] ?? '30+') }}" type="text" class="form-control" placeholder="e.g. 30+" id="stat_experience">
                                 </div>
                                 <div class="form-group mb-0">
-                                    <label class="font-weight-semibold text-muted font-size-xs">{{ __('Label') }}:</label>
-                                    <input name="stat_experience_label" value="{{ $settings['stat_experience_label'] ?? 'Years of Academic Heritage' }}" type="text" class="form-control form-control-sm">
+                                    <label class="font-weight-semibold text-muted font-size-xs" for="stat_experience_label">{{ __('Label') }}:</label>
+                                    <input name="stat_experience_label" value="{{ old('stat_experience_label', $settings['stat_experience_label'] ?? 'Years of Academic Heritage') }}" type="text" class="form-control form-control-sm" id="stat_experience_label">
                                 </div>
                             </div>
                         </div>
@@ -360,12 +360,12 @@
                         <div class="col-md-3 mb-3 mb-md-0">
                             <div class="p-3 bg-light rounded border h-100">
                                 <div class="form-group mb-2">
-                                    <label class="font-weight-semibold text-dark">{{ __('Enrolled Scholars Value') }}:</label>
-                                    <input name="stat_students" value="{{ $settings['stat_students'] ?? '1,850+' }}" type="text" class="form-control" placeholder="e.g. 1,850+">
+                                    <label class="font-weight-semibold text-dark" for="stat_students">{{ __('Enrolled Scholars Value') }}:</label>
+                                    <input name="stat_students" value="{{ old('stat_students', $settings['stat_students'] ?? '1,850+') }}" type="text" class="form-control" placeholder="e.g. 1,850+" id="stat_students">
                                 </div>
                                 <div class="form-group mb-0">
-                                    <label class="font-weight-semibold text-muted font-size-xs">{{ __('Label') }}:</label>
-                                    <input name="stat_students_label" value="{{ $settings['stat_students_label'] ?? 'Active Enrolled Scholars' }}" type="text" class="form-control form-control-sm">
+                                    <label class="font-weight-semibold text-muted font-size-xs" for="stat_students_label">{{ __('Label') }}:</label>
+                                    <input name="stat_students_label" value="{{ old('stat_students_label', $settings['stat_students_label'] ?? 'Active Enrolled Scholars') }}" type="text" class="form-control form-control-sm" id="stat_students_label">
                                 </div>
                             </div>
                         </div>
@@ -373,12 +373,12 @@
                         <div class="col-md-3 mb-3 mb-md-0">
                             <div class="p-3 bg-light rounded border h-100">
                                 <div class="form-group mb-2">
-                                    <label class="font-weight-semibold text-dark">{{ __('Board Pass Rate Value') }}:</label>
-                                    <input name="stat_pass_rate" value="{{ $settings['stat_pass_rate'] ?? '99.4%' }}" type="text" class="form-control" placeholder="e.g. 99.4%">
+                                    <label class="font-weight-semibold text-dark" for="stat_pass_rate">{{ __('Board Pass Rate Value') }}:</label>
+                                    <input name="stat_pass_rate" value="{{ old('stat_pass_rate', $settings['stat_pass_rate'] ?? '99.4%') }}" type="text" class="form-control" placeholder="e.g. 99.4%" id="stat_pass_rate">
                                 </div>
                                 <div class="form-group mb-0">
-                                    <label class="font-weight-semibold text-muted font-size-xs">{{ __('Label') }}:</label>
-                                    <input name="stat_pass_rate_label" value="{{ $settings['stat_pass_rate_label'] ?? 'Board Examination Success' }}" type="text" class="form-control form-control-sm">
+                                    <label class="font-weight-semibold text-muted font-size-xs" for="stat_pass_rate_label">{{ __('Label') }}:</label>
+                                    <input name="stat_pass_rate_label" value="{{ old('stat_pass_rate_label', $settings['stat_pass_rate_label'] ?? 'Board Examination Success') }}" type="text" class="form-control form-control-sm" id="stat_pass_rate_label">
                                 </div>
                             </div>
                         </div>
@@ -386,12 +386,12 @@
                         <div class="col-md-3">
                             <div class="p-3 bg-light rounded border h-100">
                                 <div class="form-group mb-2">
-                                    <label class="font-weight-semibold text-dark">{{ __('Dedicated Faculty Value') }}:</label>
-                                    <input name="stat_teachers" value="{{ $settings['stat_teachers'] ?? '95+' }}" type="text" class="form-control" placeholder="e.g. 95+">
+                                    <label class="font-weight-semibold text-dark" for="stat_teachers">{{ __('Dedicated Faculty Value') }}:</label>
+                                    <input name="stat_teachers" value="{{ old('stat_teachers', $settings['stat_teachers'] ?? '95+') }}" type="text" class="form-control" placeholder="e.g. 95+" id="stat_teachers">
                                 </div>
                                 <div class="form-group mb-0">
-                                    <label class="font-weight-semibold text-muted font-size-xs">{{ __('Label') }}:</label>
-                                    <input name="stat_teachers_label" value="{{ $settings['stat_teachers_label'] ?? 'Dedicated Qualified Faculty' }}" type="text" class="form-control form-control-sm">
+                                    <label class="font-weight-semibold text-muted font-size-xs" for="stat_teachers_label">{{ __('Label') }}:</label>
+                                    <input name="stat_teachers_label" value="{{ old('stat_teachers_label', $settings['stat_teachers_label'] ?? 'Dedicated Qualified Faculty') }}" type="text" class="form-control form-control-sm" id="stat_teachers_label">
                                 </div>
                             </div>
                         </div>
@@ -414,16 +414,16 @@
 
                     <div class="row mb-3">
                         <div class="col-md-3 mb-2 mb-md-0">
-                            <label class="font-weight-semibold text-dark font-size-sm">{{ __('Section Tag') }}:</label>
-                            <input name="programs_tag" value="{{ $settings['programs_tag'] ?? 'CTEVT Diploma Programs' }}" type="text" class="form-control form-control-sm">
+                            <label class="font-weight-semibold text-dark font-size-sm" for="programs_tag">{{ __('Section Tag') }}:</label>
+                            <input name="programs_tag" value="{{ old('programs_tag', $settings['programs_tag'] ?? 'CTEVT Diploma Programs') }}" type="text" class="form-control form-control-sm" id="programs_tag">
                         </div>
                         <div class="col-md-4 mb-2 mb-md-0">
-                            <label class="font-weight-semibold text-dark font-size-sm">{{ __('Section Heading') }}:</label>
-                            <input name="programs_title" value="{{ $settings['programs_title'] ?? 'Our Diploma Programs (3 Years / 6 Semesters)' }}" type="text" class="form-control form-control-sm">
+                            <label class="font-weight-semibold text-dark font-size-sm" for="programs_title">{{ __('Section Heading') }}:</label>
+                            <input name="programs_title" value="{{ old('programs_title', $settings['programs_title'] ?? 'Our Diploma Programs (3 Years / 6 Semesters)') }}" type="text" class="form-control form-control-sm" id="programs_title">
                         </div>
                         <div class="col-md-5">
-                            <label class="font-weight-semibold text-dark font-size-sm">{{ __('Section Subtitle') }}:</label>
-                            <input name="programs_subtitle" value="{{ $settings['programs_subtitle'] ?? 'CTEVT-affiliated diploma engineering programs combining classroom theory, workshops, and practical industrial training.' }}" type="text" class="form-control form-control-sm">
+                            <label class="font-weight-semibold text-dark font-size-sm" for="programs_subtitle">{{ __('Section Subtitle') }}:</label>
+                            <input name="programs_subtitle" value="{{ old('programs_subtitle', $settings['programs_subtitle'] ?? 'CTEVT-affiliated diploma engineering programs combining classroom theory, workshops, and practical industrial training.') }}" type="text" class="form-control form-control-sm" id="programs_subtitle">
                         </div>
                     </div>
 
@@ -435,11 +435,11 @@
                                     <div class="row">
                                         <div class="col-sm-7 form-group mb-2">
                                             <label class="font-weight-semibold text-dark font-size-xs">{{ __('Title') }}</label>
-                                            <input name="program_{{ $idx }}_title" value="{{ $settings["program_{$idx}_title"] ?? $def['title'] }}" type="text" class="form-control form-control-sm">
+                                            <input name="program_{{ $idx }}_title" value="{{ old('program_' . ($idx) . '_title', $settings["program_{$idx}_title"] ?? $def['title']) }}" type="text" class="form-control form-control-sm">
                                         </div>
                                         <div class="col-sm-5 form-group mb-2">
                                             <label class="font-weight-semibold text-dark font-size-xs">{{ __('Grade Range') }}</label>
-                                            <input name="program_{{ $idx }}_grade" value="{{ $settings["program_{$idx}_grade"] ?? $def['grade'] }}" type="text" class="form-control form-control-sm">
+                                            <input name="program_{{ $idx }}_grade" value="{{ old('program_' . ($idx) . '_grade', $settings["program_{$idx}_grade"] ?? $def['grade']) }}" type="text" class="form-control form-control-sm">
                                         </div>
                                     </div>
                                     <div class="form-group mb-2">
@@ -448,7 +448,7 @@
                                     </div>
                                     <div class="row align-items-center">
                                         <div class="col-sm-7 mb-1 mb-sm-0">
-                                            <input name="program_{{ $idx }}_image" value="{{ $settings["program_{$idx}_image"] ?? $def['image'] }}" type="text" class="form-control form-control-sm" placeholder="Image path">
+                                            <input name="program_{{ $idx }}_image" value="{{ old('program_' . ($idx) . '_image', $settings["program_{$idx}_image"] ?? $def['image']) }}" type="text" class="form-control form-control-sm" placeholder="Image path">
                                         </div>
                                         <div class="col-sm-5">
                                             <input name="program_{{ $idx }}_image_file" type="file" accept="image/*" class="form-control-file font-size-xs">
@@ -478,16 +478,16 @@
 
                     <div class="row mb-3">
                         <div class="col-md-3 mb-2 mb-md-0">
-                            <label class="font-weight-semibold text-dark font-size-sm">{{ __('Section Tag') }}:</label>
-                            <input name="facilities_tag" value="{{ $settings['facilities_tag'] ?? 'Campus Infrastructure' }}" type="text" class="form-control form-control-sm">
+                            <label class="font-weight-semibold text-dark font-size-sm" for="facilities_tag">{{ __('Section Tag') }}:</label>
+                            <input name="facilities_tag" value="{{ old('facilities_tag', $settings['facilities_tag'] ?? 'Campus Infrastructure') }}" type="text" class="form-control form-control-sm" id="facilities_tag">
                         </div>
                         <div class="col-md-4 mb-2 mb-md-0">
-                            <label class="font-weight-semibold text-dark font-size-sm">{{ __('Section Heading') }}:</label>
-                            <input name="facilities_title" value="{{ $settings['facilities_title'] ?? 'World-Class Learning Facilities' }}" type="text" class="form-control form-control-sm">
+                            <label class="font-weight-semibold text-dark font-size-sm" for="facilities_title">{{ __('Section Heading') }}:</label>
+                            <input name="facilities_title" value="{{ old('facilities_title', $settings['facilities_title'] ?? 'World-Class Learning Facilities') }}" type="text" class="form-control form-control-sm" id="facilities_title">
                         </div>
                         <div class="col-md-5">
-                            <label class="font-weight-semibold text-dark font-size-sm">{{ __('Section Subtitle') }}:</label>
-                            <input name="facilities_subtitle" value="{{ $settings['facilities_subtitle'] ?? 'State-of-the-art infrastructure designed to foster hands-on exploration, physical health, and technological mastery.' }}" type="text" class="form-control form-control-sm">
+                            <label class="font-weight-semibold text-dark font-size-sm" for="facilities_subtitle">{{ __('Section Subtitle') }}:</label>
+                            <input name="facilities_subtitle" value="{{ old('facilities_subtitle', $settings['facilities_subtitle'] ?? 'State-of-the-art infrastructure designed to foster hands-on exploration, physical health, and technological mastery.') }}" type="text" class="form-control form-control-sm" id="facilities_subtitle">
                         </div>
                     </div>
 
@@ -498,14 +498,14 @@
                                     <div class="font-weight-bold text-info font-size-sm mb-2">{{ __('Facility Card') }} #{{ $idx }}</div>
                                     <div class="form-group mb-2">
                                         <label class="font-weight-semibold text-dark font-size-xs">{{ __('Title') }}</label>
-                                        <input name="facility_{{ $idx }}_title" value="{{ $settings["facility_{$idx}_title"] ?? $def['title'] }}" type="text" class="form-control form-control-sm">
+                                        <input name="facility_{{ $idx }}_title" value="{{ old('facility_' . ($idx) . '_title', $settings["facility_{$idx}_title"] ?? $def['title']) }}" type="text" class="form-control form-control-sm">
                                     </div>
                                     <div class="form-group mb-2">
                                         <label class="font-weight-semibold text-dark font-size-xs">{{ __('Description') }}</label>
                                         <textarea name="facility_{{ $idx }}_desc" rows="2" class="form-control form-control-sm">{{ $settings["facility_{$idx}_desc"] ?? $def['desc'] }}</textarea>
                                     </div>
                                     <div class="form-group mb-1">
-                                        <input name="facility_{{ $idx }}_image" value="{{ $settings["facility_{$idx}_image"] ?? $def['image'] }}" type="text" class="form-control form-control-sm" placeholder="Image path">
+                                        <input name="facility_{{ $idx }}_image" value="{{ old('facility_' . ($idx) . '_image', $settings["facility_{$idx}_image"] ?? $def['image']) }}" type="text" class="form-control form-control-sm" placeholder="Image path">
                                     </div>
                                     <div>
                                         <input name="facility_{{ $idx }}_image_file" type="file" accept="image/*" class="form-control-file font-size-xs">
@@ -524,16 +524,16 @@
 
                     <div class="row mb-3">
                         <div class="col-md-3 mb-2 mb-md-0">
-                            <label class="font-weight-semibold text-dark font-size-sm">{{ __('Section Tag') }}:</label>
-                            <input name="leadership_tag" value="{{ $settings['leadership_tag'] ?? 'Leadership Vision' }}" type="text" class="form-control form-control-sm">
+                            <label class="font-weight-semibold text-dark font-size-sm" for="leadership_tag">{{ __('Section Tag') }}:</label>
+                            <input name="leadership_tag" value="{{ old('leadership_tag', $settings['leadership_tag'] ?? 'Leadership Vision') }}" type="text" class="form-control form-control-sm" id="leadership_tag">
                         </div>
                         <div class="col-md-4 mb-2 mb-md-0">
-                            <label class="font-weight-semibold text-dark font-size-sm">{{ __('Section Heading') }}:</label>
-                            <input name="leadership_title" value="{{ $settings['leadership_title'] ?? 'Guided by Educational Pioneers' }}" type="text" class="form-control form-control-sm">
+                            <label class="font-weight-semibold text-dark font-size-sm" for="leadership_title">{{ __('Section Heading') }}:</label>
+                            <input name="leadership_title" value="{{ old('leadership_title', $settings['leadership_title'] ?? 'Guided by Educational Pioneers') }}" type="text" class="form-control form-control-sm" id="leadership_title">
                         </div>
                         <div class="col-md-5">
-                            <label class="font-weight-semibold text-dark font-size-sm">{{ __('Section Subtitle') }}:</label>
-                            <input name="leadership_subtitle" value="{{ $settings['leadership_subtitle'] ?? '' }}" type="text" class="form-control form-control-sm" placeholder="Leave blank for default school message">
+                            <label class="font-weight-semibold text-dark font-size-sm" for="leadership_subtitle">{{ __('Section Subtitle') }}:</label>
+                            <input name="leadership_subtitle" value="{{ old('leadership_subtitle', $settings['leadership_subtitle'] ?? '') }}" type="text" class="form-control form-control-sm" placeholder="Leave blank for default school message" id="leadership_subtitle">
                         </div>
                     </div>
 
@@ -541,23 +541,23 @@
                         <div class="col-md-4 mb-3 mb-md-0">
                             <div class="p-3 bg-light rounded border h-100">
                                 <div class="form-group mb-2">
-                                    <label class="font-weight-semibold text-dark">{{ __('Principal Name') }}:</label>
-                                    <input name="principal_name" value="{{ $settings['principal_name'] ?? '' }}" type="text" class="form-control form-control-sm" placeholder="e.g. Principal">
+                                    <label class="font-weight-semibold text-dark" for="principal_name">{{ __('Principal Name') }}:</label>
+                                    <input name="principal_name" value="{{ old('principal_name', $settings['principal_name'] ?? '') }}" type="text" class="form-control form-control-sm" placeholder="e.g. Principal" id="principal_name">
                                 </div>
                                 <div class="form-group mb-2">
-                                    <label class="font-weight-semibold text-dark font-size-xs">{{ __('Principal Title') }}:</label>
-                                    <input name="principal_title" value="{{ $settings['principal_title'] ?? 'Principal & Academic Head' }}" type="text" class="form-control form-control-sm">
+                                    <label class="font-weight-semibold text-dark font-size-xs" for="principal_title">{{ __('Principal Title') }}:</label>
+                                    <input name="principal_title" value="{{ old('principal_title', $settings['principal_title'] ?? 'Principal & Academic Head') }}" type="text" class="form-control form-control-sm" id="principal_title">
                                 </div>
                                 <div class="form-group mb-2">
-                                    <label class="font-weight-semibold text-dark font-size-xs">{{ __('Department Badge') }}:</label>
-                                    <input name="principal_badge" value="{{ $settings['principal_badge'] ?? 'Academic Administration' }}" type="text" class="form-control form-control-sm">
+                                    <label class="font-weight-semibold text-dark font-size-xs" for="principal_badge">{{ __('Department Badge') }}:</label>
+                                    <input name="principal_badge" value="{{ old('principal_badge', $settings['principal_badge'] ?? 'Academic Administration') }}" type="text" class="form-control form-control-sm" id="principal_badge">
                                 </div>
                                 <div class="form-group mb-2">
                                     <label class="font-weight-semibold text-dark font-size-xs">{{ __('Vision Quote') }}:</label>
-                                    <textarea name="principal_quote" rows="2" class="form-control form-control-sm">{{ $settings['principal_quote'] ?? 'Our institution stands as a beacon of academic excellence and holistic student formation. Our mission is to inspire critical thinking, foster ethical leadership, and equip scholars with 21st-century competencies.' }}</textarea>
+                                    <textarea name="principal_quote" rows="2" class="form-control form-control-sm">{{ old('principal_quote', $settings['principal_quote'] ?? 'Our institution stands as a beacon of academic excellence and holistic student formation. Our mission is to inspire critical thinking, foster ethical leadership, and equip scholars with 21st-century competencies.') }}</textarea>
                                 </div>
                                 <div class="form-group mb-1">
-                                    <input name="principal_image" value="{{ $settings['principal_image'] ?? 'landing_assets/images/principal.jpg' }}" type="text" class="form-control form-control-sm">
+                                    <input name="principal_image" value="{{ old('principal_image', $settings['principal_image'] ?? 'landing_assets/images/principal.jpg') }}" type="text" class="form-control form-control-sm">
                                 </div>
                                 <input name="principal_image_file" type="file" accept="image/*" class="form-control-file font-size-xs">
                             </div>
@@ -566,23 +566,23 @@
                         <div class="col-md-4 mb-3 mb-md-0">
                             <div class="p-3 bg-light rounded border h-100">
                                 <div class="form-group mb-2">
-                                    <label class="font-weight-semibold text-dark">{{ __('Executive Director Name') }}:</label>
-                                    <input name="director_name" value="{{ $settings['director_name'] ?? '' }}" type="text" class="form-control form-control-sm" placeholder="e.g. Academic Director">
+                                    <label class="font-weight-semibold text-dark" for="director_name">{{ __('Executive Director Name') }}:</label>
+                                    <input name="director_name" value="{{ old('director_name', $settings['director_name'] ?? '') }}" type="text" class="form-control form-control-sm" placeholder="e.g. Academic Director" id="director_name">
                                 </div>
                                 <div class="form-group mb-2">
-                                    <label class="font-weight-semibold text-dark font-size-xs">{{ __('Director Title') }}:</label>
-                                    <input name="director_title" value="{{ $settings['director_title'] ?? 'Director of Academics & Curriculum' }}" type="text" class="form-control form-control-sm">
+                                    <label class="font-weight-semibold text-dark font-size-xs" for="director_title">{{ __('Director Title') }}:</label>
+                                    <input name="director_title" value="{{ old('director_title', $settings['director_title'] ?? 'Director of Academics & Curriculum') }}" type="text" class="form-control form-control-sm" id="director_title">
                                 </div>
                                 <div class="form-group mb-2">
-                                    <label class="font-weight-semibold text-dark font-size-xs">{{ __('Department Badge') }}:</label>
-                                    <input name="director_badge" value="{{ $settings['director_badge'] ?? 'Curriculum Directorate' }}" type="text" class="form-control form-control-sm">
+                                    <label class="font-weight-semibold text-dark font-size-xs" for="director_badge">{{ __('Department Badge') }}:</label>
+                                    <input name="director_badge" value="{{ old('director_badge', $settings['director_badge'] ?? 'Curriculum Directorate') }}" type="text" class="form-control form-control-sm" id="director_badge">
                                 </div>
                                 <div class="form-group mb-2">
                                     <label class="font-weight-semibold text-dark font-size-xs">{{ __('Vision Quote') }}:</label>
-                                    <textarea name="director_quote" rows="2" class="form-control form-control-sm">{{ $settings['director_quote'] ?? 'Our forward-thinking curriculum integrates rigorous STEM inquiry, modern robotics laboratories, and rich co-curricular engagement, ensuring every student discovers their potential and leads with integrity.' }}</textarea>
+                                    <textarea name="director_quote" rows="2" class="form-control form-control-sm">{{ old('director_quote', $settings['director_quote'] ?? 'Our forward-thinking curriculum integrates rigorous STEM inquiry, modern robotics laboratories, and rich co-curricular engagement, ensuring every student discovers their potential and leads with integrity.') }}</textarea>
                                 </div>
                                 <div class="form-group mb-1">
-                                    <input name="director_image" value="{{ $settings['director_image'] ?? 'landing_assets/images/director.jpg' }}" type="text" class="form-control form-control-sm">
+                                    <input name="director_image" value="{{ old('director_image', $settings['director_image'] ?? 'landing_assets/images/director.jpg') }}" type="text" class="form-control form-control-sm">
                                 </div>
                                 <input name="director_image_file" type="file" accept="image/*" class="form-control-file font-size-xs">
                             </div>
@@ -591,12 +591,12 @@
                         <div class="col-md-4">
                             <div class="p-3 bg-light rounded border h-100">
                                 <div class="form-group mb-2">
-                                    <label class="font-weight-semibold text-dark">{{ __('Vice Principal Name') }}:</label>
-                                    <input name="vice_principal_name" value="{{ $settings['vice_principal_name'] ?? '' }}" type="text" class="form-control form-control-sm" placeholder="e.g. Vice Principal">
+                                    <label class="font-weight-semibold text-dark" for="vice_principal_name">{{ __('Vice Principal Name') }}:</label>
+                                    <input name="vice_principal_name" value="{{ old('vice_principal_name', $settings['vice_principal_name'] ?? '') }}" type="text" class="form-control form-control-sm" placeholder="e.g. Vice Principal" id="vice_principal_name">
                                 </div>
                                 <div class="form-group mb-0">
-                                    <label class="font-weight-semibold text-dark font-size-xs">{{ __('Vice Principal Title') }}:</label>
-                                    <input name="vice_principal_title" value="{{ $settings['vice_principal_title'] ?? 'Vice Principal (Student Welfare)' }}" type="text" class="form-control form-control-sm">
+                                    <label class="font-weight-semibold text-dark font-size-xs" for="vice_principal_title">{{ __('Vice Principal Title') }}:</label>
+                                    <input name="vice_principal_title" value="{{ old('vice_principal_title', $settings['vice_principal_title'] ?? 'Vice Principal (Student Welfare)') }}" type="text" class="form-control form-control-sm" id="vice_principal_title">
                                 </div>
                             </div>
                         </div>
@@ -610,16 +610,16 @@
                     </h6>
                     <div class="row">
                         <div class="col-md-4 mb-2 mb-md-0">
-                            <label class="font-weight-semibold text-dark font-size-sm">{{ __('Section Tag') }}:</label>
-                            <input name="events_tag" value="{{ $settings['events_tag'] ?? 'Campus Life' }}" type="text" class="form-control form-control-sm">
+                            <label class="font-weight-semibold text-dark font-size-sm" for="events_tag">{{ __('Section Tag') }}:</label>
+                            <input name="events_tag" value="{{ old('events_tag', $settings['events_tag'] ?? 'Campus Life') }}" type="text" class="form-control form-control-sm" id="events_tag">
                         </div>
                         <div class="col-md-4 mb-2 mb-md-0">
-                            <label class="font-weight-semibold text-dark font-size-sm">{{ __('Section Heading') }}:</label>
-                            <input name="events_title" value="{{ $settings['events_title'] ?? 'Recent Happenings & Events' }}" type="text" class="form-control form-control-sm">
+                            <label class="font-weight-semibold text-dark font-size-sm" for="events_title">{{ __('Section Heading') }}:</label>
+                            <input name="events_title" value="{{ old('events_title', $settings['events_title'] ?? 'Recent Happenings & Events') }}" type="text" class="form-control form-control-sm" id="events_title">
                         </div>
                         <div class="col-md-4">
-                            <label class="font-weight-semibold text-dark font-size-sm">{{ __('View All Button Label') }}:</label>
-                            <input name="events_cta_text" value="{{ $settings['events_cta_text'] ?? 'View all gallery events' }}" type="text" class="form-control form-control-sm">
+                            <label class="font-weight-semibold text-dark font-size-sm" for="events_cta_text">{{ __('View All Button Label') }}:</label>
+                            <input name="events_cta_text" value="{{ old('events_cta_text', $settings['events_cta_text'] ?? 'View all gallery events') }}" type="text" class="form-control form-control-sm" id="events_cta_text">
                         </div>
                     </div>
                 </div>
@@ -631,46 +631,46 @@
                     </h6>
 
                     <div class="form-group row">
-                        <label class="col-lg-3 col-form-label font-weight-semibold text-dark">{{ __('Campus Address') }}:</label>
+                        <label class="col-lg-3 col-form-label font-weight-semibold text-dark" for="address">{{ __('Campus Address') }}:</label>
                         <div class="col-lg-9">
-                            <input name="address" value="{{ $settings['address'] ?? 'Ward No. 3, Main Highway Corridor, Itahari-5, Sunsari, Koshi Province, Nepal' }}" type="text" class="form-control" required>
+                            <input name="address" value="{{ old('address', $settings['address'] ?? 'Ward No. 3, Main Highway Corridor, Itahari-5, Sunsari, Koshi Province, Nepal') }}" type="text" class="form-control" required id="address">
                         </div>
                     </div>
 
                     <div class="form-group row">
                         <label class="col-lg-3 col-form-label font-weight-semibold text-dark">{{ __('Telephone & WhatsApp') }}:</label>
                         <div class="col-lg-5 mb-2 mb-lg-0">
-                            <input name="phone" value="{{ $settings['phone'] ?? '+977-25-560000' }}" type="text" class="form-control" required>
+                            <input name="phone" value="{{ old('phone', $settings['phone'] ?? '+977-25-560000') }}" type="text" class="form-control" required>
                         </div>
                         <div class="col-lg-4">
-                            <input name="landing_whatsapp" value="{{ $settings['landing_whatsapp'] ?? '+977-9800000000' }}" type="text" class="form-control" placeholder="WhatsApp number">
+                            <input name="landing_whatsapp" value="{{ old('landing_whatsapp', $settings['landing_whatsapp'] ?? '+977-9800000000') }}" type="text" class="form-control" placeholder="WhatsApp number">
                         </div>
                     </div>
 
                     <div class="form-group row">
-                        <label class="col-lg-3 col-form-label font-weight-semibold text-dark">{{ __('Official Email') }}:</label>
+                        <label class="col-lg-3 col-form-label font-weight-semibold text-dark" for="system_email">{{ __('Official Email') }}:</label>
                         <div class="col-lg-9">
-                            <input name="system_email" value="{{ $settings['system_email'] ?? 'info@mmp.edu.np' }}" type="email" class="form-control" required>
+                            <input name="system_email" value="{{ old('system_email', $settings['system_email'] ?? 'info@mmp.edu.np') }}" type="email" class="form-control" required id="system_email">
                         </div>
                     </div>
 
                     <div class="form-group row">
                         <label class="col-lg-3 col-form-label font-weight-semibold text-dark">{{ __('Campus Hours') }}:</label>
                         <div class="col-lg-3 mb-2 mb-lg-0">
-                            <input name="landing_hours_sun_thu" value="{{ $settings['landing_hours_sun_thu'] ?? 'Sunday – Thursday: 9:00 AM – 4:00 PM' }}" type="text" class="form-control form-control-sm">
+                            <input name="landing_hours_sun_thu" value="{{ old('landing_hours_sun_thu', $settings['landing_hours_sun_thu'] ?? 'Sunday – Thursday: 9:00 AM – 4:00 PM') }}" type="text" class="form-control form-control-sm">
                         </div>
                         <div class="col-lg-3 mb-2 mb-lg-0">
-                            <input name="landing_hours_fri" value="{{ $settings['landing_hours_fri'] ?? 'Friday: 9:00 AM – 1:30 PM' }}" type="text" class="form-control form-control-sm">
+                            <input name="landing_hours_fri" value="{{ old('landing_hours_fri', $settings['landing_hours_fri'] ?? 'Friday: 9:00 AM – 1:30 PM') }}" type="text" class="form-control form-control-sm">
                         </div>
                         <div class="col-lg-3">
-                            <input name="landing_hours_sat" value="{{ $settings['landing_hours_sat'] ?? 'Saturday: Closed' }}" type="text" class="form-control form-control-sm">
+                            <input name="landing_hours_sat" value="{{ old('landing_hours_sat', $settings['landing_hours_sat'] ?? 'Saturday: Closed') }}" type="text" class="form-control form-control-sm">
                         </div>
                     </div>
 
                     <div class="form-group row mb-0">
-                        <label class="col-lg-3 col-form-label font-weight-semibold text-dark">{{ __('Footer Bio Description') }}:</label>
+                        <label class="col-lg-3 col-form-label font-weight-semibold text-dark" for="landing_footer_bio">{{ __('Footer Bio Description') }}:</label>
                         <div class="col-lg-9">
-                            <textarea name="landing_footer_bio" rows="2" class="form-control" placeholder="Leave blank for default school bio">{{ $settings['landing_footer_bio'] ?? '' }}</textarea>
+                            <textarea name="landing_footer_bio" rows="2" class="form-control" placeholder="Leave blank for default school bio" id="landing_footer_bio">{{ old('landing_footer_bio', $settings['landing_footer_bio'] ?? '') }}</textarea>
                         </div>
                     </div>
                 </div>

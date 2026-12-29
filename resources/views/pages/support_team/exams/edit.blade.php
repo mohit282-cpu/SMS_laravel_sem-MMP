@@ -43,15 +43,15 @@
                         @method('PUT')
 
                         <div class="form-group mb-3">
-                            <label class="font-weight-semibold">{{ __('Examination Title') }}: <span class="text-danger">*</span></label>
-                            <input name="name" value="{{ old('name', $ex->name) }}" required type="text" class="form-control" placeholder="{{ __('Name of Examination') }}">
+                            <label class="font-weight-semibold" for="name">{{ __('Examination Title') }}: <span class="text-danger">*</span></label>
+                            <input id="name" name="name" value="{{ old('name', $ex->name) }}" required type="text" class="form-control" placeholder="{{ __('Name of Examination') }}">
                             <span class="form-text text-muted font-size-xs">{{ __('Official title displayed across report cards.') }}</span>
                         </div>
 
                         <div class="row">
                             <div class="col-md-6 form-group mb-3">
-                                <label class="font-weight-semibold">{{ __('Evaluation Type') }}:</label>
-                                <select class="form-control select" name="exam_type">
+                                <label class="font-weight-semibold" for="exam_type">{{ __('Evaluation Type') }}:</label>
+                                <select class="form-control select" name="exam_type" id="exam_type">
                                     <option {{ old('exam_type', $ex->exam_type) == 'final' ? 'selected' : '' }} value="final">{{ __('End-Semester Final Examination') }}</option>
                                     <option {{ old('exam_type', $ex->exam_type) == 'internal' ? 'selected' : '' }} value="internal">{{ __('Internal Assessment / Mid-Term') }}</option>
                                     <option {{ old('exam_type', $ex->exam_type) == 'practical' ? 'selected' : '' }} value="practical">{{ __('Practical / Lab Viva') }}</option>
@@ -75,8 +75,8 @@
 
                         <div class="row">
                             <div class="col-md-6 form-group mb-3">
-                                <label class="font-weight-semibold">{{ __('Program Scope') }}:</label>
-                                <select class="form-control select-search" name="program_id">
+                                <label class="font-weight-semibold" for="program_id">{{ __('Program Scope') }}:</label>
+                                <select class="form-control select-search" name="program_id" id="program_id">
                                     <option value="">{{ __('All Programs (College-wide)') }}</option>
                                     @foreach(($programs ?? collect()) as $prog)
                                         <option value="{{ $prog->id }}" {{ (int)$ex->program_id === (int)$prog->id ? 'selected' : '' }}>{{ $prog->code }} - {{ $prog->name }}</option>
@@ -84,8 +84,8 @@
                                 </select>
                             </div>
                             <div class="col-md-6 form-group mb-3">
-                                <label class="font-weight-semibold">{{ __('Target Semester Cohort') }}:</label>
-                                <select class="form-control select-search" name="my_class_id">
+                                <label class="font-weight-semibold" for="my_class_id">{{ __('Target Semester Cohort') }}:</label>
+                                <select class="form-control select-search" name="my_class_id" id="my_class_id">
                                     <option value="">{{ __('All Semesters') }}</option>
                                     @foreach(($my_classes ?? collect()) as $mc)
                                         <option value="{{ $mc->id }}" {{ (int)$ex->my_class_id === (int)$mc->id ? 'selected' : '' }}>{{ $mc->name }}</option>
@@ -96,19 +96,19 @@
 
                         <div class="row">
                             <div class="col-md-6 form-group mb-3">
-                                <label class="font-weight-semibold">{{ __('Start Date (Bikram Sambat)') }}:</label>
-                                <input name="start_date_bs" value="{{ old('start_date_bs', $ex->start_date_bs) }}" type="text" class="form-control nepali-date" placeholder="YYYY-MM-DD (BS)">
+                                <label class="font-weight-semibold" for="start_date_bs">{{ __('Start Date (Bikram Sambat)') }}:</label>
+                                <input id="start_date_bs" name="start_date_bs" value="{{ old('start_date_bs', $ex->start_date_bs) }}" type="text" class="form-control nepali-date" placeholder="YYYY-MM-DD (BS)">
                             </div>
 
                             <div class="col-md-6 form-group mb-3">
-                                <label class="font-weight-semibold">{{ __('End Date (Bikram Sambat)') }}:</label>
-                                <input name="end_date_bs" value="{{ old('end_date_bs', $ex->end_date_bs) }}" type="text" class="form-control nepali-date" placeholder="YYYY-MM-DD (BS)">
+                                <label class="font-weight-semibold" for="end_date_bs">{{ __('End Date (Bikram Sambat)') }}:</label>
+                                <input id="end_date_bs" name="end_date_bs" value="{{ old('end_date_bs', $ex->end_date_bs) }}" type="text" class="form-control nepali-date" placeholder="YYYY-MM-DD (BS)">
                             </div>
                         </div>
 
                         <div class="form-group mb-3">
-                            <label class="font-weight-semibold">{{ __('Result Publication Status') }}:</label>
-                            <select class="form-control select" name="status">
+                            <label class="font-weight-semibold" for="status">{{ __('Result Publication Status') }}:</label>
+                            <select class="form-control select" name="status" id="status">
                                 <option {{ old('status', $ex->status) == 'draft' ? 'selected' : '' }} value="draft">{{ __('Draft (मस्यौदा) — Hidden from students') }}</option>
                                 <option {{ old('status', $ex->status) == 'scheduled' ? 'selected' : '' }} value="scheduled">{{ __('Scheduled (तालिकाबद्ध) — Calendar visible') }}</option>
                                 <option {{ old('status', $ex->status) == 'ongoing' ? 'selected' : '' }} value="ongoing">{{ __('Ongoing (सञ्चालनमा) — Exams in progress') }}</option>
@@ -118,8 +118,8 @@
                         </div>
 
                         <div class="form-group mb-4">
-                            <label class="font-weight-semibold">{{ __('Description / Notes') }}:</label>
-                            <textarea name="description" class="form-control" rows="2" placeholder="{{ __('Optional guidelines or remarks') }}">{{ old('description', $ex->description) }}</textarea>
+                            <label class="font-weight-semibold" for="description">{{ __('Description / Notes') }}:</label>
+                            <textarea name="description" class="form-control" rows="2" placeholder="{{ __('Optional guidelines or remarks') }}" id="description">{{ old('description', $ex->description) }}</textarea>
                         </div>
 
                         <div class="d-flex justify-content-between align-items-center pt-2">

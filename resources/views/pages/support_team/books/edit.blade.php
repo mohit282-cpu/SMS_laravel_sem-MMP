@@ -20,24 +20,24 @@
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Book Title / Name') }} <span class="text-danger">*</span></label>
-                            <input name="name" value="{{ old('name', $book->name) }}" required type="text" class="form-control">
+                            <label class="font-weight-semibold" for="name">{{ __('Book Title / Name') }} <span class="text-danger">*</span></label>
+                            <input id="name" name="name" value="{{ old('name', $book->name) }}" required type="text" class="form-control">
                             @error('name')<span class="text-danger font-size-xs">{{ $message }}</span>@enderror
                         </div>
                     </div>
 
                     <div class="col-md-3">
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('ISBN') }}</label>
-                            <input name="isbn" value="{{ old('isbn', $book->isbn) }}" type="text" class="form-control">
+                            <label class="font-weight-semibold" for="isbn">{{ __('ISBN') }}</label>
+                            <input id="isbn" name="isbn" value="{{ old('isbn', $book->isbn) }}" type="text" class="form-control">
                             @error('isbn')<span class="text-danger font-size-xs">{{ $message }}</span>@enderror
                         </div>
                     </div>
 
                     <div class="col-md-3">
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Category') }}</label>
-                            <select class="form-control select" name="category_id">
+                            <label class="font-weight-semibold" for="category_id">{{ __('Category') }}</label>
+                            <select class="form-control select" name="category_id" id="category_id">
                                 <option value="">{{ __('Select Category') }}</option>
                                 @foreach($categories as $cat)
                                     <option {{ old('category_id', $book->category_id) == $cat->id ? 'selected' : '' }} value="{{ $cat->id }}">{{ $cat->name }}</option>
@@ -51,29 +51,29 @@
                 <div class="row">
                     <div class="col-md-4">
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Author') }}</label>
-                            <input name="author" value="{{ old('author', $book->author) }}" type="text" class="form-control">
+                            <label class="font-weight-semibold" for="author">{{ __('Author') }}</label>
+                            <input id="author" name="author" value="{{ old('author', $book->author) }}" type="text" class="form-control">
                         </div>
                     </div>
 
                     <div class="col-md-4">
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Publisher') }}</label>
-                            <input name="publisher" value="{{ old('publisher', $book->publisher) }}" type="text" class="form-control">
+                            <label class="font-weight-semibold" for="publisher">{{ __('Publisher') }}</label>
+                            <input id="publisher" name="publisher" value="{{ old('publisher', $book->publisher) }}" type="text" class="form-control">
                         </div>
                     </div>
 
                     <div class="col-md-2">
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Edition') }}</label>
-                            <input name="edition" value="{{ old('edition', $book->edition) }}" type="text" class="form-control">
+                            <label class="font-weight-semibold" for="edition">{{ __('Edition') }}</label>
+                            <input id="edition" name="edition" value="{{ old('edition', $book->edition) }}" type="text" class="form-control">
                         </div>
                     </div>
 
                     <div class="col-md-2">
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Publication Year') }}</label>
-                            <input name="publication_year" value="{{ old('publication_year', $book->publication_year) }}" type="text" class="form-control">
+                            <label class="font-weight-semibold" for="publication_year">{{ __('Publication Year') }}</label>
+                            <input id="publication_year" name="publication_year" value="{{ old('publication_year', $book->publication_year) }}" type="text" class="form-control">
                         </div>
                     </div>
                 </div>
@@ -81,8 +81,8 @@
                 <div class="row">
                     <div class="col-md-3">
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Class / Grade (Optional)') }}</label>
-                            <select class="form-control select" name="my_class_id">
+                            <label class="font-weight-semibold" for="my_class_id">{{ __('Class / Grade (Optional)') }}</label>
+                            <select class="form-control select" name="my_class_id" id="my_class_id">
                                 <option value="">{{ __('General / All Classes') }}</option>
                                 @foreach($my_classes as $c)
                                     <option {{ old('my_class_id', $book->my_class_id) == $c->id ? 'selected' : '' }} value="{{ $c->id }}">{{ $c->name }}</option>
@@ -93,15 +93,15 @@
 
                     <div class="col-md-3">
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Shelf / Rack Location') }}</label>
-                            <input name="location" value="{{ old('location', $book->location) }}" type="text" class="form-control">
+                            <label class="font-weight-semibold" for="location">{{ __('Shelf / Rack Location') }}</label>
+                            <input id="location" name="location" value="{{ old('location', $book->location) }}" type="text" class="form-control">
                         </div>
                     </div>
 
                     <div class="col-md-3">
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Total Copies') }} <span class="text-danger">*</span></label>
-                            <input name="total_copies" value="{{ old('total_copies', $book->total_copies) }}" min="{{ $book->issued_copies }}" required type="number" class="form-control">
+                            <label class="font-weight-semibold" for="total_copies">{{ __('Total Copies') }} <span class="text-danger">*</span></label>
+                            <input id="total_copies" name="total_copies" value="{{ old('total_copies', $book->total_copies) }}" min="{{ $book->issued_copies }}" required type="number" class="form-control">
                             <span class="form-text text-muted font-size-xs">{{ __('Cannot be less than issued copies (:count)', ['count' => $book->issued_copies]) }}</span>
                             @error('total_copies')<span class="text-danger font-size-xs">{{ $message }}</span>@enderror
                         </div>
@@ -109,8 +109,8 @@
 
                     <div class="col-md-3">
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Language') }}</label>
-                            <input name="language" value="{{ old('language', $book->language) }}" type="text" class="form-control">
+                            <label class="font-weight-semibold" for="language">{{ __('Language') }}</label>
+                            <input id="language" name="language" value="{{ old('language', $book->language) }}" type="text" class="form-control">
                         </div>
                     </div>
                 </div>
@@ -118,20 +118,20 @@
                 <div class="row">
                     <div class="col-md-8">
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Description / Synopsis') }}</label>
-                            <textarea name="description" rows="3" class="form-control">{{ old('description', $book->description) }}</textarea>
+                            <label class="font-weight-semibold" for="description">{{ __('Description / Synopsis') }}</label>
+                            <textarea name="description" rows="3" class="form-control" id="description">{{ old('description', $book->description) }}</textarea>
                         </div>
                     </div>
 
                     <div class="col-md-4">
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Book Cover Image') }}</label>
+                            <label class="font-weight-semibold" for="cover_image">{{ __('Book Cover Image') }}</label>
                             @if($book->cover_image && file_exists(storage_path('app/public/' . $book->cover_image)))
                                 <div class="mb-2">
                                     <img src="{{ asset('storage/' . $book->cover_image) }}" height="60" class="rounded border">
                                 </div>
                             @endif
-                            <input name="cover_image" type="file" class="form-input-styled" data-fouc>
+                            <input name="cover_image" type="file" class="form-input-styled" data-fouc id="cover_image">
                             <span class="form-text text-muted">{{ __('Accepted: jpg, png, jpeg. Max: 2MB') }}</span>
                         </div>
                     </div>

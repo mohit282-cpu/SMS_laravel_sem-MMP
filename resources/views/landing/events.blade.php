@@ -17,7 +17,6 @@
         border: 1px solid var(--border-subtle);
         box-shadow: var(--shadow-sm);
         font-size: 1rem;
-        outline: none;
         transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
     }
     .search-bar-input:focus {

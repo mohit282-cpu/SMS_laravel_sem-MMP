@@ -24,19 +24,19 @@
 
                 <div class="row">
                     <div class="col-md-6 mb-3">
-                        <label class="font-weight-semibold text-dark">{{ __('Event Title (English)') }} <span class="text-danger">*</span></label>
-                        <input type="text" name="title" required value="{{ old('title', $event->title) }}" class="form-control">
+                        <label class="font-weight-semibold text-dark" for="title">{{ __('Event Title (English)') }} <span class="text-danger">*</span></label>
+                        <input id="title" type="text" name="title" required value="{{ old('title', $event->title) }}" class="form-control">
                     </div>
                     <div class="col-md-6 mb-3">
-                        <label class="font-weight-semibold text-dark">{{ __('Event Title (Nepali)') }}</label>
-                        <input type="text" name="title_ne" value="{{ old('title_ne', $event->title_ne) }}" class="form-control">
+                        <label class="font-weight-semibold text-dark" for="title_ne">{{ __('Event Title (Nepali)') }}</label>
+                        <input id="title_ne" type="text" name="title_ne" value="{{ old('title_ne', $event->title_ne) }}" class="form-control">
                     </div>
                 </div>
 
                 <div class="row">
                     <div class="col-md-4 mb-3">
-                        <label class="font-weight-semibold text-dark">{{ __('Event Category') }} <span class="text-danger">*</span></label>
-                        <select name="category" required class="form-control">
+                        <label class="font-weight-semibold text-dark" for="category">{{ __('Event Category') }} <span class="text-danger">*</span></label>
+                        <select name="category" required class="form-control" id="category">
                             @foreach($categories as $key => $c)
                                 <option value="{{ $key }}" {{ old('category', $event->category) === $key ? 'selected' : '' }}>
                                     {{ (app()->getLocale() === 'ne') ? $c['name_ne'] : $c['name_en'] }}
@@ -45,29 +45,29 @@
                         </select>
                     </div>
                     <div class="col-md-4 mb-3">
-                        <label class="font-weight-semibold text-dark">{{ __('Start Date (BS)') }} <span class="text-danger">*</span></label>
-                        <input type="text" name="start_date_bs" required value="{{ old('start_date_bs', $event->start_date_bs) }}" class="form-control nepali-date" placeholder="YYYY-MM-DD">
+                        <label class="font-weight-semibold text-dark" for="start_date_bs">{{ __('Start Date (BS)') }} <span class="text-danger">*</span></label>
+                        <input id="start_date_bs" type="text" name="start_date_bs" required value="{{ old('start_date_bs', $event->start_date_bs) }}" class="form-control nepali-date" placeholder="YYYY-MM-DD">
                         <small class="text-muted">{{ __('Stored AD: ') }} {{ $event->start_date ? $event->start_date->format('Y-m-d') : '-' }}</small>
                     </div>
                     <div class="col-md-4 mb-3">
-                        <label class="font-weight-semibold text-dark">{{ __('End Date (BS)') }}</label>
-                        <input type="text" name="end_date_bs" value="{{ old('end_date_bs', $event->end_date_bs) }}" class="form-control nepali-date" placeholder="YYYY-MM-DD">
+                        <label class="font-weight-semibold text-dark" for="end_date_bs">{{ __('End Date (BS)') }}</label>
+                        <input id="end_date_bs" type="text" name="end_date_bs" value="{{ old('end_date_bs', $event->end_date_bs) }}" class="form-control nepali-date" placeholder="YYYY-MM-DD">
                         <small class="text-muted">{{ __('Stored AD: ') }} {{ $event->end_date ? $event->end_date->format('Y-m-d') : '-' }}</small>
                     </div>
                 </div>
 
                 <div class="row">
                     <div class="col-md-3 mb-3">
-                        <label class="font-weight-semibold text-dark">{{ __('Start Time') }}</label>
-                        <input type="time" name="start_time" value="{{ old('start_time', $event->start_time) }}" class="form-control">
+                        <label class="font-weight-semibold text-dark" for="start_time">{{ __('Start Time') }}</label>
+                        <input id="start_time" type="time" name="start_time" value="{{ old('start_time', $event->start_time) }}" class="form-control">
                     </div>
                     <div class="col-md-3 mb-3">
-                        <label class="font-weight-semibold text-dark">{{ __('End Time') }}</label>
-                        <input type="time" name="end_time" value="{{ old('end_time', $event->end_time) }}" class="form-control">
+                        <label class="font-weight-semibold text-dark" for="end_time">{{ __('End Time') }}</label>
+                        <input id="end_time" type="time" name="end_time" value="{{ old('end_time', $event->end_time) }}" class="form-control">
                     </div>
                     <div class="col-md-3 mb-3">
-                        <label class="font-weight-semibold text-dark">{{ __('Academic Session') }}</label>
-                        <select name="academic_year_id" class="form-control">
+                        <label class="font-weight-semibold text-dark" for="academic_year_id">{{ __('Academic Session') }}</label>
+                        <select name="academic_year_id" class="form-control" id="academic_year_id">
                             @foreach($academic_years as $ay)
                                 <option value="{{ $ay->id }}" {{ old('academic_year_id', $event->academic_year_id) == $ay->id ? 'selected' : '' }}>
                                     {{ $ay->name }} ({{ $ay->code }})
@@ -76,7 +76,7 @@
                         </select>
                     </div>
                     <div class="col-md-3 mb-3">
-                        <label class="font-weight-semibold text-dark">{{ __('Target Audience') }} <span class="text-danger">*</span></label>
+                        <label class="font-weight-semibold text-dark" for="target_audience">{{ __('Target Audience') }} <span class="text-danger">*</span></label>
                         <select name="target_audience" id="target_audience" required class="form-control">
                             <option value="all" {{ old('target_audience', $event->target_audience) === 'all' ? 'selected' : '' }}>{{ __('Entire School') }}</option>
                             <option value="teachers" {{ old('target_audience', $event->target_audience) === 'teachers' ? 'selected' : '' }}>{{ __('Teachers Only') }}</option>
@@ -89,7 +89,7 @@
 
                 <div class="row" id="class_target_row" style="{{ old('target_audience', $event->target_audience) === 'classes' ? '' : 'display: none;' }}">
                     <div class="col-md-6 mb-3">
-                        <label class="font-weight-semibold text-dark">{{ __('Target Class') }} <span class="text-danger">*</span></label>
+                        <label class="font-weight-semibold text-dark" for="my_class_id">{{ __('Target Class') }} <span class="text-danger">*</span></label>
                         <select name="my_class_id" id="my_class_id" class="form-control">
                             <option value="">{{ __('Select Class') }}</option>
                             @foreach($my_classes as $c)
@@ -98,7 +98,7 @@
                         </select>
                     </div>
                     <div class="col-md-6 mb-3">
-                        <label class="font-weight-semibold text-dark">{{ __('Target Section (Optional)') }}</label>
+                        <label class="font-weight-semibold text-dark" for="section_id">{{ __('Target Section (Optional)') }}</label>
                         <select name="section_id" id="section_id" class="form-control">
                             <option value="">{{ __('All Sections in Class') }}</option>
                             @foreach($sections as $s)
@@ -131,12 +131,12 @@
 
                 <div class="row">
                     <div class="col-md-6 mb-3">
-                        <label class="font-weight-semibold text-dark">{{ __('Event Description') }}</label>
-                        <textarea name="description" rows="4" class="form-control">{{ old('description', $event->description) }}</textarea>
+                        <label class="font-weight-semibold text-dark" for="description">{{ __('Event Description') }}</label>
+                        <textarea name="description" rows="4" class="form-control" id="description">{{ old('description', $event->description) }}</textarea>
                     </div>
                     <div class="col-md-6 mb-3">
-                        <label class="font-weight-semibold text-dark">{{ __('Instructions / Notes for Attendees') }}</label>
-                        <textarea name="instructions" rows="4" class="form-control">{{ old('instructions', $event->instructions) }}</textarea>
+                        <label class="font-weight-semibold text-dark" for="instructions">{{ __('Instructions / Notes for Attendees') }}</label>
+                        <textarea name="instructions" rows="4" class="form-control" id="instructions">{{ old('instructions', $event->instructions) }}</textarea>
                     </div>
                 </div>
 

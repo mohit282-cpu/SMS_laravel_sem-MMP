@@ -17,10 +17,10 @@
                     <div class="card-body">
                         <form method="POST" action="{{ route('surveys.store') }}">
                             @csrf
-                            <div class="form-group"><label>{{ __('Survey Title') }} *</label><input type="text" name="title" class="form-control" required></div>
-                            <div class="form-group"><label>{{ __('Target Audience') }}</label><select name="target_role" class="form-control"><option value="all">All Users</option><option value="parent">Parents</option><option value="student">Students</option><option value="teacher">Teachers</option></select></div>
-                            <div class="form-group"><label>{{ __('Question 1') }} *</label><input type="text" name="question_1" class="form-control" required></div>
-                            <div class="form-group"><label>{{ __('Question 2 (Optional)') }}</label><input type="text" name="question_2" class="form-control"></div>
+                            <div class="form-group"><label for="title">{{ __('Survey Title') }} *</label><input type="text" name="title" class="form-control" required id="title"></div>
+                            <div class="form-group"><label for="target_role">{{ __('Target Audience') }}</label><select name="target_role" class="form-control" id="target_role"><option value="all">All Users</option><option value="parent">Parents</option><option value="student">Students</option><option value="teacher">Teachers</option></select></div>
+                            <div class="form-group"><label for="question_1">{{ __('Question 1') }} *</label><input type="text" name="question_1" class="form-control" required id="question_1"></div>
+                            <div class="form-group"><label for="question_2">{{ __('Question 2 (Optional)') }}</label><input type="text" name="question_2" class="form-control" id="question_2"></div>
                             <button type="submit" class="btn btn-primary btn-block">{{ __('Publish Survey') }}</button>
                         </form>
                     </div>
@@ -42,12 +42,12 @@
                         @else
                             <form method="POST" action="{{ route('surveys.respond', $sv->id) }}">
                                 @csrf
-                                <div class="form-group"><label>{{ $sv->question_1 }} *</label><input type="text" name="answer_1" class="form-control" required></div>
-                                @if($sv->question_2)<div class="form-group"><label>{{ $sv->question_2 }}</label><input type="text" name="answer_2" class="form-control"></div>@endif
+                                <div class="form-group"><label for="answer_1">{{ $sv->question_1 }} *</label><input type="text" name="answer_1" class="form-control" required id="answer_1"></div>
+                                @if($sv->question_2)<div class="form-group"><label for="answer_2">{{ $sv->question_2 }}</label><input type="text" name="answer_2" class="form-control" id="answer_2"></div>@endif
                                 <div class="form-row align-items-end">
                                     <div class="col-md-4 form-group mb-md-0">
-                                        <label>{{ __('Overall Rating') }}</label>
-                                        <select name="rating" class="form-control"><option value="5">5 - Excellent</option><option value="4">4 - Good</option><option value="3">3 - Average</option><option value="2">2 - Fair</option><option value="1">1 - Needs Improvement</option></select>
+                                        <label for="rating">{{ __('Overall Rating') }}</label>
+                                        <select name="rating" class="form-control" id="rating"><option value="5">5 - Excellent</option><option value="4">4 - Good</option><option value="3">3 - Average</option><option value="2">2 - Fair</option><option value="1">1 - Needs Improvement</option></select>
                                     </div>
                                     <div class="col-md-8"><button type="submit" class="btn btn-primary">{{ __('Submit Response') }}</button></div>
                                 </div>

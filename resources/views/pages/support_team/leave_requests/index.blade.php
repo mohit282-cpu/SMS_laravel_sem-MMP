@@ -30,13 +30,13 @@
                         <table class="table table-hover">
                             <thead>
                                 <tr>
-                                    <th>{{ __('Applicant / Student') }}</th>
-                                    <th>{{ __('Scope / Type') }}</th>
-                                    <th>{{ __('Period (BS)') }}</th>
-                                    <th>{{ __('Days') }}</th>
-                                    <th>{{ __('Reason') }}</th>
-                                    <th>{{ __('Status') }}</th>
-                                    <th>{{ __('Review Action') }}</th>
+                                    <th scope="col">{{ __('Applicant / Student') }}</th>
+                                    <th scope="col">{{ __('Scope / Type') }}</th>
+                                    <th scope="col">{{ __('Period (BS)') }}</th>
+                                    <th scope="col">{{ __('Days') }}</th>
+                                    <th scope="col">{{ __('Reason') }}</th>
+                                    <th scope="col">{{ __('Status') }}</th>
+                                    <th scope="col">{{ __('Review Action') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -116,8 +116,8 @@
                                     <option value="other">{{ __('Other') }}</option>
                                 </select>
                             </div>
-                            <div class="col-md-3 form-group"><label for="lv_from_bs">{{ __('From Date (BS)') }}</label><input id="lv_from_bs" type="text" name="from_date_bs" class="form-control" value="{{ \App\Helpers\NepaliHelper::adToBs(date('Y-m-d')) }}"></div>
-                            <div class="col-md-3 form-group"><label for="lv_to_bs">{{ __('To Date (BS)') }}</label><input id="lv_to_bs" type="text" name="to_date_bs" class="form-control" value="{{ \App\Helpers\NepaliHelper::adToBs(date('Y-m-d')) }}"></div>
+                            <div class="col-md-3 form-group"><label for="lv_from_bs">{{ __('From Date (BS)') }}</label><input id="lv_from_bs" type="text" name="from_date_bs" class="form-control" value="{{ old('from_date_bs', \App\Helpers\NepaliHelper::adToBs(date('Y-m-d'))) }}"></div>
+                            <div class="col-md-3 form-group"><label for="lv_to_bs">{{ __('To Date (BS)') }}</label><input id="lv_to_bs" type="text" name="to_date_bs" class="form-control" value="{{ old('to_date_bs', \App\Helpers\NepaliHelper::adToBs(date('Y-m-d'))) }}"></div>
                             <div class="col-md-3 form-group"><label for="lv_from_ad">{{ __('Or From (AD)') }}</label><input id="lv_from_ad" type="date" name="from_date_ad" class="form-control"></div>
                             <div class="col-md-3 form-group"><label for="lv_to_ad">{{ __('Or To (AD)') }}</label><input id="lv_to_ad" type="date" name="to_date_ad" class="form-control"></div>
                             <div class="col-md-12 form-group"><label for="lv_reason">{{ __('Reason') }} *</label><textarea id="lv_reason" name="reason" rows="3" class="form-control" required></textarea></div>

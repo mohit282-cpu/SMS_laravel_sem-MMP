@@ -13,9 +13,9 @@
                 <form class="ajax-update" method="post" action="{{ route('ttr.update', $ttr->id) }}">
                     @csrf @method('PUT')
                     <div class="form-group row">
-                        <label class="col-lg-3 col-form-label font-weight-semibold">Name <span class="text-danger">*</span></label>
+                        <label class="col-lg-3 col-form-label font-weight-semibold" for="name">Name <span class="text-danger">*</span></label>
                         <div class="col-lg-9">
-                            <input name="name" value="{{ $ttr->name }}" required type="text" class="form-control" placeholder="Name of TimeTable">
+                            <input id="name" name="name" value="{{ old('name', $ttr->name) }}" required type="text" class="form-control" placeholder="Name of TimeTable">
                         </div>
                     </div>
 
@@ -56,19 +56,19 @@
                         <div class="form-group row">
                             <label for="department_name" class="col-lg-3 col-form-label font-weight-semibold">{{ __('Department') }}</label>
                             <div class="col-lg-9">
-                                <input id="department_name" name="department_name" value="{{ $ttr->department_name }}" type="text" class="form-control" placeholder="{{ __('e.g. Department of Information Technology') }}">
+                                <input id="department_name" name="department_name" value="{{ old('department_name', $ttr->department_name) }}" type="text" class="form-control" placeholder="{{ __('e.g. Department of Information Technology') }}">
                             </div>
                         </div>
                         <div class="form-group row">
                             <label for="class_start_date" class="col-lg-3 col-form-label font-weight-semibold">{{ __('Class Start From') }}</label>
                             <div class="col-lg-9">
-                                <input id="class_start_date" name="class_start_date" value="{{ $ttr->class_start_date }}" type="text" class="form-control" placeholder="{{ __('e.g. 2083-08-14') }}">
+                                <input id="class_start_date" name="class_start_date" value="{{ old('class_start_date', $ttr->class_start_date) }}" type="text" class="form-control" placeholder="{{ __('e.g. 2083-08-14') }}">
                             </div>
                         </div>
                         <div class="form-group row">
                             <label for="effective_date" class="col-lg-3 col-form-label font-weight-semibold">{{ __('Schedule Effective From') }}</label>
                             <div class="col-lg-9">
-                                <input id="effective_date" name="effective_date" value="{{ $ttr->effective_date }}" type="text" class="form-control" placeholder="{{ __('e.g. 2083-08-16') }}">
+                                <input id="effective_date" name="effective_date" value="{{ old('effective_date', $ttr->effective_date) }}" type="text" class="form-control" placeholder="{{ __('e.g. 2083-08-16') }}">
                             </div>
                         </div>
                     </div>

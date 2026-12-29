@@ -23,11 +23,11 @@
                             <table class="table table-striped table-hover">
                                 <thead>
                                 <tr>
-                                    <th>#</th>
-                                    <th>{{ __('Book Title') }}</th>
-                                    <th>{{ __('Issue Date (BS)') }}</th>
-                                    <th>{{ __('Due Date (BS)') }}</th>
-                                    <th>{{ __('Status') }}</th>
+                                    <th scope="col">#</th>
+                                    <th scope="col">{{ __('Book Title') }}</th>
+                                    <th scope="col">{{ __('Issue Date (BS)') }}</th>
+                                    <th scope="col">{{ __('Due Date (BS)') }}</th>
+                                    <th scope="col">{{ __('Status') }}</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -88,11 +88,11 @@
                             <table class="table table-striped table-hover">
                                 <thead>
                                 <tr>
-                                    <th>#</th>
-                                    <th>{{ __('Book Title') }}</th>
-                                    <th>{{ __('Date') }}</th>
-                                    <th>{{ __('Status') }}</th>
-                                    <th class="text-center">{{ __('Action') }}</th>
+                                    <th scope="col">#</th>
+                                    <th scope="col">{{ __('Book Title') }}</th>
+                                    <th scope="col">{{ __('Date') }}</th>
+                                    <th scope="col">{{ __('Status') }}</th>
+                                    <th scope="col" class="text-center">{{ __('Action') }}</th>
                                 </tr>
                                 </thead>
                                 <tbody>

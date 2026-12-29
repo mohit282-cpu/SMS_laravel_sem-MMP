@@ -42,15 +42,15 @@
                         @method('PUT')
 
                         <div class="form-group mb-3">
-                            <label class="font-weight-semibold">{{ __('Class / Semester Name') }}: <span class="text-danger">*</span></label>
-                            <input name="name" value="{{ $c->name }}" required type="text" class="form-control" placeholder="{{ __('Name of Class / Semester') }}">
+                            <label class="font-weight-semibold" for="name">{{ __('Class / Semester Name') }}: <span class="text-danger">*</span></label>
+                            <input id="name" name="name" value="{{ old('name', $c->name) }}" required type="text" class="form-control" placeholder="{{ __('Name of Class / Semester') }}">
                             <span class="form-text text-muted font-size-xs">{{ __('The official academic title for this semester or class.') }}</span>
                         </div>
 
                         <div class="row">
                             <div class="col-md-7 form-group mb-3">
-                                <label class="font-weight-semibold">{{ __('Academic Program') }}:</label>
-                                <select class="form-control select-search" name="program_id">
+                                <label class="font-weight-semibold" for="program_id">{{ __('Academic Program') }}:</label>
+                                <select class="form-control select-search" name="program_id" id="program_id">
                                     <option value="">{{ __('Standalone / General') }}</option>
                                     @foreach(($programs ?? collect()) as $prog)
                                         <option value="{{ $prog->id }}" {{ (int)$c->program_id === (int)$prog->id ? 'selected' : '' }}>{{ $prog->code }} - {{ $prog->name }}</option>
@@ -58,14 +58,14 @@
                                 </select>
                             </div>
                             <div class="col-md-5 form-group mb-3">
-                                <label class="font-weight-semibold">{{ __('Semester Number') }}:</label>
-                                <input name="semester_number" value="{{ $c->semester_number }}" min="1" max="12" type="number" class="form-control" placeholder="1-12">
+                                <label class="font-weight-semibold" for="semester_number">{{ __('Semester Number') }}:</label>
+                                <input id="semester_number" name="semester_number" value="{{ old('semester_number', $c->semester_number) }}" min="1" max="12" type="number" class="form-control" placeholder="1-12">
                             </div>
                         </div>
 
                         <div class="form-group mb-3">
-                            <label class="font-weight-semibold">{{ __('Class / Department Code') }}:</label>
-                            <input name="code" value="{{ $c->code }}" maxlength="20" type="text" class="form-control" placeholder="{{ __('e.g. 700') }}">
+                            <label class="font-weight-semibold" for="code">{{ __('Class / Department Code') }}:</label>
+                            <input id="code" name="code" value="{{ old('code', $c->code) }}" maxlength="20" type="text" class="form-control" placeholder="{{ __('e.g. 700') }}">
                             <span class="form-text text-muted font-size-xs">{{ __('Used in Student IDs (e.g. 8170028 = Year 81 + Code 700 + Roll 28).') }}</span>
                         </div>
 

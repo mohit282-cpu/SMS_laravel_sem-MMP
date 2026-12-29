@@ -7,7 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Exam;
 use App\Models\ExamRoutine;
 use App\Models\MyClass;
-use App\Models\Setting;
+use App\Services\CacheService;
 use App\Models\Subject;
 use App\Services\BikramSambatService;
 use Illuminate\Http\Request;
@@ -166,7 +166,7 @@ class ExamRoutineController extends Controller
      */
     public function print(Exam $exam, $class_id = null)
     {
-        $s = Setting::all()->pluck('description', 'type');
+        $s = collect(app(CacheService::class)->getSettingsMap());
 
         if ($class_id) {
             $classes = collect([MyClass::with('class_type')->findOrFail($class_id)]);

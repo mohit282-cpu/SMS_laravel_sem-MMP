@@ -24,7 +24,7 @@
                 <div class="tab-pane fade show active" id="fb-list">
                     <div class="table-responsive">
                         <table class="table table-hover">
-                            <thead><tr><th>{{ __('Subject') }}</th><th>{{ __('Type / Priority') }}</th><th>{{ __('Submitted By') }}</th><th>{{ __('Status & Notes') }}</th>@if(Qs::userIsTeamSA())<th>{{ __('Manage') }}</th>@endif</tr></thead>
+                            <thead><tr><th scope="col">{{ __('Subject') }}</th><th scope="col">{{ __('Type / Priority') }}</th><th scope="col">{{ __('Submitted By') }}</th><th scope="col">{{ __('Status & Notes') }}</th>@if(Qs::userIsTeamSA())<th scope="col">{{ __('Manage') }}</th>@endif</tr></thead>
                             <tbody>
                                 @forelse($entries as $en)
                                     <tr>
@@ -42,7 +42,7 @@
                                                         <option value="resolved" {{ $en->status === 'resolved' ? 'selected' : '' }}>Resolved</option>
                                                         <option value="closed" {{ $en->status === 'closed' ? 'selected' : '' }}>Closed</option>
                                                     </select>
-                                                    <input type="text" name="resolution_notes" value="{{ $en->resolution_notes }}" class="form-control form-control-sm" placeholder="{{ __('Resolution note') }}">
+                                                    <input type="text" name="resolution_notes" value="{{ old('resolution_notes', $en->resolution_notes) }}" class="form-control form-control-sm" placeholder="{{ __('Resolution note') }}">
                                                     <button type="submit" class="btn btn-sm btn-primary">{{ __('Save') }}</button>
                                                 </form>
                                             </td>
@@ -60,11 +60,11 @@
                     <form method="POST" action="{{ route('feedback.store') }}">
                         @csrf
                         <div class="row">
-                            <div class="col-md-4 form-group"><label>{{ __('Type') }}</label><select name="entry_type" class="form-control"><option value="feedback">Feedback</option><option value="suggestion">Suggestion</option><option value="appreciation">Appreciation</option><option value="complaint">Complaint</option><option value="discipline_case">Disciplinary Case</option></select></div>
-                            <div class="col-md-4 form-group"><label>{{ __('Priority') }}</label><select name="priority" class="form-control"><option value="medium">Medium</option><option value="low">Low</option><option value="high">High</option></select></div>
-                            <div class="col-md-4 form-group"><label>{{ __('Related Student (Optional)') }}</label><select name="student_record_id" class="form-control" data-smart-search="student_record" data-placeholder="{{ __('Search student (optional)...') }}"><option value="">{{ __('Optional') }}</option></select></div>
-                            <div class="col-md-12 form-group"><label>{{ __('Subject') }} *</label><input type="text" name="subject" class="form-control" required></div>
-                            <div class="col-md-12 form-group"><label>{{ __('Details') }} *</label><textarea name="description" rows="4" class="form-control" required></textarea></div>
+                            <div class="col-md-4 form-group"><label for="entry_type">{{ __('Type') }}</label><select name="entry_type" class="form-control" id="entry_type"><option value="feedback">Feedback</option><option value="suggestion">Suggestion</option><option value="appreciation">Appreciation</option><option value="complaint">Complaint</option><option value="discipline_case">Disciplinary Case</option></select></div>
+                            <div class="col-md-4 form-group"><label for="priority">{{ __('Priority') }}</label><select name="priority" class="form-control" id="priority"><option value="medium">Medium</option><option value="low">Low</option><option value="high">High</option></select></div>
+                            <div class="col-md-4 form-group"><label for="student_record_id">{{ __('Related Student (Optional)') }}</label><select name="student_record_id" class="form-control" data-smart-search="student_record" data-placeholder="{{ __('Search student (optional)...') }}" id="student_record_id"><option value="">{{ __('Optional') }}</option></select></div>
+                            <div class="col-md-12 form-group"><label for="subject">{{ __('Subject') }} *</label><input type="text" name="subject" class="form-control" required id="subject"></div>
+                            <div class="col-md-12 form-group"><label for="description">{{ __('Details') }} *</label><textarea name="description" rows="4" class="form-control" required id="description"></textarea></div>
                         </div>
                         <button type="submit" class="btn btn-primary">{{ __('Submit Ticket') }}</button>
                     </form>

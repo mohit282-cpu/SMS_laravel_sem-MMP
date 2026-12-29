@@ -31,12 +31,12 @@
                         <table class="table table-hover">
                             <thead>
                                 <tr>
-                                    <th>{{ __('Unit / Topic') }}</th>
-                                    <th>{{ __('Class / Subject') }}</th>
-                                    <th>{{ __('Teacher') }}</th>
-                                    <th>{{ __('Planned (BS)') }}</th>
-                                    <th>{{ __('Status') }}</th>
-                                    <th>{{ __('Update') }}</th>
+                                    <th scope="col">{{ __('Unit / Topic') }}</th>
+                                    <th scope="col">{{ __('Class / Subject') }}</th>
+                                    <th scope="col">{{ __('Teacher') }}</th>
+                                    <th scope="col">{{ __('Planned (BS)') }}</th>
+                                    <th scope="col">{{ __('Status') }}</th>
+                                    <th scope="col">{{ __('Update') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -90,7 +90,7 @@
                             </div>
                             <div class="col-md-4 form-group">
                                 <label for="lp_date_bs">{{ __('Planned Date (BS)') }}</label>
-                                <input id="lp_date_bs" type="text" name="planned_date_bs" class="form-control" value="{{ \App\Helpers\NepaliHelper::adToBs(date('Y-m-d')) }}">
+                                <input id="lp_date_bs" type="text" name="planned_date_bs" class="form-control" value="{{ old('planned_date_bs', \App\Helpers\NepaliHelper::adToBs(date('Y-m-d'))) }}">
                             </div>
                             <div class="col-md-6 form-group">
                                 <label for="lp_unit">{{ __('Unit / Chapter') }} *</label>

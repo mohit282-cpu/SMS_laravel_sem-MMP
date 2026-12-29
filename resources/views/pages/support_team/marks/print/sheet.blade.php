@@ -23,17 +23,17 @@
 <table style="width:100%; border-collapse:collapse; border: 1px solid #333; margin: 10px auto; font-size: 13px;" border="1" cellpadding="5">
     <thead>
     <tr style="background-color: #f2f2f2; text-align: center;">
-        <th rowspan="2" style="text-align: left; width: 25%;">{{ __('SUBJECTS') }}</th>
-        <th rowspan="2" style="width: 8%;">{{ __('CREDIT HOUR') }}</th>
-        <th colspan="2">{{ __('OBTAINED MARKS') }}</th>
-        <th rowspan="2" style="width: 10%;">{{ __('FINAL MARKS') }}</th>
-        <th rowspan="2" style="width: 10%;">{{ __('GRADE POINT') }}</th>
-        <th rowspan="2" style="width: 10%;">{{ __('LETTER GRADE') }}</th>
-        <th rowspan="2" style="width: 15%;">{{ __('REMARKS') }}</th>
+        <th scope="col" rowspan="2" style="text-align: left; width: 25%;">{{ __('SUBJECTS') }}</th>
+        <th scope="col" rowspan="2" style="width: 8%;">{{ __('CREDIT HOUR') }}</th>
+        <th scope="col" colspan="2">{{ __('OBTAINED MARKS') }}</th>
+        <th scope="col" rowspan="2" style="width: 10%;">{{ __('FINAL MARKS') }}</th>
+        <th scope="col" rowspan="2" style="width: 10%;">{{ __('GRADE POINT') }}</th>
+        <th scope="col" rowspan="2" style="width: 10%;">{{ __('LETTER GRADE') }}</th>
+        <th scope="col" rowspan="2" style="width: 15%;">{{ __('REMARKS') }}</th>
     </tr>
     <tr style="background-color: #f8f9fa; text-align: center;">
-        <th style="width: 11%;">TH</th>
-        <th style="width: 11%;">PR</th>
+        <th scope="col" style="width: 11%;">TH</th>
+        <th scope="col" style="width: 11%;">PR</th>
     </tr>
     </thead>
     <tbody>

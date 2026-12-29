@@ -124,12 +124,12 @@
                         <table class="table table-hover table-striped">
                             <thead class="bg-light">
                             <tr>
-                                <th style="width: 50px;">#</th>
-                                <th>{{ __('Category Name') }}</th>
-                                <th>{{ __('Slug') }}</th>
-                                <th>{{ __('Books') }}</th>
-                                <th>{{ __('Description') }}</th>
-                                <th class="text-center" style="width: 120px;">{{ __('Action') }}</th>
+                                <th scope="col" style="width: 50px;">#</th>
+                                <th scope="col">{{ __('Category Name') }}</th>
+                                <th scope="col">{{ __('Slug') }}</th>
+                                <th scope="col">{{ __('Books') }}</th>
+                                <th scope="col">{{ __('Description') }}</th>
+                                <th scope="col" class="text-center" style="width: 120px;">{{ __('Action') }}</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -200,14 +200,14 @@
                     <form method="post" action="{{ route('books.categories.store') }}">
                         @csrf
                         <div class="form-group mb-3">
-                            <label class="font-weight-semibold text-dark">{{ __('Category Name') }} <span class="text-danger">*</span></label>
-                            <input name="name" value="{{ old('name') }}" required type="text" class="form-control" placeholder="{{ __('e.g. Science & Technology, Literature') }}">
+                            <label class="font-weight-semibold text-dark" for="name">{{ __('Category Name') }} <span class="text-danger">*</span></label>
+                            <input name="name" value="{{ old('name') }}" required type="text" class="form-control" placeholder="{{ __('e.g. Science & Technology, Literature') }}" id="name">
                             @error('name')<span class="text-danger font-size-xs">{{ $message }}</span>@enderror
                         </div>
 
                         <div class="form-group mb-3">
-                            <label class="font-weight-semibold text-dark">{{ __('Description (Optional)') }}</label>
-                            <textarea name="description" rows="3" class="form-control" placeholder="{{ __('Optional classification notes, Dewey range, rack section...') }}">{{ old('description') }}</textarea>
+                            <label class="font-weight-semibold text-dark" for="description">{{ __('Description (Optional)') }}</label>
+                            <textarea name="description" rows="3" class="form-control" placeholder="{{ __('Optional classification notes, Dewey range, rack section...') }}" id="description">{{ old('description') }}</textarea>
                             @error('description')<span class="text-danger font-size-xs">{{ $message }}</span>@enderror
                         </div>
 
@@ -239,11 +239,11 @@
                     </div>
                     <div class="modal-body p-4">
                         <div class="form-group mb-3">
-                            <label class="font-weight-semibold text-dark">{{ __('Category Name') }} <span class="text-danger">*</span></label>
+                            <label class="font-weight-semibold text-dark" for="modal_cat_name">{{ __('Category Name') }} <span class="text-danger">*</span></label>
                             <input type="text" name="name" id="modal_cat_name" required class="form-control">
                         </div>
                         <div class="form-group mb-0">
-                            <label class="font-weight-semibold text-dark">{{ __('Description (Optional)') }}</label>
+                            <label class="font-weight-semibold text-dark" for="modal_cat_desc">{{ __('Description (Optional)') }}</label>
                             <textarea name="description" id="modal_cat_desc" rows="3" class="form-control"></textarea>
                         </div>
                     </div>

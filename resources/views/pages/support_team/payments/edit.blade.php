@@ -14,9 +14,9 @@
                     <form class="ajax-update" method="post" action="{{ route('payments.update', $payment->id) }}">
                         @csrf @method('PUT')
                         <div class="form-group row">
-                            <label class="col-lg-3 col-form-label font-weight-semibold">Title <span class="text-danger">*</span></label>
+                            <label class="col-lg-3 col-form-label font-weight-semibold" for="title">Title <span class="text-danger">*</span></label>
                             <div class="col-lg-9">
-                                <input name="title" value="{{ $payment->title }}" required type="text" class="form-control" placeholder="Eg. School Fees">
+                                <input id="title" name="title" value="{{ old('title', $payment->title) }}" required type="text" class="form-control" placeholder="Eg. School Fees">
                             </div>
                         </div>
 
@@ -52,7 +52,7 @@
                         <div class="form-group row">
                             <label for="description" class="col-lg-3 col-form-label font-weight-semibold">Description</label>
                             <div class="col-lg-9">
-                                <input class="form-control" value="{{ $payment->description }}" name="description" id="description" type="text">
+                                <input class="form-control" value="{{ old('description', $payment->description) }}" name="description" id="description" type="text">
                             </div>
                         </div>
 

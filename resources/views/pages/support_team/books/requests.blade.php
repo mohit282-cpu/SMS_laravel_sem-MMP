@@ -147,13 +147,13 @@
                             <table class="table table-hover table-striped datatable-button-html5-columns">
                                 <thead class="bg-light">
                                 <tr>
-                                    <th style="width: 50px;">#</th>
-                                    <th>{{ __('Book Title') }}</th>
-                                    <th>{{ __('Requester') }}</th>
-                                    <th>{{ __('Role') }}</th>
-                                    <th>{{ __('Available Stock') }}</th>
-                                    <th>{{ __('Request Date') }}</th>
-                                    <th class="text-center" style="width: 170px;">{{ __('Action') }}</th>
+                                    <th scope="col" style="width: 50px;">#</th>
+                                    <th scope="col">{{ __('Book Title') }}</th>
+                                    <th scope="col">{{ __('Requester') }}</th>
+                                    <th scope="col">{{ __('Role') }}</th>
+                                    <th scope="col">{{ __('Available Stock') }}</th>
+                                    <th scope="col">{{ __('Request Date') }}</th>
+                                    <th scope="col" class="text-center" style="width: 170px;">{{ __('Action') }}</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -219,12 +219,12 @@
                             <table class="table table-hover table-striped datatable-button-html5-columns">
                                 <thead class="bg-light">
                                 <tr>
-                                    <th style="width: 50px;">#</th>
-                                    <th>{{ __('Book Title') }}</th>
-                                    <th>{{ __('Requester') }}</th>
-                                    <th>{{ __('Approved By') }}</th>
-                                    <th>{{ __('Approved Date') }}</th>
-                                    <th class="text-center" style="width: 160px;">{{ __('Circulate') }}</th>
+                                    <th scope="col" style="width: 50px;">#</th>
+                                    <th scope="col">{{ __('Book Title') }}</th>
+                                    <th scope="col">{{ __('Requester') }}</th>
+                                    <th scope="col">{{ __('Approved By') }}</th>
+                                    <th scope="col">{{ __('Approved Date') }}</th>
+                                    <th scope="col" class="text-center" style="width: 160px;">{{ __('Circulate') }}</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -266,11 +266,11 @@
                         <table class="table table-hover table-striped datatable-button-html5-columns">
                             <thead class="bg-light">
                             <tr>
-                                <th style="width: 50px;">#</th>
-                                <th>{{ __('Book Title') }}</th>
-                                <th>{{ __('Requester') }}</th>
-                                <th>{{ __('Requested On') }}</th>
-                                <th>{{ __('Status') }}</th>
+                                <th scope="col" style="width: 50px;">#</th>
+                                <th scope="col">{{ __('Book Title') }}</th>
+                                <th scope="col">{{ __('Requester') }}</th>
+                                <th scope="col">{{ __('Requested On') }}</th>
+                                <th scope="col">{{ __('Status') }}</th>
                             </tr>
                             </thead>
                             <tbody>

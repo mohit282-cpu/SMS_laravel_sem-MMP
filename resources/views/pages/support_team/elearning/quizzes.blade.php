@@ -23,12 +23,12 @@
                         <table class="table table-hover">
                             <thead>
                                 <tr>
-                                    <th>{{ __('Quiz Title') }}</th>
-                                    <th>{{ __('Class / Subject') }}</th>
-                                    <th>{{ __('Questions') }}</th>
-                                    <th>{{ __('Pass %') }}</th>
-                                    <th>{{ __('Status') }}</th>
-                                    <th>{{ __('Action') }}</th>
+                                    <th scope="col">{{ __('Quiz Title') }}</th>
+                                    <th scope="col">{{ __('Class / Subject') }}</th>
+                                    <th scope="col">{{ __('Questions') }}</th>
+                                    <th scope="col">{{ __('Pass %') }}</th>
+                                    <th scope="col">{{ __('Status') }}</th>
+                                    <th scope="col">{{ __('Action') }}</th>
                                 </tr>
                             </thead>
                             <tbody>

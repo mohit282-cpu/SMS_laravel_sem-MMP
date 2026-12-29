@@ -141,12 +141,12 @@
                             <table class="table datatable-button-html5-columns table-hover table-striped">
                                 <thead>
                                 <tr>
-                                    <th style="width: 60px;">#</th>
-                                    <th>{{ __('Timetable Name') }}</th>
-                                    <th>{{ __('Class') }}</th>
-                                    <th>{{ __('Type') }}</th>
-                                    <th>{{ __('Academic Session') }}</th>
-                                    <th class="text-center" style="width: 140px;">{{ __('Action') }}</th>
+                                    <th scope="col" style="width: 60px;">#</th>
+                                    <th scope="col">{{ __('Timetable Name') }}</th>
+                                    <th scope="col">{{ __('Class') }}</th>
+                                    <th scope="col">{{ __('Type') }}</th>
+                                    <th scope="col">{{ __('Academic Session') }}</th>
+                                    <th scope="col" class="text-center" style="width: 140px;">{{ __('Action') }}</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -238,11 +238,11 @@
                                         <form data-reload="page" class="ajax-store" method="post" action="{{ route('ttr.store') }}">
                                             @csrf
                                             <div class="form-group row align-items-center">
-                                                <label class="col-lg-3 col-form-label font-weight-semibold">
+                                                <label class="col-lg-3 col-form-label font-weight-semibold" for="name">
                                                     {{ __('Timetable Name') }} <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="col-lg-9">
-                                                    <input name="name" value="{{ old('name') }}" required type="text" class="form-control" placeholder="{{ __('e.g. Grade 10 Regular Schedule or First Term Routine') }}">
+                                                    <input name="name" value="{{ old('name') }}" required type="text" class="form-control" placeholder="{{ __('e.g. Grade 10 Regular Schedule or First Term Routine') }}" id="name">
                                                 </div>
                                             </div>
 
@@ -385,12 +385,12 @@
                                 <table class="table datatable-button-html5-columns table-hover table-striped">
                                     <thead>
                                     <tr>
-                                        <th style="width: 60px;">#</th>
-                                        <th>{{ __('Name') }}</th>
-                                        <th>{{ __('Class') }}</th>
-                                        <th>{{ __('Type') }}</th>
-                                        <th>{{ __('Year') }}</th>
-                                        <th class="text-center" style="width: 140px;">{{ __('Action') }}</th>
+                                        <th scope="col" style="width: 60px;">#</th>
+                                        <th scope="col">{{ __('Name') }}</th>
+                                        <th scope="col">{{ __('Class') }}</th>
+                                        <th scope="col">{{ __('Type') }}</th>
+                                        <th scope="col">{{ __('Year') }}</th>
+                                        <th scope="col" class="text-center" style="width: 140px;">{{ __('Action') }}</th>
                                     </tr>
                                     </thead>
                                     <tbody>

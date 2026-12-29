@@ -9,10 +9,10 @@
         <table id="time_slots_table" class="table datatable-button-html5-columns">
             <thead>
             <tr>
-                <th>S/N</th>
-                <th>Start Time</th>
-                <th>End Time</th>
-                <th>Action</th>
+                <th scope="col">S/N</th>
+                <th scope="col">Start Time</th>
+                <th scope="col">End Time</th>
+                <th scope="col">Action</th>
             </tr>
             </thead>
             <tbody>

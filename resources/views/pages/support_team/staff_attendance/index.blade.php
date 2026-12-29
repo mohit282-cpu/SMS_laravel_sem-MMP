@@ -119,8 +119,8 @@
             <form method="get" action="{{ route('staff_attendance.index') }}">
                 <div class="row align-items-end">
                     <div class="col-md-4 mb-2 mb-md-0">
-                        <label class="font-weight-semibold font-size-xs text-uppercase text-muted">{{ __('Attendance Date (BS)') }} <span class="text-danger">*</span></label>
-                        <input type="text" name="attendance_date_bs" value="{{ $selected_date }}" required class="form-control nepali-date" placeholder="YYYY-MM-DD (BS)">
+                        <label class="font-weight-semibold font-size-xs text-uppercase text-muted" for="attendance_date_bs">{{ __('Attendance Date (BS)') }} <span class="text-danger">*</span></label>
+                        <input type="text" name="attendance_date_bs" value="{{ old('attendance_date_bs', $selected_date) }}" required class="form-control nepali-date" placeholder="YYYY-MM-DD (BS)" id="attendance_date_bs">
                         @if(isset($date_info) && $date_info['ad_date'])
                             <span class="form-text text-muted font-size-xs mb-0">{{ $date_info['ad_date'] }} AD</span>
                         @endif
@@ -172,12 +172,12 @@
                     <table class="table table-striped table-hover">
                         <thead class="bg-light">
                         <tr>
-                            <th style="width: 50px;">#</th>
-                            <th>{{ __('Photo') }}</th>
-                            <th>{{ __('Staff Name') }}</th>
-                            <th>{{ __('Role / Type') }}</th>
-                            <th>{{ __('Status') }}</th>
-                            <th>{{ __('Remarks / Reason') }}</th>
+                            <th scope="col" style="width: 50px;">#</th>
+                            <th scope="col">{{ __('Photo') }}</th>
+                            <th scope="col">{{ __('Staff Name') }}</th>
+                            <th scope="col">{{ __('Role / Type') }}</th>
+                            <th scope="col">{{ __('Status') }}</th>
+                            <th scope="col">{{ __('Remarks / Reason') }}</th>
                         </tr>
                         </thead>
                         <tbody>

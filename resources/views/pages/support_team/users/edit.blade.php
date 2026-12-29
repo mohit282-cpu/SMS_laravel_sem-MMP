@@ -24,14 +24,14 @@
                     <div class="col-md-4">
                         <div class="form-group">
                             <label class="font-weight-semibold">{{ __('Full Name') }}: <span class="text-danger">*</span></label>
-                            <input value="{{ $user->name }}" required type="text" name="name" placeholder="{{ __('Full Name') }}" class="form-control">
+                            <input value="{{ old('name', $user->name) }}" required type="text" name="name" placeholder="{{ __('Full Name') }}" class="form-control">
                         </div>
                     </div>
 
                     <div class="col-md-5">
                         <div class="form-group">
                             <label class="font-weight-semibold">{{ __('Address') }}: <span class="text-danger">*</span></label>
-                            <input value="{{ $user->address }}" class="form-control" placeholder="{{ __('Address') }}" name="address" type="text" required>
+                            <input value="{{ old('address', $user->address) }}" class="form-control" placeholder="{{ __('Address') }}" name="address" type="text" required>
                         </div>
                     </div>
                 </div>
@@ -40,21 +40,21 @@
                     <div class="col-md-4">
                         <div class="form-group">
                             <label class="font-weight-semibold">{{ __('Email Address') }}: </label>
-                            <input value="{{ $user->email }}" type="email" name="email" class="form-control" placeholder="user@school.edu.np">
+                            <input value="{{ old('email', $user->email) }}" type="email" name="email" class="form-control" placeholder="user@school.edu.np">
                         </div>
                     </div>
 
                     <div class="col-md-4">
                         <div class="form-group">
                             <label class="font-weight-semibold">{{ __('Mobile Phone') }}:</label>
-                            <input value="{{ $user->phone }}" type="text" name="phone" class="form-control" placeholder="98XXXXXXXX">
+                            <input value="{{ old('phone', $user->phone) }}" type="text" name="phone" class="form-control" placeholder="98XXXXXXXX">
                         </div>
                     </div>
 
                     <div class="col-md-4">
                         <div class="form-group">
                             <label class="font-weight-semibold">{{ __('Telephone / Alt Phone') }}:</label>
-                            <input value="{{ $user->phone2 }}" type="text" name="phone2" class="form-control" placeholder="01-XXXXXXX">
+                            <input value="{{ old('phone2', $user->phone2) }}" type="text" name="phone2" class="form-control" placeholder="01-XXXXXXX">
                         </div>
                     </div>
                 </div>
@@ -63,8 +63,8 @@
                     @if(in_array($user->user_type, Qs::getStaff()))
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label class="font-weight-semibold">{{ __('Date of Employment') }}:</label>
-                                <input autocomplete="off" name="emp_date" value="{{ $user->staff->first()->emp_date ?? '' }}" type="text" class="form-control date-pick" placeholder="{{ __('Select Date...') }}">
+                                <label class="font-weight-semibold" for="emp_date">{{ __('Date of Employment') }}:</label>
+                                <input id="emp_date" autocomplete="off" name="emp_date" value="{{ old('emp_date', $user->staff->first()->emp_date ?? '') }}" type="text" class="form-control date-pick" placeholder="{{ __('Select Date...') }}">
                             </div>
                         </div>
                     @endif
@@ -121,8 +121,8 @@
                     {{-- Passport Photo --}}
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label class="d-block font-weight-semibold">{{ __('Upload New Photo') }}:</label>
-                            <input value="{{ old('photo') }}" accept="image/*" type="file" name="photo" class="form-input-styled">
+                            <label class="d-block font-weight-semibold" for="photo">{{ __('Upload New Photo') }}:</label>
+                            <input value="{{ old('photo') }}" accept="image/*" type="file" name="photo" class="form-input-styled" id="photo">
                             <span class="form-text text-muted">{{ __('Accepted: jpeg, png. Max file size: 2MB') }}</span>
                         </div>
                     </div>

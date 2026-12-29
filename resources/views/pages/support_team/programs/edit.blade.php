@@ -13,20 +13,20 @@
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Program Name') }} <span class="text-danger">*</span></label>
-                            <input type="text" name="name" class="form-control" required value="{{ old('name', $program->name) }}">
+                            <label class="font-weight-semibold" for="name">{{ __('Program Name') }} <span class="text-danger">*</span></label>
+                            <input id="name" type="text" name="name" class="form-control" required value="{{ old('name', $program->name) }}">
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Program Code') }} <span class="text-danger">*</span></label>
-                            <input type="text" name="code" class="form-control text-uppercase" required value="{{ old('code', $program->code) }}">
+                            <label class="font-weight-semibold" for="code">{{ __('Program Code') }} <span class="text-danger">*</span></label>
+                            <input id="code" type="text" name="code" class="form-control text-uppercase" required value="{{ old('code', $program->code) }}">
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Degree Level') }}</label>
-                            <select name="degree_level" class="form-control select" required>
+                            <label class="font-weight-semibold" for="degree_level">{{ __('Degree Level') }}</label>
+                            <select name="degree_level" class="form-control select" required id="degree_level">
                                 @foreach(['bachelor' => 'Bachelor', 'master' => 'Master', 'diploma' => 'Diploma', 'plus_two' => '+2 / Higher Secondary'] as $k => $lbl)
                                     <option value="{{ $k }}" {{ $program->degree_level === $k ? 'selected' : '' }}>{{ $lbl }}</option>
                                 @endforeach
@@ -38,8 +38,8 @@
                 <div class="row">
                     <div class="col-md-4">
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Department') }}</label>
-                            <select name="department_id" class="form-control select-search">
+                            <label class="font-weight-semibold" for="department_id">{{ __('Department') }}</label>
+                            <select name="department_id" class="form-control select-search" id="department_id">
                                 <option value="">{{ __('None') }}</option>
                                 @foreach($departments as $dept)
                                     <option value="{{ $dept->id }}" {{ (int)$program->department_id === (int)$dept->id ? 'selected' : '' }}>{{ $dept->code }} - {{ $dept->name }}</option>
@@ -49,8 +49,8 @@
                     </div>
                     <div class="col-md-4">
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Faculty / Grading Tier') }}</label>
-                            <select name="class_type_id" class="form-control select-search">
+                            <label class="font-weight-semibold" for="class_type_id">{{ __('Faculty / Grading Tier') }}</label>
+                            <select name="class_type_id" class="form-control select-search" id="class_type_id">
                                 <option value="">{{ __('None') }}</option>
                                 @foreach($class_types as $ct)
                                     <option value="{{ $ct->id }}" {{ (int)$program->class_type_id === (int)$ct->id ? 'selected' : '' }}>{{ $ct->name }}</option>
@@ -60,14 +60,14 @@
                     </div>
                     <div class="col-md-2">
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Total Semesters') }}</label>
-                            <input type="number" name="total_semesters" min="1" max="12" class="form-control" required value="{{ old('total_semesters', $program->total_semesters) }}">
+                            <label class="font-weight-semibold" for="total_semesters">{{ __('Total Semesters') }}</label>
+                            <input id="total_semesters" type="number" name="total_semesters" min="1" max="12" class="form-control" required value="{{ old('total_semesters', $program->total_semesters) }}">
                         </div>
                     </div>
                     <div class="col-md-2">
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Total Credits') }}</label>
-                            <input type="number" step="0.5" name="total_credits" min="10" max="300" class="form-control" required value="{{ old('total_credits', $program->total_credits) }}">
+                            <label class="font-weight-semibold" for="total_credits">{{ __('Total Credits') }}</label>
+                            <input id="total_credits" type="number" step="0.5" name="total_credits" min="10" max="300" class="form-control" required value="{{ old('total_credits', $program->total_credits) }}">
                         </div>
                     </div>
                 </div>
@@ -75,20 +75,20 @@
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Affiliated University') }}</label>
-                            <input type="text" name="university_affiliation" class="form-control" value="{{ old('university_affiliation', $program->university_affiliation) }}">
+                            <label class="font-weight-semibold" for="university_affiliation">{{ __('Affiliated University') }}</label>
+                            <input id="university_affiliation" type="text" name="university_affiliation" class="form-control" value="{{ old('university_affiliation', $program->university_affiliation) }}">
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Description') }}</label>
-                            <input type="text" name="description" class="form-control" value="{{ old('description', $program->description) }}">
+                            <label class="font-weight-semibold" for="description">{{ __('Description') }}</label>
+                            <input id="description" type="text" name="description" class="form-control" value="{{ old('description', $program->description) }}">
                         </div>
                     </div>
                     <div class="col-md-2">
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Status') }}</label>
-                            <select name="is_active" class="form-control">
+                            <label class="font-weight-semibold" for="is_active">{{ __('Status') }}</label>
+                            <select name="is_active" class="form-control" id="is_active">
                                 <option value="1" {{ $program->is_active ? 'selected' : '' }}>{{ __('Active') }}</option>
                                 <option value="0" {{ !$program->is_active ? 'selected' : '' }}>{{ __('Inactive') }}</option>
                             </select>

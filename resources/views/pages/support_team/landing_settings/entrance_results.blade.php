@@ -129,8 +129,8 @@
         <div class="card-body p-3 p-md-4">
             <form method="get" action="{{ route('landing_settings.entrance_results') }}" class="row align-items-end">
                 <div class="col-md-3 mb-2 mb-md-0">
-                    <label class="font-weight-semibold font-size-xs text-uppercase text-muted mb-1">{{ __('Batch Year') }}</label>
-                    <select name="batch_year" class="form-control form-control-sm select">
+                    <label class="font-weight-semibold font-size-xs text-uppercase text-muted mb-1" for="batch_year">{{ __('Batch Year') }}</label>
+                    <select name="batch_year" class="form-control form-control-sm select" id="batch_year">
                         <option value="">{{ __('All Batches') }}</option>
                         @foreach($batches as $b)
                             <option value="{{ $b }}" {{ $batch === $b ? 'selected' : '' }}>{{ $b }}</option>
@@ -139,8 +139,8 @@
                 </div>
 
                 <div class="col-md-3 mb-2 mb-md-0">
-                    <label class="font-weight-semibold font-size-xs text-uppercase text-muted mb-1">{{ __('Class / Grade') }}</label>
-                    <select name="class_name" class="form-control form-control-sm select">
+                    <label class="font-weight-semibold font-size-xs text-uppercase text-muted mb-1" for="class_name">{{ __('Class / Grade') }}</label>
+                    <select name="class_name" class="form-control form-control-sm select" id="class_name">
                         <option value="">{{ __('All Classes') }}</option>
                         @foreach($classes as $c)
                             <option value="{{ $c }}" {{ $class === $c ? 'selected' : '' }}>{{ $c }}</option>
@@ -149,8 +149,8 @@
                 </div>
 
                 <div class="col-md-4 mb-2 mb-md-0">
-                    <label class="font-weight-semibold font-size-xs text-uppercase text-muted mb-1">{{ __('Search Symbol / Name') }}</label>
-                    <input type="text" name="search" value="{{ $search }}" class="form-control form-control-sm" placeholder="e.g. 1001 or Pooja">
+                    <label class="font-weight-semibold font-size-xs text-uppercase text-muted mb-1" for="search">{{ __('Search Symbol / Name') }}</label>
+                    <input type="text" name="search" value="{{ old('search', $search) }}" class="form-control form-control-sm" placeholder="e.g. 1001 or Pooja" id="search">
                 </div>
 
                 <div class="col-md-2 d-flex">
@@ -181,15 +181,15 @@
                     <table class="table table-striped table-hover">
                         <thead class="bg-light">
                             <tr>
-                                <th style="width: 50px;">#</th>
-                                <th>{{ __('Batch') }}</th>
-                                <th>{{ __('Symbol No') }}</th>
-                                <th>{{ __('Candidate Name') }}</th>
-                                <th>{{ __('Class / Grade') }}</th>
-                                <th>{{ __('Section') }}</th>
-                                <th>{{ __('GPA (4.0 Scale)') }}</th>
-                                <th>{{ __('Remarks') }}</th>
-                                <th class="text-center" style="width: 90px;">{{ __('Action') }}</th>
+                                <th scope="col" style="width: 50px;">#</th>
+                                <th scope="col">{{ __('Batch') }}</th>
+                                <th scope="col">{{ __('Symbol No') }}</th>
+                                <th scope="col">{{ __('Candidate Name') }}</th>
+                                <th scope="col">{{ __('Class / Grade') }}</th>
+                                <th scope="col">{{ __('Section') }}</th>
+                                <th scope="col">{{ __('GPA (4.0 Scale)') }}</th>
+                                <th scope="col">{{ __('Remarks') }}</th>
+                                <th scope="col" class="text-center" style="width: 90px;">{{ __('Action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -269,8 +269,8 @@
                         </div>
 
                         <div class="form-group mb-3">
-                            <label class="font-weight-semibold text-dark">{{ __('Examination Title') }} <span class="text-danger">*</span></label>
-                            <input type="text" name="exam_name" value="Entrance & Admission Examination 2083" class="form-control" required>
+                            <label class="font-weight-semibold text-dark" for="exam_name">{{ __('Examination Title') }} <span class="text-danger">*</span></label>
+                            <input type="text" name="exam_name" value="Entrance & Admission Examination 2083" class="form-control" required id="exam_name">
                         </div>
 
                         <div class="form-group mb-3">
@@ -279,8 +279,8 @@
                         </div>
 
                         <div class="form-group mb-0">
-                            <label class="font-weight-semibold text-dark">{{ __('Select CSV File') }} <span class="text-danger">*</span></label>
-                            <input type="file" name="csv_file" class="form-control-file" accept=".csv,text/csv" required>
+                            <label class="font-weight-semibold text-dark" for="csv_file">{{ __('Select CSV File') }} <span class="text-danger">*</span></label>
+                            <input type="file" name="csv_file" class="form-control-file" accept=".csv,text/csv" required id="csv_file">
                         </div>
                     </div>
 

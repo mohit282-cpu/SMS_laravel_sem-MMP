@@ -29,12 +29,12 @@
                         <table class="table table-hover">
                             <thead>
                                 <tr>
-                                    <th>{{ __('Session') }}</th>
-                                    <th>{{ __('Platform') }}</th>
-                                    <th>{{ __('Class / Subject') }}</th>
-                                    <th>{{ __('Date & Time (BS)') }}</th>
-                                    <th>{{ __('Status') }}</th>
-                                    <th>{{ __('Join / Manage') }}</th>
+                                    <th scope="col">{{ __('Session') }}</th>
+                                    <th scope="col">{{ __('Platform') }}</th>
+                                    <th scope="col">{{ __('Class / Subject') }}</th>
+                                    <th scope="col">{{ __('Date & Time (BS)') }}</th>
+                                    <th scope="col">{{ __('Status') }}</th>
+                                    <th scope="col">{{ __('Join / Manage') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -102,7 +102,7 @@
                                         @foreach($subjects as $sub)<option value="{{ $sub->id }}">{{ $sub->name }}</option>@endforeach
                                     </select>
                                 </div>
-                                <div class="col-md-4 form-group"><label for="oc_date_bs">{{ __('Date (BS)') }}</label><input id="oc_date_bs" type="text" name="scheduled_date_bs" class="form-control" value="{{ \App\Helpers\NepaliHelper::adToBs(date('Y-m-d')) }}"></div>
+                                <div class="col-md-4 form-group"><label for="oc_date_bs">{{ __('Date (BS)') }}</label><input id="oc_date_bs" type="text" name="scheduled_date_bs" class="form-control" value="{{ old('scheduled_date_bs', \App\Helpers\NepaliHelper::adToBs(date('Y-m-d'))) }}"></div>
                                 <div class="col-md-3 form-group"><label for="oc_time">{{ __('Start Time') }} *</label><input id="oc_time" type="text" name="start_time" class="form-control" value="10:00 AM" required></div>
                                 <div class="col-md-3 form-group"><label for="oc_dur">{{ __('Duration (min)') }}</label><input id="oc_dur" type="number" name="duration_minutes" class="form-control" value="45"></div>
                                 <div class="col-md-3 form-group"><label for="oc_code">{{ __('Meeting Code') }}</label><input id="oc_code" type="text" name="meeting_code" class="form-control"></div>

@@ -32,7 +32,7 @@
                 <div class="tab-pane fade show active" id="acc-daybook">
                     <div class="table-responsive">
                         <table class="table table-hover">
-                            <thead><tr><th>{{ __('Date (BS)') }}</th><th>{{ __('Voucher / Type') }}</th><th>{{ __('Category / Party') }}</th><th>{{ __('Account') }}</th><th>{{ __('Amount') }}</th></tr></thead>
+                            <thead><tr><th scope="col">{{ __('Date (BS)') }}</th><th scope="col">{{ __('Voucher / Type') }}</th><th scope="col">{{ __('Category / Party') }}</th><th scope="col">{{ __('Account') }}</th><th scope="col">{{ __('Amount') }}</th></tr></thead>
                             <tbody>
                                 @forelse($entries as $en)
                                     <tr>
@@ -59,25 +59,25 @@
                         @csrf
                         <div class="row">
                             <div class="col-md-3 form-group">
-                                <label>{{ __('Entry Type') }} *</label>
-                                <select name="entry_type" class="form-control" required><option value="income">Income</option><option value="expense">Expense</option></select>
+                                <label for="entry_type">{{ __('Entry Type') }} *</label>
+                                <select name="entry_type" class="form-control" required id="entry_type"><option value="income">Income</option><option value="expense">Expense</option></select>
                             </div>
                             <div class="col-md-3 form-group">
-                                <label>{{ __('Voucher Format') }}</label>
-                                <select name="voucher_type" class="form-control">
+                                <label for="voucher_type">{{ __('Voucher Format') }}</label>
+                                <select name="voucher_type" class="form-control" id="voucher_type">
                                     <option value="receipt">Receipt</option><option value="payment">Payment</option><option value="journal">Journal</option><option value="contra">Contra</option><option value="purchase">Purchase</option><option value="sales">Sales</option>
                                 </select>
                             </div>
                             <div class="col-md-3 form-group">
-                                <label>{{ __('Account Head') }} *</label>
-                                <select name="account_head" class="form-control"><option value="cash">Cash</option><option value="bank">Bank</option></select>
+                                <label for="account_head">{{ __('Account Head') }} *</label>
+                                <select name="account_head" class="form-control" id="account_head"><option value="cash">Cash</option><option value="bank">Bank</option></select>
                             </div>
-                            <div class="col-md-3 form-group"><label>{{ __('Amount (NPR)') }} *</label><input type="number" step="0.01" min="0.01" name="amount" class="form-control" required></div>
-                            <div class="col-md-4 form-group"><label>{{ __('Category / Ledger Head') }} *</label><input type="text" name="category" class="form-control" required placeholder="Stationery / Maintenance / Fee"></div>
-                            <div class="col-md-4 form-group"><label>{{ __('Party / Payee Name') }}</label><input type="text" name="party_name" class="form-control"></div>
-                            <div class="col-md-2 form-group"><label>{{ __('Ref / Bill No') }}</label><input type="text" name="reference_no" class="form-control"></div>
-                            <div class="col-md-2 form-group"><label>{{ __('Date (BS)') }}</label><input type="text" name="entry_date_bs" class="form-control" value="{{ \App\Helpers\NepaliHelper::adToBs(date('Y-m-d')) }}"></div>
-                            <div class="col-md-12 form-group"><label>{{ __('Narration / Description') }}</label><textarea name="description" rows="2" class="form-control"></textarea></div>
+                            <div class="col-md-3 form-group"><label for="amount">{{ __('Amount (NPR)') }} *</label><input type="number" step="0.01" min="0.01" name="amount" class="form-control" required id="amount"></div>
+                            <div class="col-md-4 form-group"><label for="category">{{ __('Category / Ledger Head') }} *</label><input type="text" name="category" class="form-control" required placeholder="Stationery / Maintenance / Fee" id="category"></div>
+                            <div class="col-md-4 form-group"><label for="party_name">{{ __('Party / Payee Name') }}</label><input type="text" name="party_name" class="form-control" id="party_name"></div>
+                            <div class="col-md-2 form-group"><label for="reference_no">{{ __('Ref / Bill No') }}</label><input type="text" name="reference_no" class="form-control" id="reference_no"></div>
+                            <div class="col-md-2 form-group"><label for="entry_date_bs">{{ __('Date (BS)') }}</label><input type="text" name="entry_date_bs" class="form-control" value="{{ old('entry_date_bs', \App\Helpers\NepaliHelper::adToBs(date('Y-m-d'))) }}" id="entry_date_bs"></div>
+                            <div class="col-md-12 form-group"><label for="description">{{ __('Narration / Description') }}</label><textarea name="description" rows="2" class="form-control" id="description"></textarea></div>
                         </div>
                         <button type="submit" class="btn btn-primary">{{ __('Post Voucher') }}</button>
                     </form>
@@ -87,16 +87,16 @@
                     <form method="POST" action="{{ route('accounting.concessions.store') }}" class="mb-4 p-3 bg-light rounded border">
                         @csrf
                         <div class="row">
-                            <div class="col-md-4 form-group"><label>{{ __('Student') }} *</label><select name="student_record_id" class="form-control" data-smart-search="student_record" data-placeholder="{{ __('Search student by name or ADM no...') }}" required><option value="">{{ __('Search student...') }}</option></select></div>
-                            <div class="col-md-3 form-group"><label>{{ __('Scholarship / Title') }} *</label><input type="text" name="title" class="form-control" required placeholder="Merit / Sibling Discount"></div>
-                            <div class="col-md-2 form-group"><label>{{ __('Type') }}</label><select name="concession_type" class="form-control"><option value="fixed">Fixed NPR</option><option value="percentage">Percentage %</option></select></div>
-                            <div class="col-md-3 form-group"><label>{{ __('Amount / %') }} *</label><input type="number" step="0.01" name="amount_or_percent" class="form-control" required></div>
+                            <div class="col-md-4 form-group"><label for="student_record_id">{{ __('Student') }} *</label><select name="student_record_id" class="form-control" data-smart-search="student_record" data-placeholder="{{ __('Search student by name or ADM no...') }}" required id="student_record_id"><option value="">{{ __('Search student...') }}</option></select></div>
+                            <div class="col-md-3 form-group"><label for="title">{{ __('Scholarship / Title') }} *</label><input type="text" name="title" class="form-control" required placeholder="Merit / Sibling Discount" id="title"></div>
+                            <div class="col-md-2 form-group"><label for="concession_type">{{ __('Type') }}</label><select name="concession_type" class="form-control" id="concession_type"><option value="fixed">Fixed NPR</option><option value="percentage">Percentage %</option></select></div>
+                            <div class="col-md-3 form-group"><label for="amount_or_percent">{{ __('Amount / %') }} *</label><input type="number" step="0.01" name="amount_or_percent" class="form-control" required id="amount_or_percent"></div>
                         </div>
                         <button type="submit" class="btn btn-primary btn-sm">{{ __('Apply Concession') }}</button>
                     </form>
                     <div class="table-responsive">
                         <table class="table table-bordered">
-                            <thead><tr><th>{{ __('Student') }}</th><th>{{ __('Title') }}</th><th>{{ __('Concession') }}</th><th>{{ __('Session') }}</th></tr></thead>
+                            <thead><tr><th scope="col">{{ __('Student') }}</th><th scope="col">{{ __('Title') }}</th><th scope="col">{{ __('Concession') }}</th><th scope="col">{{ __('Session') }}</th></tr></thead>
                             <tbody>
                                 @forelse($concessions as $con)
                                     <tr>
@@ -118,9 +118,9 @@
                         <form method="POST" action="{{ route('accounting.fiscal_years.store') }}" class="mb-4 p-3 bg-light rounded border">
                             @csrf
                             <div class="row align-items-end">
-                                <div class="col-md-4 form-group mb-md-0"><label>{{ __('Fiscal Year Name') }} *</label><input type="text" name="name" class="form-control" required placeholder="FY 2083/84"></div>
-                                <div class="col-md-3 form-group mb-md-0"><label>{{ __('Start (BS)') }} *</label><input type="text" name="start_date_bs" class="form-control" required placeholder="2083-04-01"></div>
-                                <div class="col-md-3 form-group mb-md-0"><label>{{ __('End (BS)') }} *</label><input type="text" name="end_date_bs" class="form-control" required placeholder="2084-03-31"></div>
+                                <div class="col-md-4 form-group mb-md-0"><label for="name">{{ __('Fiscal Year Name') }} *</label><input type="text" name="name" class="form-control" required placeholder="FY 2083/84" id="name"></div>
+                                <div class="col-md-3 form-group mb-md-0"><label for="start_date_bs">{{ __('Start (BS)') }} *</label><input type="text" name="start_date_bs" class="form-control" required placeholder="2083-04-01" id="start_date_bs"></div>
+                                <div class="col-md-3 form-group mb-md-0"><label for="end_date_bs">{{ __('End (BS)') }} *</label><input type="text" name="end_date_bs" class="form-control" required placeholder="2084-03-31" id="end_date_bs"></div>
                                 <div class="col-md-2"><button type="submit" class="btn btn-primary btn-block">{{ __('Save FY') }}</button></div>
                             </div>
                         </form>

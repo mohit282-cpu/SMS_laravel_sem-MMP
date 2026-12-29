@@ -162,14 +162,14 @@
                                 <table class="table datatable-button-html5-columns table-hover table-striped">
                                     <thead>
                                     <tr>
-                                        <th style="width: 50px;">#</th>
-                                        <th>{{ __('Title') }}</th>
-                                        <th>{{ __('Amount') }}</th>
-                                        <th>{{ __('Ref Code') }}</th>
-                                        <th>{{ __('Target Class') }}</th>
-                                        <th>{{ __('Target Audience') }}</th>
-                                        <th>{{ __('Description') }}</th>
-                                        <th class="text-center" style="width: 120px;">{{ __('Action') }}</th>
+                                        <th scope="col" style="width: 50px;">#</th>
+                                        <th scope="col">{{ __('Title') }}</th>
+                                        <th scope="col">{{ __('Amount') }}</th>
+                                        <th scope="col">{{ __('Ref Code') }}</th>
+                                        <th scope="col">{{ __('Target Class') }}</th>
+                                        <th scope="col">{{ __('Target Audience') }}</th>
+                                        <th scope="col">{{ __('Description') }}</th>
+                                        <th scope="col" class="text-center" style="width: 120px;">{{ __('Action') }}</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -252,13 +252,13 @@
                                     <table class="table datatable-button-html5-columns table-hover table-striped">
                                         <thead>
                                         <tr>
-                                            <th style="width: 50px;">#</th>
-                                            <th>{{ __('Title') }}</th>
-                                            <th>{{ __('Amount') }}</th>
-                                            <th>{{ __('Ref Code') }}</th>
-                                            <th>{{ __('Target Audience') }}</th>
-                                            <th>{{ __('Description') }}</th>
-                                            <th class="text-center" style="width: 120px;">{{ __('Action') }}</th>
+                                            <th scope="col" style="width: 50px;">#</th>
+                                            <th scope="col">{{ __('Title') }}</th>
+                                            <th scope="col">{{ __('Amount') }}</th>
+                                            <th scope="col">{{ __('Ref Code') }}</th>
+                                            <th scope="col">{{ __('Target Audience') }}</th>
+                                            <th scope="col">{{ __('Description') }}</th>
+                                            <th scope="col" class="text-center" style="width: 120px;">{{ __('Action') }}</th>
                                         </tr>
                                         </thead>
                                         <tbody>

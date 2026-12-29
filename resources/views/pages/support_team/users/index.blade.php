@@ -67,14 +67,14 @@
                         <table class="table datatable-button-html5-columns">
                             <thead>
                             <tr>
-                                <th>#</th>
-                                <th>{{ __('Photo') }}</th>
-                                <th>{{ __('Name') }}</th>
-                                <th>{{ __('Role') }}</th>
-                                <th>{{ __('Username') }}</th>
-                                <th>{{ __('Phone') }}</th>
-                                <th>{{ __('Email') }}</th>
-                                <th class="text-center">{{ __('Action') }}</th>
+                                <th scope="col">#</th>
+                                <th scope="col">{{ __('Photo') }}</th>
+                                <th scope="col">{{ __('Name') }}</th>
+                                <th scope="col">{{ __('Role') }}</th>
+                                <th scope="col">{{ __('Username') }}</th>
+                                <th scope="col">{{ __('Phone') }}</th>
+                                <th scope="col">{{ __('Email') }}</th>
+                                <th scope="col" class="text-center">{{ __('Action') }}</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -143,13 +143,13 @@
                             <table class="table datatable-button-html5-columns">
                                 <thead>
                                 <tr>
-                                    <th>#</th>
-                                    <th>{{ __('Photo') }}</th>
-                                    <th>{{ __('Name') }}</th>
-                                    <th>{{ __('Username') }}</th>
-                                    <th>{{ __('Phone') }}</th>
-                                    <th>{{ __('Email') }}</th>
-                                    <th class="text-center">{{ __('Action') }}</th>
+                                    <th scope="col">#</th>
+                                    <th scope="col">{{ __('Photo') }}</th>
+                                    <th scope="col">{{ __('Name') }}</th>
+                                    <th scope="col">{{ __('Username') }}</th>
+                                    <th scope="col">{{ __('Phone') }}</th>
+                                    <th scope="col">{{ __('Email') }}</th>
+                                    <th scope="col" class="text-center">{{ __('Action') }}</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -214,15 +214,15 @@
 
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label class="font-weight-semibold">{{ __('Full Name') }}: <span class="text-danger">*</span></label>
-                                    <input value="{{ old('name') }}" required type="text" name="name" placeholder="{{ __('e.g. Ram Bahadur Thapa') }}" class="form-control">
+                                    <label class="font-weight-semibold" for="name">{{ __('Full Name') }}: <span class="text-danger">*</span></label>
+                                    <input value="{{ old('name') }}" required type="text" name="name" placeholder="{{ __('e.g. Ram Bahadur Thapa') }}" class="form-control" id="name">
                                 </div>
                             </div>
 
                             <div class="col-md-5">
                                 <div class="form-group">
-                                    <label class="font-weight-semibold">{{ __('Address') }}: <span class="text-danger">*</span></label>
-                                    <input value="{{ old('address') }}" class="form-control" placeholder="{{ __('e.g. Kathmandu, Baneshwor') }}" name="address" type="text" required>
+                                    <label class="font-weight-semibold" for="address">{{ __('Address') }}: <span class="text-danger">*</span></label>
+                                    <input value="{{ old('address') }}" class="form-control" placeholder="{{ __('e.g. Kathmandu, Baneshwor') }}" name="address" type="text" required id="address">
                                 </div>
                             </div>
                         </div>
@@ -230,29 +230,29 @@
                         <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label class="font-weight-semibold">{{ __('Email Address') }}: </label>
-                                    <input value="{{ old('email') }}" type="email" name="email" class="form-control" placeholder="user@school.edu.np">
+                                    <label class="font-weight-semibold" for="email">{{ __('Email Address') }}: </label>
+                                    <input value="{{ old('email') }}" type="email" name="email" class="form-control" placeholder="user@school.edu.np" id="email">
                                 </div>
                             </div>
 
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label class="font-weight-semibold">{{ __('Username') }}: </label>
-                                    <input value="{{ old('username') }}" type="text" name="username" class="form-control" placeholder="{{ __('Leave blank to auto-generate') }}">
+                                    <label class="font-weight-semibold" for="username">{{ __('Username') }}: </label>
+                                    <input value="{{ old('username') }}" type="text" name="username" class="form-control" placeholder="{{ __('Leave blank to auto-generate') }}" id="username">
                                 </div>
                             </div>
 
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label class="font-weight-semibold">{{ __('Mobile Phone') }}:</label>
-                                    <input value="{{ old('phone') }}" type="text" name="phone" class="form-control" placeholder="98XXXXXXXX">
+                                    <label class="font-weight-semibold" for="phone">{{ __('Mobile Phone') }}:</label>
+                                    <input value="{{ old('phone') }}" type="text" name="phone" class="form-control" placeholder="98XXXXXXXX" id="phone">
                                 </div>
                             </div>
 
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label class="font-weight-semibold">{{ __('Telephone / Alt Phone') }}:</label>
-                                    <input value="{{ old('phone2') }}" type="text" name="phone2" class="form-control" placeholder="01-XXXXXXX">
+                                    <label class="font-weight-semibold" for="phone2">{{ __('Telephone / Alt Phone') }}:</label>
+                                    <input value="{{ old('phone2') }}" type="text" name="phone2" class="form-control" placeholder="01-XXXXXXX" id="phone2">
                                 </div>
                             </div>
                         </div>
@@ -260,8 +260,8 @@
                         <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label class="font-weight-semibold">{{ __('Date of Employment') }}:</label>
-                                    <input autocomplete="off" name="emp_date" value="{{ old('emp_date') }}" type="text" class="form-control date-pick" placeholder="{{ __('Select Date...') }}">
+                                    <label class="font-weight-semibold" for="emp_date">{{ __('Date of Employment') }}:</label>
+                                    <input autocomplete="off" name="emp_date" value="{{ old('emp_date') }}" type="text" class="form-control date-pick" placeholder="{{ __('Select Date...') }}" id="emp_date">
                                 </div>
                             </div>
 
@@ -319,8 +319,8 @@
                             {{-- PASSPORT PHOTO --}}
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="d-block font-weight-semibold">{{ __('Passport Photo') }}:</label>
-                                    <input value="{{ old('photo') }}" accept="image/*" type="file" name="photo" class="form-input-styled">
+                                    <label class="d-block font-weight-semibold" for="photo">{{ __('Passport Photo') }}:</label>
+                                    <input value="{{ old('photo') }}" accept="image/*" type="file" name="photo" class="form-input-styled" id="photo">
                                     <span class="form-text text-muted">{{ __('Accepted: jpeg, png. Max file size: 2MB') }}</span>
                                 </div>
                             </div>

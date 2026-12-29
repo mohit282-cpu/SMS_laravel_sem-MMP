@@ -165,12 +165,12 @@
                                 <table class="table table-hover table-striped mb-0">
                                     <thead class="thead-light">
                                     <tr>
-                                        <th>#</th>
-                                        <th>{{ __('Date (BS / AD)') }}</th>
-                                        <th>{{ __('Subject') }}</th>
-                                        <th>{{ __('Time') }}</th>
-                                        <th>{{ __('Room') }}</th>
-                                        <th class="text-right">{{ __('Action') }}</th>
+                                        <th scope="col">#</th>
+                                        <th scope="col">{{ __('Date (BS / AD)') }}</th>
+                                        <th scope="col">{{ __('Subject') }}</th>
+                                        <th scope="col">{{ __('Time') }}</th>
+                                        <th scope="col">{{ __('Room') }}</th>
+                                        <th scope="col" class="text-right">{{ __('Action') }}</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -198,7 +198,7 @@
                                                 </button>
                                                 <form method="post" action="{{ route('exams.routine.destroy', $r->id) }}" class="d-inline" onsubmit="return confirm('{{ __('Remove this subject from the routine?') }}');">
                                                     @csrf @method('DELETE')
-                                                    <button type="submit" class="btn btn-outline-danger btn-xs"><i class="icon-trash"></i></button>
+                                                    <button type="submit" class="btn btn-outline-danger btn-xs" aria-label="{{ __('Delete exam routine entry') }}" title="{{ __('Delete') }}"><i class="icon-trash" aria-hidden="true"></i></button>
                                                 </form>
                                             </td>
                                         </tr>
@@ -265,25 +265,25 @@
                     @csrf @method('PUT')
                     <div class="modal-body p-3 p-sm-4">
                         <div class="form-group mb-3">
-                            <label class="font-weight-semibold">{{ __('Exam Date (BS)') }}: <span class="text-danger">*</span></label>
+                            <label class="font-weight-semibold" for="edit_exam_date_bs">{{ __('Exam Date (BS)') }}: <span class="text-danger">*</span></label>
                             <input type="text" name="exam_date_bs" id="edit_exam_date_bs" class="form-control nepali-datepicker" required>
                         </div>
                         <div class="row">
                             <div class="col-6 form-group mb-3">
-                                <label class="font-weight-semibold">{{ __('Start Time') }}: <span class="text-danger">*</span></label>
+                                <label class="font-weight-semibold" for="edit_start_time">{{ __('Start Time') }}: <span class="text-danger">*</span></label>
                                 <input type="text" name="start_time" id="edit_start_time" class="form-control" required>
                             </div>
                             <div class="col-6 form-group mb-3">
-                                <label class="font-weight-semibold">{{ __('End Time') }}: <span class="text-danger">*</span></label>
+                                <label class="font-weight-semibold" for="edit_end_time">{{ __('End Time') }}: <span class="text-danger">*</span></label>
                                 <input type="text" name="end_time" id="edit_end_time" class="form-control" required>
                             </div>
                         </div>
                         <div class="form-group mb-3">
-                            <label class="font-weight-semibold">{{ __('Room / Hall') }}:</label>
+                            <label class="font-weight-semibold" for="edit_room_no">{{ __('Room / Hall') }}:</label>
                             <input type="text" name="room_no" id="edit_room_no" class="form-control">
                         </div>
                         <div class="form-group mb-0">
-                            <label class="font-weight-semibold">{{ __('Remarks / Notes') }}:</label>
+                            <label class="font-weight-semibold" for="edit_instructions">{{ __('Remarks / Notes') }}:</label>
                             <input type="text" name="instructions" id="edit_instructions" class="form-control">
                         </div>
                     </div>

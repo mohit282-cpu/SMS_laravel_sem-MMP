@@ -24,7 +24,7 @@
                 <div class="tab-pane fade show active" id="vis-log">
                     <div class="table-responsive">
                         <table class="table table-hover">
-                            <thead><tr><th>{{ __('Visitor') }}</th><th>{{ __('Type / Student') }}</th><th>{{ __('Purpose & Meeting') }}</th><th>{{ __('Date (BS) & Time') }}</th><th>{{ __('Check Out') }}</th></tr></thead>
+                            <thead><tr><th scope="col">{{ __('Visitor') }}</th><th scope="col">{{ __('Type / Student') }}</th><th scope="col">{{ __('Purpose & Meeting') }}</th><th scope="col">{{ __('Date (BS) & Time') }}</th><th scope="col">{{ __('Check Out') }}</th></tr></thead>
                             <tbody>
                                 @forelse($visitors as $v)
                                     <tr>
@@ -52,13 +52,13 @@
                     <form method="POST" action="{{ route('visitors.store') }}">
                         @csrf
                         <div class="row">
-                            <div class="col-md-4 form-group"><label>{{ __('Visitor Name') }} *</label><input type="text" name="visitor_name" class="form-control" required></div>
-                            <div class="col-md-4 form-group"><label>{{ __('Phone') }}</label><input type="text" name="phone" class="form-control"></div>
-                            <div class="col-md-4 form-group"><label>{{ __('Visitor Type') }}</label><select name="visitor_type" class="form-control"><option value="parent">Parent / Guardian</option><option value="guest">Guest</option><option value="vendor">Vendor</option><option value="official">Education Official</option><option value="other">Other</option></select></div>
-                            <div class="col-md-4 form-group"><label>{{ __('Related Student (Optional)') }}</label><select name="student_record_id" class="form-control" data-smart-search="student_record" data-placeholder="{{ __('Search student (optional)...') }}"><option value="">{{ __('None') }}</option></select></div>
-                            <div class="col-md-4 form-group"><label>{{ __('Person to Meet') }}</label><input type="text" name="person_to_meet" class="form-control"></div>
-                            <div class="col-md-4 form-group"><label>{{ __('ID Proof / Pass No') }}</label><input type="text" name="id_card_no" class="form-control"></div>
-                            <div class="col-md-12 form-group"><label>{{ __('Visit Purpose') }} *</label><input type="text" name="purpose" class="form-control" required></div>
+                            <div class="col-md-4 form-group"><label for="visitor_name">{{ __('Visitor Name') }} *</label><input type="text" name="visitor_name" class="form-control" required id="visitor_name"></div>
+                            <div class="col-md-4 form-group"><label for="phone">{{ __('Phone') }}</label><input type="text" name="phone" class="form-control" id="phone"></div>
+                            <div class="col-md-4 form-group"><label for="visitor_type">{{ __('Visitor Type') }}</label><select name="visitor_type" class="form-control" id="visitor_type"><option value="parent">Parent / Guardian</option><option value="guest">Guest</option><option value="vendor">Vendor</option><option value="official">Education Official</option><option value="other">Other</option></select></div>
+                            <div class="col-md-4 form-group"><label for="student_record_id">{{ __('Related Student (Optional)') }}</label><select name="student_record_id" class="form-control" data-smart-search="student_record" data-placeholder="{{ __('Search student (optional)...') }}" id="student_record_id"><option value="">{{ __('None') }}</option></select></div>
+                            <div class="col-md-4 form-group"><label for="person_to_meet">{{ __('Person to Meet') }}</label><input type="text" name="person_to_meet" class="form-control" id="person_to_meet"></div>
+                            <div class="col-md-4 form-group"><label for="id_card_no">{{ __('ID Proof / Pass No') }}</label><input type="text" name="id_card_no" class="form-control" id="id_card_no"></div>
+                            <div class="col-md-12 form-group"><label for="purpose">{{ __('Visit Purpose') }} *</label><input type="text" name="purpose" class="form-control" required id="purpose"></div>
                         </div>
                         <button type="submit" class="btn btn-primary">{{ __('Check-In Visitor') }}</button>
                     </form>

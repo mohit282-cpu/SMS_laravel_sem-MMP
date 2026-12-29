@@ -17,14 +17,14 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label>{{ __('Full Name') }}: <span class="text-danger">*</span></label>
-                                <input value="{{ $sr->user->name }}" required type="text" name="name" placeholder="{{ __('Full Name') }}" class="form-control">
+                                <input value="{{ old('name', $sr->user->name) }}" required type="text" name="name" placeholder="{{ __('Full Name') }}" class="form-control">
                             </div>
                         </div>
 
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label>{{ __('Address') }}: <span class="text-danger">*</span></label>
-                                <input value="{{ $sr->user->address }}" class="form-control" placeholder="{{ __('Address') }}" name="address" type="text" required>
+                                <input value="{{ old('address', $sr->user->address) }}" class="form-control" placeholder="{{ __('Address') }}" name="address" type="text" required>
                             </div>
                         </div>
                     </div>
@@ -33,7 +33,7 @@
                         <div class="col-md-3">
                             <div class="form-group">
                                 <label>{{ __('Email address') }}:</label>
-                                <input value="{{ $sr->user->email  }}" type="email" name="email" class="form-control" placeholder="your@email.com">
+                                <input value="{{ old('email', $sr->user->email) }}" type="email" name="email" class="form-control" placeholder="your@email.com">
                             </div>
                         </div>
 
@@ -51,14 +51,14 @@
                         <div class="col-md-3">
                             <div class="form-group">
                                 <label>{{ __('Phone') }}:</label>
-                                <input value="{{ $sr->user->phone  }}" type="text" name="phone" class="form-control" placeholder="" >
+                                <input value="{{ old('phone', $sr->user->phone) }}" type="text" name="phone" class="form-control" placeholder="" >
                             </div>
                         </div>
 
                         <div class="col-md-3">
                             <div class="form-group">
                                 <label>{{ __('Telephone') }}:</label>
-                                <input value="{{ $sr->user->phone2  }}" type="text" name="phone2" class="form-control" placeholder="" >
+                                <input value="{{ old('phone2', $sr->user->phone2) }}" type="text" name="phone2" class="form-control" placeholder="" >
                             </div>
                         </div>
 
@@ -67,8 +67,8 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>{{ __('Date of Birth (BS)') }}:</label>
-                                <input name="dob" value="{{ App\Helpers\NepaliHelper::adToBs($sr->user->dob) ?: $sr->user->dob }}" type="text" class="form-control nepali-date" placeholder="{{ __('YYYY-MM-DD (BS)') }}">
+                                <label for="dob">{{ __('Date of Birth (BS)') }}:</label>
+                                <input id="dob" name="dob" value="{{ old('dob', App\Helpers\NepaliHelper::adToBs($sr->user->dob) ?: $sr->user->dob) }}" type="text" class="form-control nepali-date" placeholder="{{ __('YYYY-MM-DD (BS)') }}">
                                 @if($sr->user->dob)
                                     <span class="form-text text-muted">{{ App\Helpers\NepaliHelper::formatDualDate($sr->user->dob) }}</span>
                                 @endif
@@ -114,8 +114,8 @@
 
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label class="d-block">{{ __('Upload Passport Photo') }}:</label>
-                                <input value="{{ old('photo') }}" accept="image/*" type="file" name="photo" class="form-input-styled" data-fouc>
+                                <label class="d-block" for="photo">{{ __('Upload Passport Photo') }}:</label>
+                                <input value="{{ old('photo') }}" accept="image/*" type="file" name="photo" class="form-input-styled" data-fouc id="photo">
                                 <span class="form-text text-muted">{{ __('Accepted Images: jpeg, png. Max file size 2Mb') }}</span>
                             </div>
                         </div>
@@ -260,7 +260,7 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label for="dorm_room_no">{{ __('Dormitory Room No') }}:</label>
-                                <input id="dorm_room_no" type="text" name="dorm_room_no" placeholder="Dormitory Room No" class="form-control" value="{{ $sr->dorm_room_no }}">
+                                <input id="dorm_room_no" type="text" name="dorm_room_no" placeholder="Dormitory Room No" class="form-control" value="{{ old('dorm_room_no', $sr->dorm_room_no) }}">
                             </div>
                         </div>
                     </div>

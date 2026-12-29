@@ -19,27 +19,27 @@
                 <div class="row">
                     <div class="col-md-8">
                         <div class="form-group mb-3">
-                            <label class="font-weight-semibold text-dark">{{ __('Notice Title') }} <span class="text-danger">*</span></label>
-                            <input type="text" name="title" class="form-control" required value="{{ old('title', $notice->title) }}">
+                            <label class="font-weight-semibold text-dark" for="title">{{ __('Notice Title') }} <span class="text-danger">*</span></label>
+                            <input id="title" type="text" name="title" class="form-control" required value="{{ old('title', $notice->title) }}">
                         </div>
                         <div class="form-group mb-3">
-                            <label class="font-weight-semibold text-dark">{{ __('Content') }} <span class="text-danger">*</span></label>
-                            <textarea name="content" rows="10" class="form-control" required>{{ old('content', $notice->content) }}</textarea>
+                            <label class="font-weight-semibold text-dark" for="content">{{ __('Content') }} <span class="text-danger">*</span></label>
+                            <textarea name="content" rows="10" class="form-control" required id="content">{{ old('content', $notice->content) }}</textarea>
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="p-3 bg-light rounded border">
                             <div class="form-group mb-3">
-                                <label class="font-weight-semibold text-dark">{{ __('Notice Date (BS)') }}</label>
-                                <input type="text" name="notice_date_bs" class="form-control nepali-date" value="{{ old('notice_date_bs', $notice->notice_date_bs) }}" placeholder="YYYY-MM-DD">
+                                <label class="font-weight-semibold text-dark" for="notice_date_bs">{{ __('Notice Date (BS)') }}</label>
+                                <input id="notice_date_bs" type="text" name="notice_date_bs" class="form-control nepali-date" value="{{ old('notice_date_bs', $notice->notice_date_bs) }}" placeholder="YYYY-MM-DD">
                             </div>
                             <div class="form-group mb-3">
-                                <label class="font-weight-semibold text-dark">{{ __('Expiry Date (BS)') }}</label>
-                                <input type="text" name="expiry_date_bs" class="form-control nepali-date" value="{{ old('expiry_date_bs', $notice->expiry_date_bs) }}" placeholder="YYYY-MM-DD">
+                                <label class="font-weight-semibold text-dark" for="expiry_date_bs">{{ __('Expiry Date (BS)') }}</label>
+                                <input id="expiry_date_bs" type="text" name="expiry_date_bs" class="form-control nepali-date" value="{{ old('expiry_date_bs', $notice->expiry_date_bs) }}" placeholder="YYYY-MM-DD">
                             </div>
                             <div class="form-group mb-3">
-                                <label class="font-weight-semibold text-dark">{{ __('Target Role Visibility') }}</label>
-                                <select name="role_visibility" class="form-control select">
+                                <label class="font-weight-semibold text-dark" for="role_visibility">{{ __('Target Role Visibility') }}</label>
+                                <select name="role_visibility" class="form-control select" id="role_visibility">
                                     <option {{ $notice->role_visibility == 'all' ? 'selected' : '' }} value="all">{{ __('All Users') }}</option>
                                     <option {{ $notice->role_visibility == 'teacher' ? 'selected' : '' }} value="teacher">{{ __('Teachers Only') }}</option>
                                     <option {{ $notice->role_visibility == 'student' ? 'selected' : '' }} value="student">{{ __('Students Only') }}</option>

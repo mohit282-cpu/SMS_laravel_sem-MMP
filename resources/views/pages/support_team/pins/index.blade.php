@@ -75,12 +75,12 @@
                             <table class="table datatable-button-html5-columns">
                                 <thead>
                                 <tr>
-                                    <th>S/N</th>
-                                    <th>Pin</th>
-                                    <th>Used By</th>
-                                    <th>User Type</th>
-                                    <th>Used For Student</th>
-                                    <th>Date Used</th>
+                                    <th scope="col">S/N</th>
+                                    <th scope="col">Pin</th>
+                                    <th scope="col">Used By</th>
+                                    <th scope="col">User Type</th>
+                                    <th scope="col">Used For Student</th>
+                                    <th scope="col">Date Used</th>
                                 </tr>
                                 </thead>
                                 <tbody>

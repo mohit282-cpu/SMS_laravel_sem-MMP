@@ -22,18 +22,18 @@
                         <form method="POST" action="{{ route('hostel_canteen.hostel.store') }}" class="mb-4 p-3 bg-light rounded border">
                             @csrf
                             <div class="row align-items-end">
-                                <div class="col-md-3 form-group mb-md-0"><label>{{ __('Student') }} *</label><select name="student_record_id" class="form-control" data-smart-search="student_record" data-placeholder="{{ __('Search student by name or ADM no...') }}" required><option value="">{{ __('Search student...') }}</option></select></div>
-                                <div class="col-md-2 form-group mb-md-0"><label>{{ __('Dormitory') }} *</label><select name="dorm_id" class="form-control" required>@foreach($dorms as $dm)<option value="{{ $dm->id }}">{{ $dm->name }}</option>@endforeach</select></div>
-                                <div class="col-md-2 form-group mb-md-0"><label>{{ __('Room No') }} *</label><input type="text" name="room_no" class="form-control" required placeholder="B-104"></div>
-                                <div class="col-md-2 form-group mb-md-0"><label>{{ __('Bed No') }}</label><input type="text" name="bed_no" class="form-control"></div>
-                                <div class="col-md-2 form-group mb-md-0"><label>{{ __('Monthly Fee') }}</label><input type="number" step="0.01" name="monthly_fee" value="6500" class="form-control"></div>
+                                <div class="col-md-3 form-group mb-md-0"><label for="student_record_id">{{ __('Student') }} *</label><select name="student_record_id" class="form-control" data-smart-search="student_record" data-placeholder="{{ __('Search student by name or ADM no...') }}" required id="student_record_id"><option value="">{{ __('Search student...') }}</option></select></div>
+                                <div class="col-md-2 form-group mb-md-0"><label for="dorm_id">{{ __('Dormitory') }} *</label><select name="dorm_id" class="form-control" required id="dorm_id">@foreach($dorms as $dm)<option value="{{ $dm->id }}">{{ $dm->name }}</option>@endforeach</select></div>
+                                <div class="col-md-2 form-group mb-md-0"><label for="room_no">{{ __('Room No') }} *</label><input type="text" name="room_no" class="form-control" required placeholder="B-104" id="room_no"></div>
+                                <div class="col-md-2 form-group mb-md-0"><label for="bed_no">{{ __('Bed No') }}</label><input type="text" name="bed_no" class="form-control" id="bed_no"></div>
+                                <div class="col-md-2 form-group mb-md-0"><label for="monthly_fee">{{ __('Monthly Fee') }}</label><input type="number" step="0.01" name="monthly_fee" value="6500" class="form-control" id="monthly_fee"></div>
                                 <div class="col-md-1"><button type="submit" class="btn btn-primary btn-block">{{ __('Save') }}</button></div>
                             </div>
                         </form>
                     @endif
                     <div class="table-responsive">
                         <table class="table table-bordered">
-                            <thead><tr><th>{{ __('Student') }}</th><th>{{ __('Dormitory') }}</th><th>{{ __('Room / Bed') }}</th><th>{{ __('Monthly Fee') }}</th><th>{{ __('Status') }}</th></tr></thead>
+                            <thead><tr><th scope="col">{{ __('Student') }}</th><th scope="col">{{ __('Dormitory') }}</th><th scope="col">{{ __('Room / Bed') }}</th><th scope="col">{{ __('Monthly Fee') }}</th><th scope="col">{{ __('Status') }}</th></tr></thead>
                             <tbody>
                                 @forelse($allocations as $al)
                                     <tr>
@@ -58,16 +58,16 @@
                             @csrf
                             <div class="row align-items-end">
                                 <div class="col-md-3 form-group mb-md-0"><label>{{ __('Student') }} *</label><select name="student_record_id" class="form-control" data-smart-search="student_record" data-placeholder="{{ __('Search student by name or ADM no...') }}" required><option value="">{{ __('Search student...') }}</option></select></div>
-                                <div class="col-md-2 form-group mb-md-0"><label>{{ __('Meal') }}</label><select name="meal_type" class="form-control"><option value="lunch">Lunch</option><option value="snacks">Snacks</option><option value="breakfast">Breakfast</option></select></div>
-                                <div class="col-md-2 form-group mb-md-0"><label>{{ __('Status') }}</label><select name="status" class="form-control"><option value="taken">Taken</option><option value="absent">Absent</option></select></div>
-                                <div class="col-md-2 form-group mb-md-0"><label>{{ __('Charge (NPR)') }}</label><input type="number" step="0.01" name="unit_charge" value="120" class="form-control"></div>
+                                <div class="col-md-2 form-group mb-md-0"><label for="meal_type">{{ __('Meal') }}</label><select name="meal_type" class="form-control" id="meal_type"><option value="lunch">Lunch</option><option value="snacks">Snacks</option><option value="breakfast">Breakfast</option></select></div>
+                                <div class="col-md-2 form-group mb-md-0"><label for="status">{{ __('Status') }}</label><select name="status" class="form-control" id="status"><option value="taken">Taken</option><option value="absent">Absent</option></select></div>
+                                <div class="col-md-2 form-group mb-md-0"><label for="unit_charge">{{ __('Charge (NPR)') }}</label><input type="number" step="0.01" name="unit_charge" value="120" class="form-control" id="unit_charge"></div>
                                 <div class="col-md-3"><button type="submit" class="btn btn-primary btn-block">{{ __('Log Meal Attendance') }}</button></div>
                             </div>
                         </form>
                     @endif
                     <div class="table-responsive">
                         <table class="table table-bordered">
-                            <thead><tr><th>{{ __('Date (BS)') }}</th><th>{{ __('Student') }}</th><th>{{ __('Meal') }}</th><th>{{ __('Status') }}</th><th>{{ __('Charge') }}</th></tr></thead>
+                            <thead><tr><th scope="col">{{ __('Date (BS)') }}</th><th scope="col">{{ __('Student') }}</th><th scope="col">{{ __('Meal') }}</th><th scope="col">{{ __('Status') }}</th><th scope="col">{{ __('Charge') }}</th></tr></thead>
                             <tbody>
                                 @forelse($lunchLogs as $ll)
                                     <tr>

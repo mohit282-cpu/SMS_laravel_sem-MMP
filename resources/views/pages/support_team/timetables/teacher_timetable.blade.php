@@ -50,9 +50,9 @@
                 <table class="tt-weekly-grid">
                     <thead>
                         <tr>
-                            <th class="tt-day-col">{{ __('Period') }}</th>
+                            <th scope="col" class="tt-day-col">{{ __('Period') }}</th>
                             @foreach($days as $day)
-                                <th>{{ $day }}</th>
+                                <th scope="col">{{ $day }}</th>
                             @endforeach
                         </tr>
                     </thead>

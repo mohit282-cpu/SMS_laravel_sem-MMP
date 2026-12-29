@@ -30,13 +30,13 @@
                         <table class="table datatable-button-html5-columns">
                             <thead>
                             <tr>
-                                <th>{{ __('S/N') }}</th>
-                                <th>{{ __('Letter Grade') }}</th>
-                                <th>{{ __('Faculty / Grading Tier') }}</th>
-                                <th>{{ __('Percentage Range') }}</th>
-                                <th>{{ __('Grade Point (GPA)') }}</th>
-                                <th>{{ __('Remark') }}</th>
-                                <th>{{ __('Action') }}</th>
+                                <th scope="col">{{ __('S/N') }}</th>
+                                <th scope="col">{{ __('Letter Grade') }}</th>
+                                <th scope="col">{{ __('Faculty / Grading Tier') }}</th>
+                                <th scope="col">{{ __('Percentage Range') }}</th>
+                                <th scope="col">{{ __('Grade Point (GPA)') }}</th>
+                                <th scope="col">{{ __('Remark') }}</th>
+                                <th scope="col">{{ __('Action') }}</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -92,9 +92,9 @@
                             <form method="post" action="{{ route('grades.store') }}">
                                 @csrf
                                 <div class="form-group row">
-                                    <label class="col-lg-3 col-form-label font-weight-semibold">{{ __('Name') }} <span class="text-danger">*</span></label>
+                                    <label class="col-lg-3 col-form-label font-weight-semibold" for="name">{{ __('Name') }} <span class="text-danger">*</span></label>
                                     <div class="col-lg-9">
-                                        <input name="name" value="{{ old('name') }}" required type="text" class="form-control text-uppercase" placeholder="E.g. A1">
+                                        <input name="name" value="{{ old('name') }}" required type="text" class="form-control text-uppercase" placeholder="E.g. A1" id="name">
                                     </div>
                                 </div>
 
@@ -111,16 +111,16 @@
                                 </div>
 
                                 <div class="form-group row">
-                                    <label class="col-lg-3 col-form-label font-weight-semibold">{{ __('Mark From') }} <span class="text-danger">*</span></label>
+                                    <label class="col-lg-3 col-form-label font-weight-semibold" for="mark_from">{{ __('Mark From') }} <span class="text-danger">*</span></label>
                                     <div class="col-lg-3">
-                                        <input min="0" max="100" name="mark_from" value="{{ old('mark_from') }}" required type="number" class="form-control" placeholder="0">
+                                        <input min="0" max="100" name="mark_from" value="{{ old('mark_from') }}" required type="number" class="form-control" placeholder="0" id="mark_from">
                                     </div>
                                 </div>
 
                                 <div class="form-group row">
-                                    <label class="col-lg-3 col-form-label font-weight-semibold">{{ __('Mark To') }} <span class="text-danger">*</span></label>
+                                    <label class="col-lg-3 col-form-label font-weight-semibold" for="mark_to">{{ __('Mark To') }} <span class="text-danger">*</span></label>
                                     <div class="col-lg-3">
-                                        <input min="0" max="100" name="mark_to" value="{{ old('mark_to') }}" required type="number" class="form-control" placeholder="0">
+                                        <input min="0" max="100" name="mark_to" value="{{ old('mark_to') }}" required type="number" class="form-control" placeholder="0" id="mark_to">
                                     </div>
                                 </div>
 

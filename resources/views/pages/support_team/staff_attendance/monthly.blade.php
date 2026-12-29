@@ -42,13 +42,13 @@
             <form method="get" action="{{ route('staff_attendance.monthly') }}">
                 <div class="row align-items-end">
                     <div class="col-md-3 mb-2 mb-md-0">
-                        <label class="font-weight-semibold font-size-xs text-uppercase text-muted">{{ __('BS Year') }} <span class="text-danger">*</span></label>
-                        <input type="number" name="year_bs" value="{{ $selected_year }}" min="2000" max="2090" required class="form-control" placeholder="2083">
+                        <label class="font-weight-semibold font-size-xs text-uppercase text-muted" for="year_bs">{{ __('BS Year') }} <span class="text-danger">*</span></label>
+                        <input type="number" name="year_bs" value="{{ old('year_bs', $selected_year) }}" min="2000" max="2090" required class="form-control" placeholder="2083" id="year_bs">
                     </div>
 
                     <div class="col-md-3 mb-2 mb-md-0">
-                        <label class="font-weight-semibold font-size-xs text-uppercase text-muted">{{ __('BS Month') }} <span class="text-danger">*</span></label>
-                        <select name="month_bs" required class="form-control select">
+                        <label class="font-weight-semibold font-size-xs text-uppercase text-muted" for="month_bs">{{ __('BS Month') }} <span class="text-danger">*</span></label>
+                        <select name="month_bs" required class="form-control select" id="month_bs">
                             @foreach(App\Services\BikramSambatService::MONTHS_NE as $mIdx => $mName)
                                 <option {{ ($selected_month == $mIdx) ? 'selected' : '' }} value="{{ $mIdx }}">
                                     {{ $mName }} ({{ App\Services\BikramSambatService::MONTHS_EN[$mIdx] }})
@@ -169,19 +169,19 @@
                 <table class="table table-bordered table-sm text-center font-size-sm mb-0">
                     <thead class="bg-light">
                     <tr>
-                        <th rowspan="2" style="width: 40px;">#</th>
-                        <th rowspan="2" class="text-left" style="min-width: 140px;">{{ __('Staff Name') }}</th>
-                        <th rowspan="2" style="width: 100px;">{{ __('Role') }}</th>
+                        <th scope="col" rowspan="2" style="width: 40px;">#</th>
+                        <th scope="col" rowspan="2" class="text-left" style="min-width: 140px;">{{ __('Staff Name') }}</th>
+                        <th scope="col" rowspan="2" style="width: 100px;">{{ __('Role') }}</th>
                         @for($d = 1; $d <= $days_in_month; $d++)
                             @php
                                 $dInfo = $dates[$d];
                                 $isOff = ($dInfo['is_holiday'] || $dInfo['is_saturday']);
                             @endphp
-                            <th style="{{ $isOff ? 'background-color: #fee2e2; color: #b91c1c;' : '' }}" title="{{ $dInfo['is_holiday'] ? $dInfo['holiday_title'] : ($dInfo['is_saturday'] ? 'Saturday' : '') }}">
+                            <th scope="col" style="{{ $isOff ? 'background-color: #fee2e2; color: #b91c1c;' : '' }}" title="{{ $dInfo['is_holiday'] ? $dInfo['holiday_title'] : ($dInfo['is_saturday'] ? 'Saturday' : '') }}">
                                 {{ $d }}
                             </th>
                         @endfor
-                        <th colspan="4" class="bg-dark text-white">{{ __('Summary') }}</th>
+                        <th scope="col" colspan="4" class="bg-dark text-white">{{ __('Summary') }}</th>
                     </tr>
                     <tr>
                         @for($d = 1; $d <= $days_in_month; $d++)
@@ -189,14 +189,14 @@
                                 $dInfo = $dates[$d];
                                 $isOff = ($dInfo['is_holiday'] || $dInfo['is_saturday']);
                             @endphp
-                            <th style="font-size: 10px; {{ $isOff ? 'background-color: #fee2e2; color: #b91c1c;' : '' }}">
+                            <th scope="col" style="font-size: 12px; {{ $isOff ? 'background-color: #fee2e2; color: #b91c1c;' : '' }}">
                                 {{ $dInfo['is_saturday'] ? 'शनि' : '' }}
                             </th>
                         @endfor
-                        <th class="bg-success text-white" title="Present">P</th>
-                        <th class="bg-danger text-white" title="Absent">A</th>
-                        <th class="bg-warning text-dark" title="Late">L</th>
-                        <th class="bg-info text-white" title="Percentage">%</th>
+                        <th scope="col" class="bg-success text-white" title="Present">P</th>
+                        <th scope="col" class="bg-danger text-white" title="Absent">A</th>
+                        <th scope="col" class="bg-warning text-dark" title="Late">L</th>
+                        <th scope="col" class="bg-info text-white" title="Percentage">%</th>
                     </tr>
                     </thead>
                     <tbody>

@@ -82,7 +82,7 @@
         <div class="card-body">
             <div class="table-responsive">
                 <table class="table table-bordered">
-                    <thead><tr><th>{{ __('Student') }}</th><th>{{ __('Score') }}</th><th>{{ __('Percentage') }}</th><th>{{ __('Outcome') }}</th></tr></thead>
+                    <thead><tr><th scope="col">{{ __('Student') }}</th><th scope="col">{{ __('Score') }}</th><th scope="col">{{ __('Percentage') }}</th><th scope="col">{{ __('Outcome') }}</th></tr></thead>
                     <tbody>
                         @forelse($visibleAttempts as $att)
                             <tr>

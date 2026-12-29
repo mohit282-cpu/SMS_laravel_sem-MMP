@@ -185,63 +185,63 @@
             <thead>
                 @if($useIF)
                     <tr class="bg-light">
-                        <th rowspan="2" style="width: 44px;">#</th>
-                        <th rowspan="2" class="text-left" style="min-width: 170px;">{{ __('Student') }}</th>
+                        <th scope="col" rowspan="2" style="width: 44px;">#</th>
+                        <th scope="col" rowspan="2" class="text-left" style="min-width: 170px;">{{ __('Student') }}</th>
                         @if($hasTheory)
-                            <th colspan="{{ $tColspan }}" class="bg-white text-primary">
+                            <th scope="col" colspan="{{ $tColspan }}" class="bg-white text-primary">
                                 {{ __('Theory') }} (Max {{ (float)$sch['theory_max'] }})
                             </th>
                         @endif
                         @if($hasPractical)
-                            <th colspan="{{ $pColspan }}" class="bg-white text-info">
+                            <th scope="col" colspan="{{ $pColspan }}" class="bg-white text-info">
                                 {{ __('Practical') }} (Max {{ (float)$sch['practical_max'] }})
                             </th>
                         @endif
-                        <th rowspan="2">{{ __('Total') }}<br><small class="text-muted">({{ (float)$sch['total_max'] }})</small></th>
-                        <th rowspan="2">{{ __('Grade / GPA') }}</th>
-                        <th rowspan="2" style="width: 68px;">{{ __('Abs') }}</th>
-                        <th rowspan="2" style="width: 68px;">{{ __('Exm') }}</th>
+                        <th scope="col" rowspan="2">{{ __('Total') }}<br><small class="text-muted">({{ (float)$sch['total_max'] }})</small></th>
+                        <th scope="col" rowspan="2">{{ __('Grade / GPA') }}</th>
+                        <th scope="col" rowspan="2" style="width: 68px;">{{ __('Abs') }}</th>
+                        <th scope="col" rowspan="2" style="width: 68px;">{{ __('Exm') }}</th>
                     </tr>
                     <tr class="bg-light font-size-xs">
                         @if($hasTheory)
                             @if($showTInt)
-                                <th>I <span class="text-muted">({{ (float)$sch['theory_internal_max'] }}/{{ (float)$sch['theory_internal_pass'] }})</span></th>
+                                <th scope="col">I <span class="text-muted">({{ (float)$sch['theory_internal_max'] }}/{{ (float)$sch['theory_internal_pass'] }})</span></th>
                             @endif
                             @if($showTFin)
-                                <th>F <span class="text-muted">({{ (float)$sch['theory_final_max'] }}/{{ (float)$sch['theory_final_pass'] }})</span></th>
+                                <th scope="col">F <span class="text-muted">({{ (float)$sch['theory_final_max'] }}/{{ (float)$sch['theory_final_pass'] }})</span></th>
                             @endif
-                            <th>T <span class="text-muted">({{ (float)$sch['theory_max'] }})</span></th>
+                            <th scope="col">T <span class="text-muted">({{ (float)$sch['theory_max'] }})</span></th>
                         @endif
                         @if($hasPractical)
                             @if($showPInt)
-                                <th>I <span class="text-muted">({{ (float)$sch['practical_internal_max'] }}/{{ (float)$sch['practical_internal_pass'] }})</span></th>
+                                <th scope="col">I <span class="text-muted">({{ (float)$sch['practical_internal_max'] }}/{{ (float)$sch['practical_internal_pass'] }})</span></th>
                             @endif
                             @if($showPFin)
-                                <th>F <span class="text-muted">({{ (float)$sch['practical_final_max'] }}/{{ (float)$sch['practical_final_pass'] }})</span></th>
+                                <th scope="col">F <span class="text-muted">({{ (float)$sch['practical_final_max'] }}/{{ (float)$sch['practical_final_pass'] }})</span></th>
                             @endif
-                            <th>T <span class="text-muted">({{ (float)$sch['practical_max'] }})</span></th>
+                            <th scope="col">T <span class="text-muted">({{ (float)$sch['practical_max'] }})</span></th>
                         @endif
                     </tr>
                 @else
                     <tr class="bg-light">
-                        <th style="width: 44px;">#</th>
-                        <th class="text-left" style="min-width: 170px;">{{ __('Student') }}</th>
+                        <th scope="col" style="width: 44px;">#</th>
+                        <th scope="col" class="text-left" style="min-width: 170px;">{{ __('Student') }}</th>
                         @if($hasTheory)
-                            <th class="bg-white text-primary">
+                            <th scope="col" class="bg-white text-primary">
                                 {{ __('Theory') }}<br>
                                 <small class="text-muted">({{ (float)$sch['theory_max'] }}/{{ (float)$sch['theory_pass'] }})</small>
                             </th>
                         @endif
                         @if($hasPractical)
-                            <th class="bg-white text-info">
+                            <th scope="col" class="bg-white text-info">
                                 {{ __('Practical') }}<br>
                                 <small class="text-muted">({{ (float)$sch['practical_max'] }}/{{ (float)$sch['practical_pass'] }})</small>
                             </th>
                         @endif
-                        <th>{{ __('Total') }}<br><small class="text-muted">({{ (float)$sch['total_max'] }})</small></th>
-                        <th>{{ __('Grade / GPA') }}</th>
-                        <th style="width: 68px;">{{ __('Abs') }}</th>
-                        <th style="width: 68px;">{{ __('Exm') }}</th>
+                        <th scope="col">{{ __('Total') }}<br><small class="text-muted">({{ (float)$sch['total_max'] }})</small></th>
+                        <th scope="col">{{ __('Grade / GPA') }}</th>
+                        <th scope="col" style="width: 68px;">{{ __('Abs') }}</th>
+                        <th scope="col" style="width: 68px;">{{ __('Exm') }}</th>
                     </tr>
                 @endif
             </thead>
@@ -307,7 +307,7 @@
                                            data-pass="{{ (float)$sch['theory_internal_pass'] }}"
                                            class="form-control marks-num-input js-mark-input js-t-int"
                                            name="theory_internal_{{ $mk->id }}"
-                                           value="{{ $tIntVal }}"
+                                           value="{{ old('theory_internal_' . ($mk->id), $tIntVal) }}"
                                            type="number"
                                            {{ ($mk->is_absent || $mk->is_exempt) ? 'disabled' : '' }}>
                                 </td>
@@ -322,7 +322,7 @@
                                            data-pass="{{ (float)$sch['theory_final_pass'] }}"
                                            class="form-control marks-num-input js-mark-input js-t-fin"
                                            name="theory_final_{{ $mk->id }}"
-                                           value="{{ $tFinVal }}"
+                                           value="{{ old('theory_final_' . ($mk->id), $tFinVal) }}"
                                            type="number"
                                            {{ ($mk->is_absent || $mk->is_exempt) ? 'disabled' : '' }}>
                                 </td>
@@ -341,7 +341,7 @@
                                        data-pass="{{ (float)$sch['theory_pass'] }}"
                                        class="form-control marks-num-input js-mark-input js-t-direct"
                                        name="theory_{{ $mk->id }}"
-                                       value="{{ $tTotVal }}"
+                                       value="{{ old('theory_' . ($mk->id), $tTotVal) }}"
                                        type="number"
                                        {{ ($mk->is_absent || $mk->is_exempt) ? 'disabled' : '' }}>
                             </td>
@@ -360,7 +360,7 @@
                                            data-pass="{{ (float)$sch['practical_internal_pass'] }}"
                                            class="form-control marks-num-input js-mark-input js-p-int"
                                            name="practical_internal_{{ $mk->id }}"
-                                           value="{{ $pIntVal }}"
+                                           value="{{ old('practical_internal_' . ($mk->id), $pIntVal) }}"
                                            type="number"
                                            {{ ($mk->is_absent || $mk->is_exempt) ? 'disabled' : '' }}>
                                 </td>
@@ -375,7 +375,7 @@
                                            data-pass="{{ (float)$sch['practical_final_pass'] }}"
                                            class="form-control marks-num-input js-mark-input js-p-fin"
                                            name="practical_final_{{ $mk->id }}"
-                                           value="{{ $pFinVal }}"
+                                           value="{{ old('practical_final_' . ($mk->id), $pFinVal) }}"
                                            type="number"
                                            {{ ($mk->is_absent || $mk->is_exempt) ? 'disabled' : '' }}>
                                 </td>
@@ -394,7 +394,7 @@
                                        data-pass="{{ (float)$sch['practical_pass'] }}"
                                        class="form-control marks-num-input js-mark-input js-p-direct"
                                        name="practical_{{ $mk->id }}"
-                                       value="{{ $pTotVal }}"
+                                       value="{{ old('practical_' . ($mk->id), $pTotVal) }}"
                                        type="number"
                                        {{ ($mk->is_absent || $mk->is_exempt) ? 'disabled' : '' }}>
                             </td>

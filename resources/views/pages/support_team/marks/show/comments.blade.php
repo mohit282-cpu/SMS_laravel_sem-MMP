@@ -11,18 +11,18 @@
 
                 @if(Qs::userIsTeamSAT())
                     <div class="form-group row">
-                        <label class="col-lg-2 col-form-label font-weight-semibold">Teacher's Comment</label>
+                        <label class="col-lg-2 col-form-label font-weight-semibold" for="t_comment">Teacher's Comment</label>
                         <div class="col-lg-10">
-                            <input name="t_comment" value="{{ $exr->t_comment }}"  type="text" class="form-control" placeholder="Teacher's Comment">
+                            <input id="t_comment" name="t_comment" value="{{ old('t_comment', $exr->t_comment) }}"  type="text" class="form-control" placeholder="Teacher's Comment">
                         </div>
                     </div>
                 @endif
 
                 @if(Qs::userIsTeamSA())
                     <div class="form-group row">
-                        <label class="col-lg-2 col-form-label font-weight-semibold">Head Teacher's Comment</label>
+                        <label class="col-lg-2 col-form-label font-weight-semibold" for="p_comment">Head Teacher's Comment</label>
                         <div class="col-lg-10">
-                            <input name="p_comment" value="{{ $exr->p_comment }}"  type="text" class="form-control" placeholder="Head Teacher's Comment">
+                            <input id="p_comment" name="p_comment" value="{{ old('p_comment', $exr->p_comment) }}"  type="text" class="form-control" placeholder="Head Teacher's Comment">
                         </div>
                     </div>
                 @endif

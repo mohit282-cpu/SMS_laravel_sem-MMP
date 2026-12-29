@@ -129,16 +129,16 @@
                 <table class="table table-striped table-hover mb-0">
                     <thead class="bg-light">
                         <tr>
-                            <th style="width: 60px;">#</th>
-                            <th>{{ __('Nepali Month') }}</th>
-                            <th>{{ __('Gregorian Period (AD)') }}</th>
-                            <th>{{ __('Invoices') }}</th>
-                            <th>{{ __('Settled') }}</th>
-                            <th>{{ __('Total Billed') }}</th>
-                            <th>{{ __('Cash Collected') }}</th>
-                            <th>{{ __('Balance') }}</th>
-                            <th>{{ __('Collection Rate') }}</th>
-                            <th class="text-center">{{ __('Action') }}</th>
+                            <th scope="col" style="width: 60px;">#</th>
+                            <th scope="col">{{ __('Nepali Month') }}</th>
+                            <th scope="col">{{ __('Gregorian Period (AD)') }}</th>
+                            <th scope="col">{{ __('Invoices') }}</th>
+                            <th scope="col">{{ __('Settled') }}</th>
+                            <th scope="col">{{ __('Total Billed') }}</th>
+                            <th scope="col">{{ __('Cash Collected') }}</th>
+                            <th scope="col">{{ __('Balance') }}</th>
+                            <th scope="col">{{ __('Collection Rate') }}</th>
+                            <th scope="col" class="text-center">{{ __('Action') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -213,12 +213,12 @@
                     <table class="table table-striped table-hover mb-0">
                         <thead class="bg-light">
                             <tr>
-                                <th>{{ __('Class') }}</th>
-                                <th>{{ __('Invoices') }}</th>
-                                <th>{{ __('Total Billed') }}</th>
-                                <th>{{ __('Cash Collected') }}</th>
-                                <th>{{ __('Outstanding Balance') }}</th>
-                                <th>{{ __('Collection Rate') }}</th>
+                                <th scope="col">{{ __('Class') }}</th>
+                                <th scope="col">{{ __('Invoices') }}</th>
+                                <th scope="col">{{ __('Total Billed') }}</th>
+                                <th scope="col">{{ __('Cash Collected') }}</th>
+                                <th scope="col">{{ __('Outstanding Balance') }}</th>
+                                <th scope="col">{{ __('Collection Rate') }}</th>
                             </tr>
                         </thead>
                         <tbody>

@@ -9,14 +9,14 @@
         </div>
 
         <div class="card-body">
-            <form enctype="multipart/form-data" method="post" action="{{ route('settings.update') }}">
+            <form enctype="multipart/form-data" method="post" action="{{ route('settings.update') }}" data-warn-unsaved="true">
                 @csrf @method('PUT')
             <div class="row">
                 <div class="col-md-6 border-right-2 border-right-blue-400">
                         <div class="form-group row">
-                            <label class="col-lg-3 col-form-label font-weight-semibold">{{ __('College / Institution Name') }} <span class="text-danger">*</span></label>
+                            <label class="col-lg-3 col-form-label font-weight-semibold" for="system_name">{{ __('College / Institution Name') }} <span class="text-danger">*</span></label>
                             <div class="col-lg-9">
-                                <input name="system_name" value="{{ $s['system_name'] ?? '' }}" required type="text" class="form-control" placeholder="{{ __('College / Institution Name') }}">
+                                <input name="system_name" value="{{ old('system_name', $s['system_name'] ?? '') }}" required type="text" class="form-control" placeholder="{{ __('College / Institution Name') }}" id="system_name">
                             </div>
                         </div>
                         <div class="form-group row">
@@ -40,42 +40,42 @@
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-lg-3 col-form-label font-weight-semibold">{{ __('College Acronym') }}</label>
+                            <label class="col-lg-3 col-form-label font-weight-semibold" for="system_title">{{ __('College Acronym') }}</label>
                             <div class="col-lg-9">
-                                <input name="system_title" value="{{ $s['system_title'] ?? '' }}" type="text" class="form-control" placeholder="{{ __('College Acronym') }}">
+                                <input name="system_title" value="{{ old('system_title', $s['system_title'] ?? '') }}" type="text" class="form-control" placeholder="{{ __('College Acronym') }}" id="system_title">
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-lg-3 col-form-label font-weight-semibold">{{ __('Phone') }}</label>
+                            <label class="col-lg-3 col-form-label font-weight-semibold" for="phone">{{ __('Phone') }}</label>
                             <div class="col-lg-9">
-                                <input name="phone" value="{{ $s['phone'] ?? '' }}" type="text" class="form-control" placeholder="{{ __('Phone') }}">
+                                <input name="phone" value="{{ old('phone', $s['phone'] ?? '') }}" type="text" class="form-control" placeholder="{{ __('Phone') }}" id="phone">
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-lg-3 col-form-label font-weight-semibold">{{ __('College Email') }}</label>
+                            <label class="col-lg-3 col-form-label font-weight-semibold" for="system_email">{{ __('College Email') }}</label>
                             <div class="col-lg-9">
-                                <input name="system_email" value="{{ $s['system_email'] ?? '' }}" type="email" class="form-control" placeholder="{{ __('College Email') }}">
+                                <input name="system_email" value="{{ old('system_email', $s['system_email'] ?? '') }}" type="email" class="form-control" placeholder="{{ __('College Email') }}" id="system_email">
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-lg-3 col-form-label font-weight-semibold">{{ __('Campus Address') }} <span class="text-danger">*</span></label>
+                            <label class="col-lg-3 col-form-label font-weight-semibold" for="address">{{ __('Campus Address') }} <span class="text-danger">*</span></label>
                             <div class="col-lg-9">
-                                <input required name="address" value="{{ $s['address'] ?? '' }}" type="text" class="form-control" placeholder="{{ __('Campus Address') }}">
+                                <input required name="address" value="{{ old('address', $s['address'] ?? '') }}" type="text" class="form-control" placeholder="{{ __('Campus Address') }}" id="address">
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-lg-3 col-form-label font-weight-semibold">{{ __('Current Semester Ends') }}</label>
+                            <label class="col-lg-3 col-form-label font-weight-semibold" for="term_ends">{{ __('Current Semester Ends') }}</label>
                             <div class="col-lg-6">
-                                <input name="term_ends" value="{{ $s['term_ends'] ?? '' }}" type="text" class="form-control date-pick" placeholder="{{ __('Date Semester Ends') }}">
+                                <input name="term_ends" value="{{ old('term_ends', $s['term_ends'] ?? '') }}" type="text" class="form-control date-pick" placeholder="{{ __('Date Semester Ends') }}" id="term_ends">
                             </div>
                             <div class="col-lg-3 mt-2">
                                 <span class="font-weight-bold font-italic">M-D-Y or M/D/Y </span>
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-lg-3 col-form-label font-weight-semibold">{{ __('Next Semester Begins') }}</label>
+                            <label class="col-lg-3 col-form-label font-weight-semibold" for="term_begins">{{ __('Next Semester Begins') }}</label>
                             <div class="col-lg-6">
-                                <input name="term_begins" value="{{ $s['term_begins'] ?? '' }}" type="text" class="form-control date-pick" placeholder="{{ __('Date Term Begins') }}">
+                                <input name="term_begins" value="{{ old('term_begins', $s['term_begins'] ?? '') }}" type="text" class="form-control date-pick" placeholder="{{ __('Date Term Begins') }}" id="term_begins">
                             </div>
                             <div class="col-lg-3 mt-2">
                                 <span class="font-weight-bold font-italic">M-D-Y or M/D/Y </span>
@@ -115,7 +115,7 @@
                    <div class="form-group row">
                        <label class="col-lg-3 col-form-label font-weight-semibold">{{ $ct->name }}</label>
                        <div class="col-lg-9">
-                           <input class="form-control" value="{{ $s['next_term_fees_'.strtolower($ct->code)] ?? '' }}" name="next_term_fees_{{ strtolower($ct->code) }}" placeholder="{{ $ct->name }}" type="text">
+                           <input class="form-control" value="{{ old('next_term_fees_' . (strtolower($ct->code)), $s['next_term_fees_'.strtolower($ct->code)] ?? '') }}" name="next_term_fees_{{ strtolower($ct->code) }}" placeholder="{{ $ct->name }}" type="text">
                        </div>
                    </div>
                        @endforeach
@@ -124,12 +124,12 @@
 
                     {{--Logo--}}
                     <div class="form-group row">
-                        <label class="col-lg-3 col-form-label font-weight-semibold">{{ __('Change Logo') }}:</label>
+                        <label class="col-lg-3 col-form-label font-weight-semibold" for="logo">{{ __('Change Logo') }}:</label>
                         <div class="col-lg-9">
                             <div class="mb-3">
                                 <img style="width: 100px; height: 100px; object-fit: contain;" src="{{ Qs::getSchoolLogo($s['logo'] ?? null) }}" alt="{{ $s['system_name'] ?? 'School Logo' }}">
                             </div>
-                            <input name="logo" accept="image/*" type="file" class="file-input" data-show-caption="false" data-show-upload="false" data-fouc>
+                            <input name="logo" accept="image/*" type="file" class="file-input" data-show-caption="false" data-show-upload="false" data-fouc id="logo">
                         </div>
                     </div>
                 </div>

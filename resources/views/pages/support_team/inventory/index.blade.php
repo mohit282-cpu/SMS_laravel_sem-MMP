@@ -27,7 +27,7 @@
                 <div class="tab-pane fade show active" id="inv-items">
                     <div class="table-responsive">
                         <table class="table table-hover">
-                            <thead><tr><th>{{ __('Code') }}</th><th>{{ __('Item Name') }}</th><th>{{ __('Category') }}</th><th>{{ __('Current Stock') }}</th><th>{{ __('Unit Price') }}</th><th>{{ __('Status') }}</th></tr></thead>
+                            <thead><tr><th scope="col">{{ __('Code') }}</th><th scope="col">{{ __('Item Name') }}</th><th scope="col">{{ __('Category') }}</th><th scope="col">{{ __('Current Stock') }}</th><th scope="col">{{ __('Unit Price') }}</th><th scope="col">{{ __('Status') }}</th></tr></thead>
                             <tbody>
                                 @forelse($items as $it)
                                     <tr>
@@ -56,17 +56,17 @@
                     <form method="POST" action="{{ route('inventory.transactions.store') }}" class="mb-4 p-3 bg-light rounded border">
                         @csrf
                         <div class="row">
-                            <div class="col-md-4 form-group"><label>{{ __('Item') }} *</label><select name="inventory_item_id" class="form-control" data-smart-search="inventory_item" data-placeholder="{{ __('Search item by name or code...') }}" required><option value="">{{ __('Search item...') }}</option></select></div>
-                            <div class="col-md-2 form-group"><label>{{ __('Type') }}</label><select name="transaction_type" class="form-control"><option value="purchase">Purchase (+)</option><option value="issue">Issue (-)</option><option value="return">Return (+)</option><option value="adjustment">Adjustment (+)</option></select></div>
-                            <div class="col-md-2 form-group"><label>{{ __('Quantity') }} *</label><input type="number" min="1" name="quantity" class="form-control" required></div>
-                            <div class="col-md-4 form-group"><label>{{ __('Vendor / Issued To') }}</label><input type="text" name="vendor_or_recipient" class="form-control"></div>
+                            <div class="col-md-4 form-group"><label for="inventory_item_id">{{ __('Item') }} *</label><select name="inventory_item_id" class="form-control" data-smart-search="inventory_item" data-placeholder="{{ __('Search item by name or code...') }}" required id="inventory_item_id"><option value="">{{ __('Search item...') }}</option></select></div>
+                            <div class="col-md-2 form-group"><label for="transaction_type">{{ __('Type') }}</label><select name="transaction_type" class="form-control" id="transaction_type"><option value="purchase">Purchase (+)</option><option value="issue">Issue (-)</option><option value="return">Return (+)</option><option value="adjustment">Adjustment (+)</option></select></div>
+                            <div class="col-md-2 form-group"><label for="quantity">{{ __('Quantity') }} *</label><input type="number" min="1" name="quantity" class="form-control" required id="quantity"></div>
+                            <div class="col-md-4 form-group"><label for="vendor_or_recipient">{{ __('Vendor / Issued To') }}</label><input type="text" name="vendor_or_recipient" class="form-control" id="vendor_or_recipient"></div>
                         </div>
                         <button type="submit" class="btn btn-primary btn-sm">{{ __('Record Stock Transaction') }}</button>
                     </form>
 
                     <div class="table-responsive">
                         <table class="table table-bordered">
-                            <thead><tr><th>{{ __('Date (BS)') }}</th><th>{{ __('Item') }}</th><th>{{ __('Type') }}</th><th>{{ __('Qty') }}</th><th>{{ __('Vendor / Recipient') }}</th></tr></thead>
+                            <thead><tr><th scope="col">{{ __('Date (BS)') }}</th><th scope="col">{{ __('Item') }}</th><th scope="col">{{ __('Type') }}</th><th scope="col">{{ __('Qty') }}</th><th scope="col">{{ __('Vendor / Recipient') }}</th></tr></thead>
                             <tbody>
                                 @forelse($transactions as $tx)
                                     <tr>
@@ -88,8 +88,8 @@
                     <form method="POST" action="{{ route('inventory.categories.store') }}" class="mb-4 p-3 bg-light rounded border">
                         @csrf
                         <div class="row align-items-end">
-                            <div class="col-md-4 form-group mb-md-0"><label>{{ __('New Category Name') }} *</label><input type="text" name="name" class="form-control" required placeholder="Science Lab / Stationery"></div>
-                            <div class="col-md-6 form-group mb-md-0"><label>{{ __('Description') }}</label><input type="text" name="description" class="form-control"></div>
+                            <div class="col-md-4 form-group mb-md-0"><label for="name">{{ __('New Category Name') }} *</label><input type="text" name="name" class="form-control" required placeholder="Science Lab / Stationery" id="name"></div>
+                            <div class="col-md-6 form-group mb-md-0"><label for="description">{{ __('Description') }}</label><input type="text" name="description" class="form-control" id="description"></div>
                             <div class="col-md-2"><button type="submit" class="btn btn-secondary btn-block">{{ __('Add Category') }}</button></div>
                         </div>
                     </form>
@@ -97,14 +97,14 @@
                     <form method="POST" action="{{ route('inventory.items.store') }}">
                         @csrf
                         <div class="row">
-                            <div class="col-md-3 form-group"><label>{{ __('Item Code / SKU') }} *</label><input type="text" name="item_code" class="form-control" required></div>
+                            <div class="col-md-3 form-group"><label for="item_code">{{ __('Item Code / SKU') }} *</label><input type="text" name="item_code" class="form-control" required id="item_code"></div>
                             <div class="col-md-4 form-group"><label>{{ __('Item Name') }} *</label><input type="text" name="name" class="form-control" required></div>
-                            <div class="col-md-3 form-group"><label>{{ __('Category') }}</label><select name="inventory_category_id" class="form-control"><option value="">{{ __('Uncategorized') }}</option>@foreach($categories as $cat)<option value="{{ $cat->id }}">{{ $cat->name }}</option>@endforeach</select></div>
-                            <div class="col-md-2 form-group"><label>{{ __('Unit') }} *</label><input type="text" name="unit" class="form-control" value="pcs" required></div>
-                            <div class="col-md-3 form-group"><label>{{ __('Opening Stock') }}</label><input type="number" name="current_stock" value="0" class="form-control" required></div>
-                            <div class="col-md-3 form-group"><label>{{ __('Reorder Alert Level') }}</label><input type="number" name="reorder_level" value="5" class="form-control" required></div>
-                            <div class="col-md-3 form-group"><label>{{ __('Unit Price (NPR)') }}</label><input type="number" step="0.01" name="unit_price" value="0" class="form-control" required></div>
-                            <div class="col-md-3 form-group"><label>{{ __('Storage Location') }}</label><input type="text" name="location" class="form-control"></div>
+                            <div class="col-md-3 form-group"><label for="inventory_category_id">{{ __('Category') }}</label><select name="inventory_category_id" class="form-control" id="inventory_category_id"><option value="">{{ __('Uncategorized') }}</option>@foreach($categories as $cat)<option value="{{ $cat->id }}">{{ $cat->name }}</option>@endforeach</select></div>
+                            <div class="col-md-2 form-group"><label for="unit">{{ __('Unit') }} *</label><input type="text" name="unit" class="form-control" value="pcs" required id="unit"></div>
+                            <div class="col-md-3 form-group"><label for="current_stock">{{ __('Opening Stock') }}</label><input type="number" name="current_stock" value="0" class="form-control" required id="current_stock"></div>
+                            <div class="col-md-3 form-group"><label for="reorder_level">{{ __('Reorder Alert Level') }}</label><input type="number" name="reorder_level" value="5" class="form-control" required id="reorder_level"></div>
+                            <div class="col-md-3 form-group"><label for="unit_price">{{ __('Unit Price (NPR)') }}</label><input type="number" step="0.01" name="unit_price" value="0" class="form-control" required id="unit_price"></div>
+                            <div class="col-md-3 form-group"><label for="location">{{ __('Storage Location') }}</label><input type="text" name="location" class="form-control" id="location"></div>
                         </div>
                         <button type="submit" class="btn btn-primary">{{ __('Save Inventory Item') }}</button>
                     </form>

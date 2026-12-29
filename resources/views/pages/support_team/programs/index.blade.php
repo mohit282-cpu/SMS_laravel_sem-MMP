@@ -137,7 +137,7 @@
                                             @if(Qs::userIsSuperAdmin())
                                                 <form method="POST" action="{{ route('programs.destroy', $prog->id) }}" class="d-inline" onsubmit="return confirm('{{ __('Delete this program?') }}');">
                                                     @csrf @method('DELETE')
-                                                    <button type="submit" class="btn btn-outline-danger btn-xs"><i class="icon-trash"></i></button>
+                                                    <button type="submit" class="btn btn-outline-danger btn-xs" aria-label="{{ __('Delete program') }}" title="{{ __('Delete') }}"><i class="icon-trash" aria-hidden="true"></i></button>
                                                 </form>
                                             @endif
                                         </div>
@@ -154,20 +154,20 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="font-weight-semibold">{{ __('Program Name') }} <span class="text-danger">*</span></label>
-                                    <input type="text" name="name" class="form-control" required placeholder="e.g. Diploma in Computer Engineering" value="{{ old('name') }}">
+                                    <label class="font-weight-semibold" for="name">{{ __('Program Name') }} <span class="text-danger">*</span></label>
+                                    <input type="text" name="name" class="form-control" required placeholder="e.g. Diploma in Computer Engineering" value="{{ old('name') }}" id="name">
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label class="font-weight-semibold">{{ __('Program Code') }} <span class="text-danger">*</span></label>
-                                    <input type="text" name="code" class="form-control text-uppercase" required placeholder="e.g. DCOM" value="{{ old('code') }}">
+                                    <label class="font-weight-semibold" for="code">{{ __('Program Code') }} <span class="text-danger">*</span></label>
+                                    <input type="text" name="code" class="form-control text-uppercase" required placeholder="e.g. DCOM" value="{{ old('code') }}" id="code">
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label class="font-weight-semibold">{{ __('Degree / Diploma Level') }} <span class="text-danger">*</span></label>
-                                    <select name="degree_level" class="form-control select" required>
+                                    <label class="font-weight-semibold" for="degree_level">{{ __('Degree / Diploma Level') }} <span class="text-danger">*</span></label>
+                                    <select name="degree_level" class="form-control select" required id="degree_level">
                                         <option value="diploma" selected>{{ __('CTEVT Diploma (3-Year / 6-Semester)') }}</option>
                                         <option value="bachelor">{{ __('Bachelor (Undergraduate)') }}</option>
                                         <option value="master">{{ __('Master (Postgraduate)') }}</option>
@@ -180,8 +180,8 @@
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label class="font-weight-semibold">{{ __('Department') }}</label>
-                                    <select name="department_id" class="form-control select-search">
+                                    <label class="font-weight-semibold" for="department_id">{{ __('Department') }}</label>
+                                    <select name="department_id" class="form-control select-search" id="department_id">
                                         <option value="">{{ __('Select Department...') }}</option>
                                         @foreach($departments as $dept)
                                             <option value="{{ $dept->id }}">{{ $dept->code }} - {{ $dept->name }}</option>
@@ -191,8 +191,8 @@
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label class="font-weight-semibold">{{ __('Faculty / Grading Tier') }}</label>
-                                    <select name="class_type_id" class="form-control select-search">
+                                    <label class="font-weight-semibold" for="class_type_id">{{ __('Faculty / Grading Tier') }}</label>
+                                    <select name="class_type_id" class="form-control select-search" id="class_type_id">
                                         <option value="">{{ __('Default Faculty Tier') }}</option>
                                         @foreach($class_types as $ct)
                                             <option value="{{ $ct->id }}">{{ $ct->name }}</option>
@@ -202,14 +202,14 @@
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label class="font-weight-semibold">{{ __('Total Semesters') }} <span class="text-danger">*</span></label>
-                                    <input type="number" name="total_semesters" min="1" max="12" value="{{ old('total_semesters', 6) }}" class="form-control" required>
+                                    <label class="font-weight-semibold" for="total_semesters">{{ __('Total Semesters') }} <span class="text-danger">*</span></label>
+                                    <input type="number" name="total_semesters" min="1" max="12" value="{{ old('total_semesters', 6) }}" class="form-control" required id="total_semesters">
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
-                                    <label class="font-weight-semibold">{{ __('Total Credits') }} <span class="text-danger">*</span></label>
-                                    <input type="number" step="0.5" name="total_credits" min="10" max="300" value="{{ old('total_credits', 120) }}" class="form-control" required>
+                                    <label class="font-weight-semibold" for="total_credits">{{ __('Total Credits') }} <span class="text-danger">*</span></label>
+                                    <input type="number" step="0.5" name="total_credits" min="10" max="300" value="{{ old('total_credits', 120) }}" class="form-control" required id="total_credits">
                                 </div>
                             </div>
                         </div>
@@ -217,14 +217,14 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="font-weight-semibold">{{ __('Affiliated Council / University') }}</label>
-                                    <input type="text" name="university_affiliation" class="form-control" placeholder="e.g. CTEVT (Council for Technical Education and Vocational Training)" value="{{ old('university_affiliation', 'CTEVT') }}">
+                                    <label class="font-weight-semibold" for="university_affiliation">{{ __('Affiliated Council / University') }}</label>
+                                    <input type="text" name="university_affiliation" class="form-control" placeholder="e.g. CTEVT (Council for Technical Education and Vocational Training)" value="{{ old('university_affiliation', 'CTEVT') }}" id="university_affiliation">
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="font-weight-semibold">{{ __('Program Overview') }}</label>
-                                    <input type="text" name="description" class="form-control" placeholder="{{ __('Short curriculum description...') }}" value="{{ old('description') }}">
+                                    <label class="font-weight-semibold" for="description">{{ __('Program Overview') }}</label>
+                                    <input type="text" name="description" class="form-control" placeholder="{{ __('Short curriculum description...') }}" value="{{ old('description') }}" id="description">
                                 </div>
                             </div>
                         </div>

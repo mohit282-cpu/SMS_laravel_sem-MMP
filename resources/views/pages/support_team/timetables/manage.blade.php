@@ -39,9 +39,9 @@
                         <table class="table table-bordered table-sm text-center mb-0">
                             <thead class="thead-light">
                                 <tr>
-                                    <th class="text-left">{{ $ttr->exam_id ? __('Exam Date') : __('Day') }}</th>
+                                    <th scope="col" class="text-left">{{ $ttr->exam_id ? __('Exam Date') : __('Day') }}</th>
                                     @foreach($time_slots as $slot)
-                                        <th>{{ $slot->full }}</th>
+                                        <th scope="col">{{ $slot->full }}</th>
                                     @endforeach
                                 </tr>
                             </thead>

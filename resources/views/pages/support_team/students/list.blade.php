@@ -167,13 +167,13 @@
                                 <table class="table table-hover datatable-button-html5-columns">
                                     <thead>
                                     <tr>
-                                        <th>S/N</th>
-                                        <th>{{ __('Photo') }}</th>
-                                        <th>{{ __('Name') }}</th>
-                                        <th>{{ __('ADM_No') }}</th>
-                                        <th>{{ __('Section') }}</th>
-                                        <th>{{ __('Email') }}</th>
-                                        <th class="text-center">{{ __('Action') }}</th>
+                                        <th scope="col">S/N</th>
+                                        <th scope="col">{{ __('Photo') }}</th>
+                                        <th scope="col">{{ __('Name') }}</th>
+                                        <th scope="col">{{ __('ADM_No') }}</th>
+                                        <th scope="col">{{ __('Section') }}</th>
+                                        <th scope="col">{{ __('Email') }}</th>
+                                        <th scope="col" class="text-center">{{ __('Action') }}</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -241,12 +241,12 @@
                                     <table class="table table-hover datatable-button-html5-columns">
                                         <thead>
                                         <tr>
-                                            <th>S/N</th>
-                                            <th>{{ __('Photo') }}</th>
-                                            <th>{{ __('Name') }}</th>
-                                            <th>{{ __('ADM_No') }}</th>
-                                            <th>{{ __('Email') }}</th>
-                                            <th class="text-center">{{ __('Action') }}</th>
+                                            <th scope="col">S/N</th>
+                                            <th scope="col">{{ __('Photo') }}</th>
+                                            <th scope="col">{{ __('Name') }}</th>
+                                            <th scope="col">{{ __('ADM_No') }}</th>
+                                            <th scope="col">{{ __('Email') }}</th>
+                                            <th scope="col" class="text-center">{{ __('Action') }}</th>
                                         </tr>
                                         </thead>
                                         <tbody>

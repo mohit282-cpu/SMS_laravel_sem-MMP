@@ -24,7 +24,7 @@
                     <h6 class="font-weight-bold">{{ __('Active Bus Routes') }}</h6>
                     <div class="table-responsive mb-4">
                         <table class="table table-hover">
-                            <thead><tr><th>{{ __('Route Name') }}</th><th>{{ __('Vehicle No.') }}</th><th>{{ __('Driver') }}</th><th>{{ __('Monthly Fee') }}</th><th>{{ __('Students') }}</th></tr></thead>
+                            <thead><tr><th scope="col">{{ __('Route Name') }}</th><th scope="col">{{ __('Vehicle No.') }}</th><th scope="col">{{ __('Driver') }}</th><th scope="col">{{ __('Monthly Fee') }}</th><th scope="col">{{ __('Students') }}</th></tr></thead>
                             <tbody>
                                 @forelse($routes as $rt)
                                     <tr>
@@ -44,7 +44,7 @@
                     <h6 class="font-weight-bold">{{ __('Assigned Students') }}</h6>
                     <div class="table-responsive">
                         <table class="table table-bordered">
-                            <thead><tr><th>{{ __('Student') }}</th><th>{{ __('Route') }}</th><th>{{ __('Pickup Stop') }}</th><th>{{ __('Session') }}</th></tr></thead>
+                            <thead><tr><th scope="col">{{ __('Student') }}</th><th scope="col">{{ __('Route') }}</th><th scope="col">{{ __('Pickup Stop') }}</th><th scope="col">{{ __('Session') }}</th></tr></thead>
                             <tbody>
                                 @forelse($assignments as $as)
                                     <tr>
@@ -67,17 +67,17 @@
                         <form method="POST" action="{{ route('transport.attendance.store') }}" class="mb-4 p-3 bg-light rounded border">
                             @csrf
                             <div class="row align-items-end">
-                                <div class="col-md-3 form-group mb-md-0"><label>{{ __('Route') }} *</label><select name="transport_route_id" class="form-control" required>@foreach($routes as $rt)<option value="{{ $rt->id }}">{{ $rt->name }}</option>@endforeach</select></div>
-                                <div class="col-md-3 form-group mb-md-0"><label>{{ __('Student') }} *</label><select name="student_record_id" class="form-control" data-smart-search="student_record" data-placeholder="{{ __('Search student by name or ADM no...') }}" required><option value="">{{ __('Search student...') }}</option></select></div>
-                                <div class="col-md-2 form-group mb-md-0"><label>{{ __('Trip') }}</label><select name="trip_type" class="form-control"><option value="pickup">Pickup</option><option value="drop">Drop</option></select></div>
-                                <div class="col-md-2 form-group mb-md-0"><label>{{ __('Status') }}</label><select name="status" class="form-control"><option value="boarded">Boarded</option><option value="missed">Missed</option><option value="absent">Absent</option></select></div>
+                                <div class="col-md-3 form-group mb-md-0"><label for="transport_route_id">{{ __('Route') }} *</label><select name="transport_route_id" class="form-control" required id="transport_route_id">@foreach($routes as $rt)<option value="{{ $rt->id }}">{{ $rt->name }}</option>@endforeach</select></div>
+                                <div class="col-md-3 form-group mb-md-0"><label for="student_record_id">{{ __('Student') }} *</label><select name="student_record_id" class="form-control" data-smart-search="student_record" data-placeholder="{{ __('Search student by name or ADM no...') }}" required id="student_record_id"><option value="">{{ __('Search student...') }}</option></select></div>
+                                <div class="col-md-2 form-group mb-md-0"><label for="trip_type">{{ __('Trip') }}</label><select name="trip_type" class="form-control" id="trip_type"><option value="pickup">Pickup</option><option value="drop">Drop</option></select></div>
+                                <div class="col-md-2 form-group mb-md-0"><label for="status">{{ __('Status') }}</label><select name="status" class="form-control" id="status"><option value="boarded">Boarded</option><option value="missed">Missed</option><option value="absent">Absent</option></select></div>
                                 <div class="col-md-2"><button type="submit" class="btn btn-primary btn-block">{{ __('Mark') }}</button></div>
                             </div>
                         </form>
                     @endif
                     <div class="table-responsive">
                         <table class="table table-bordered">
-                            <thead><tr><th>{{ __('Date (BS)') }}</th><th>{{ __('Route') }}</th><th>{{ __('Student') }}</th><th>{{ __('Trip') }}</th><th>{{ __('Status') }}</th></tr></thead>
+                            <thead><tr><th scope="col">{{ __('Date (BS)') }}</th><th scope="col">{{ __('Route') }}</th><th scope="col">{{ __('Student') }}</th><th scope="col">{{ __('Trip') }}</th><th scope="col">{{ __('Status') }}</th></tr></thead>
                             <tbody>
                                 @forelse($busAttendances as $ba)
                                     <tr>
@@ -101,11 +101,11 @@
                             @csrf
                             <h6 class="font-weight-bold mb-3">{{ __('Add Bus Route') }}</h6>
                             <div class="row">
-                                <div class="col-md-4 form-group"><label>{{ __('Route Name') }} *</label><input type="text" name="name" class="form-control" required></div>
-                                <div class="col-md-2 form-group"><label>{{ __('Vehicle No') }}</label><input type="text" name="vehicle_number" class="form-control"></div>
-                                <div class="col-md-2 form-group"><label>{{ __('Driver Name') }}</label><input type="text" name="driver_name" class="form-control"></div>
-                                <div class="col-md-2 form-group"><label>{{ __('Driver Phone') }}</label><input type="text" name="driver_phone" class="form-control"></div>
-                                <div class="col-md-2 form-group"><label>{{ __('Monthly Fee') }} *</label><input type="number" step="0.01" name="monthly_fee" class="form-control" value="1500" required></div>
+                                <div class="col-md-4 form-group"><label for="name">{{ __('Route Name') }} *</label><input type="text" name="name" class="form-control" required id="name"></div>
+                                <div class="col-md-2 form-group"><label for="vehicle_number">{{ __('Vehicle No') }}</label><input type="text" name="vehicle_number" class="form-control" id="vehicle_number"></div>
+                                <div class="col-md-2 form-group"><label for="driver_name">{{ __('Driver Name') }}</label><input type="text" name="driver_name" class="form-control" id="driver_name"></div>
+                                <div class="col-md-2 form-group"><label for="driver_phone">{{ __('Driver Phone') }}</label><input type="text" name="driver_phone" class="form-control" id="driver_phone"></div>
+                                <div class="col-md-2 form-group"><label for="monthly_fee">{{ __('Monthly Fee') }} *</label><input type="number" step="0.01" name="monthly_fee" class="form-control" value="1500" required id="monthly_fee"></div>
                             </div>
                             <button type="submit" class="btn btn-primary btn-sm">{{ __('Save Route') }}</button>
                         </form>
@@ -116,7 +116,7 @@
                             <div class="row">
                                 <div class="col-md-4 form-group"><label>{{ __('Student') }} *</label><select name="student_record_id" class="form-control" data-smart-search="student_record" data-placeholder="{{ __('Search student by name or ADM no...') }}" required><option value="">{{ __('Search student...') }}</option></select></div>
                                 <div class="col-md-4 form-group"><label>{{ __('Route') }} *</label><select name="transport_route_id" class="form-control" required>@foreach($routes as $rt)<option value="{{ $rt->id }}">{{ $rt->name }}</option>@endforeach</select></div>
-                                <div class="col-md-4 form-group"><label>{{ __('Pickup Point / Stop') }}</label><input type="text" name="pickup_point" class="form-control"></div>
+                                <div class="col-md-4 form-group"><label for="pickup_point">{{ __('Pickup Point / Stop') }}</label><input type="text" name="pickup_point" class="form-control" id="pickup_point"></div>
                             </div>
                             <button type="submit" class="btn btn-primary btn-sm">{{ __('Assign Student') }}</button>
                         </form>

@@ -22,7 +22,7 @@
         <div class="card-body p-3">
             <form method="GET" action="{{ route('certificates.index') }}" class="form-inline" style="gap: 0.75rem;">
                 <label for="verify_code" class="font-weight-semibold">{{ __('Verify Certificate Code / Number:') }}</label>
-                <input id="verify_code" type="text" name="verify_code" value="{{ request('verify_code') }}" class="form-control form-control-sm" placeholder="Enter Verification Code">
+                <input id="verify_code" type="text" name="verify_code" value="{{ old('verify_code', request('verify_code')) }}" class="form-control form-control-sm" placeholder="Enter Verification Code">
                 <button type="submit" class="btn btn-primary btn-sm">{{ __('Verify Authenticity') }}</button>
             </form>
             @if(request()->filled('verify_code'))
@@ -54,7 +54,7 @@
                 <div class="tab-pane fade show active" id="cert-list">
                     <div class="table-responsive">
                         <table class="table table-hover">
-                            <thead><tr><th>{{ __('Cert No.') }}</th><th>{{ __('Verify Code') }}</th><th>{{ __('Student') }}</th><th>{{ __('Type') }}</th><th>{{ __('Issued (BS)') }}</th><th>{{ __('Print') }}</th></tr></thead>
+                            <thead><tr><th scope="col">{{ __('Cert No.') }}</th><th scope="col">{{ __('Verify Code') }}</th><th scope="col">{{ __('Student') }}</th><th scope="col">{{ __('Type') }}</th><th scope="col">{{ __('Issued (BS)') }}</th><th scope="col">{{ __('Print') }}</th></tr></thead>
                             <tbody>
                                 @forelse($certificates as $cert)
                                     <tr>
@@ -77,7 +77,7 @@
                 <div class="tab-pane fade" id="doc-vault">
                     <div class="table-responsive">
                         <table class="table table-hover">
-                            <thead><tr><th>{{ __('Student') }}</th><th>{{ __('Type') }}</th><th>{{ __('Title') }}</th><th>{{ __('Uploaded By') }}</th><th>{{ __('Download') }}</th></tr></thead>
+                            <thead><tr><th scope="col">{{ __('Student') }}</th><th scope="col">{{ __('Type') }}</th><th scope="col">{{ __('Title') }}</th><th scope="col">{{ __('Uploaded By') }}</th><th scope="col">{{ __('Download') }}</th></tr></thead>
                             <tbody>
                                 @forelse($documents as $doc)
                                     <tr>
@@ -101,10 +101,10 @@
                         <form method="POST" action="{{ route('certificates.store') }}">
                             @csrf
                             <div class="row">
-                                <div class="col-md-5 form-group"><label>{{ __('Student') }} *</label><select name="student_record_id" class="form-control" data-smart-search="student_record" data-placeholder="{{ __('Search student by name or ADM no...') }}" required><option value="">{{ __('Search student...') }}</option></select></div>
+                                <div class="col-md-5 form-group"><label for="student_record_id">{{ __('Student') }} *</label><select name="student_record_id" class="form-control" data-smart-search="student_record" data-placeholder="{{ __('Search student by name or ADM no...') }}" required id="student_record_id"><option value="">{{ __('Search student...') }}</option></select></div>
                                 <div class="col-md-4 form-group">
-                                    <label>{{ __('Certificate Type') }} *</label>
-                                    <select name="certificate_type" class="form-control" required>
+                                    <label for="certificate_type">{{ __('Certificate Type') }} *</label>
+                                    <select name="certificate_type" class="form-control" required id="certificate_type">
                                         <option value="character">Character Certificate</option>
                                         <option value="transfer">Transfer Certificate</option>
                                         <option value="leaving">School Leaving Certificate</option>
@@ -112,8 +112,8 @@
                                         <option value="study">Study Certificate</option>
                                     </select>
                                 </div>
-                                <div class="col-md-3 form-group"><label>{{ __('Issue Date (BS)') }}</label><input type="text" name="issued_date_bs" class="form-control" value="{{ \App\Helpers\NepaliHelper::adToBs(date('Y-m-d')) }}"></div>
-                                <div class="col-md-12 form-group"><label>{{ __('Remarks') }}</label><textarea name="remarks" rows="2" class="form-control"></textarea></div>
+                                <div class="col-md-3 form-group"><label for="issued_date_bs">{{ __('Issue Date (BS)') }}</label><input type="text" name="issued_date_bs" class="form-control" value="{{ old('issued_date_bs', \App\Helpers\NepaliHelper::adToBs(date('Y-m-d'))) }}" id="issued_date_bs"></div>
+                                <div class="col-md-12 form-group"><label for="remarks">{{ __('Remarks') }}</label><textarea name="remarks" rows="2" class="form-control" id="remarks"></textarea></div>
                             </div>
                             <button type="submit" class="btn btn-primary">{{ __('Issue Certificate') }}</button>
                         </form>
@@ -124,9 +124,9 @@
                             @csrf
                             <div class="row">
                                 <div class="col-md-4 form-group"><label>{{ __('Student') }} *</label><select name="student_record_id" class="form-control" data-smart-search="student_record" data-placeholder="{{ __('Search student by name or ADM no...') }}" required><option value="">{{ __('Search student...') }}</option></select></div>
-                                <div class="col-md-4 form-group"><label>{{ __('Document Type') }} *</label><input type="text" name="document_type" class="form-control" required placeholder="Birth Certificate / Transfer Record"></div>
-                                <div class="col-md-4 form-group"><label>{{ __('Document Title') }} *</label><input type="text" name="title" class="form-control" required></div>
-                                <div class="col-md-6 form-group"><label>{{ __('File') }} *</label><input type="file" name="document_file" class="form-control-file" required></div>
+                                <div class="col-md-4 form-group"><label for="document_type">{{ __('Document Type') }} *</label><input type="text" name="document_type" class="form-control" required placeholder="Birth Certificate / Transfer Record" id="document_type"></div>
+                                <div class="col-md-4 form-group"><label for="title">{{ __('Document Title') }} *</label><input type="text" name="title" class="form-control" required id="title"></div>
+                                <div class="col-md-6 form-group"><label for="document_file">{{ __('File') }} *</label><input type="file" name="document_file" class="form-control-file" required id="document_file"></div>
                                 <div class="col-md-6 form-group"><label>{{ __('Remarks') }}</label><input type="text" name="remarks" class="form-control"></div>
                             </div>
                             <button type="submit" class="btn btn-primary">{{ __('Upload to Vault') }}</button>

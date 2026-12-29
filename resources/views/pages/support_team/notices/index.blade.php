@@ -134,12 +134,12 @@
                     <form method="GET" action="{{ route('notices.index') }}" class="mb-4 p-3 bg-light rounded border">
                         <div class="row align-items-end">
                             <div class="col-md-4 mb-2 mb-md-0">
-                                <label class="font-weight-semibold font-size-xs text-uppercase text-muted">{{ __('Search Title or Content') }}</label>
-                                <input type="text" name="q" value="{{ request('q') }}" class="form-control form-control-sm" placeholder="{{ __('Search notices...') }}">
+                                <label class="font-weight-semibold font-size-xs text-uppercase text-muted" for="q">{{ __('Search Title or Content') }}</label>
+                                <input type="text" name="q" value="{{ old('q', request('q')) }}" class="form-control form-control-sm" placeholder="{{ __('Search notices...') }}" id="q">
                             </div>
                             <div class="col-md-3 mb-2 mb-md-0">
-                                <label class="font-weight-semibold font-size-xs text-uppercase text-muted">{{ __('Target Audience') }}</label>
-                                <select name="role_visibility" class="form-control form-control-sm">
+                                <label class="font-weight-semibold font-size-xs text-uppercase text-muted" for="role_visibility">{{ __('Target Audience') }}</label>
+                                <select name="role_visibility" class="form-control form-control-sm" id="role_visibility">
                                     <option value="">{{ __('All Audiences') }}</option>
                                     <option value="all" {{ request('role_visibility') === 'all' ? 'selected' : '' }}>{{ __('All Users') }}</option>
                                     <option value="teacher" {{ request('role_visibility') === 'teacher' ? 'selected' : '' }}>{{ __('Teachers Only') }}</option>
@@ -151,8 +151,8 @@
                             </div>
                             @if(Qs::userIsTeamSA())
                                 <div class="col-md-3 mb-2 mb-md-0">
-                                    <label class="font-weight-semibold font-size-xs text-uppercase text-muted">{{ __('Status') }}</label>
-                                    <select name="is_published" class="form-control form-control-sm">
+                                    <label class="font-weight-semibold font-size-xs text-uppercase text-muted" for="is_published">{{ __('Status') }}</label>
+                                    <select name="is_published" class="form-control form-control-sm" id="is_published">
                                         <option value="">{{ __('All Statuses') }}</option>
                                         <option value="1" {{ request('is_published') === '1' ? 'selected' : '' }}>{{ __('Published') }}</option>
                                         <option value="0" {{ request('is_published') === '0' ? 'selected' : '' }}>{{ __('Draft') }}</option>
@@ -174,7 +174,7 @@
                     <div class="row">
                         @forelse($notices as $notice)
                             <div class="col-md-6 col-lg-4 mb-4">
-                                <div class="card border h-100" style="border-radius: 12px; border-left: 4px solid {{ $notice->is_published ? '#1A3D63' : '#A33A42' }} !important;">
+                                <div class="card border h-100" style="border-radius: 10px;">
                                     <div class="card-body d-flex flex-column p-3 p-md-4">
                                         <div class="d-flex justify-content-between align-items-start mb-2">
                                             <h5 class="card-title font-weight-bold mb-0 pr-2" style="font-size: 1.05rem;">
@@ -262,23 +262,23 @@
                             <div class="row">
                                 <div class="col-md-8">
                                     <div class="form-group mb-3">
-                                        <label class="font-weight-semibold text-dark">{{ __('Notice Title') }} <span class="text-danger">*</span></label>
-                                        <input type="text" name="title" class="form-control" required value="{{ old('title') }}" placeholder="{{ __('Enter notice title') }}">
+                                        <label class="font-weight-semibold text-dark" for="title">{{ __('Notice Title') }} <span class="text-danger">*</span></label>
+                                        <input type="text" name="title" class="form-control" required value="{{ old('title') }}" placeholder="{{ __('Enter notice title') }}" id="title">
                                     </div>
                                     <div class="form-group mb-3">
-                                        <label class="font-weight-semibold text-dark">{{ __('Content') }} <span class="text-danger">*</span></label>
-                                        <textarea name="content" rows="9" class="form-control" required placeholder="{{ __('Enter notice description/content') }}">{{ old('content') }}</textarea>
+                                        <label class="font-weight-semibold text-dark" for="content">{{ __('Content') }} <span class="text-danger">*</span></label>
+                                        <textarea name="content" rows="9" class="form-control" required placeholder="{{ __('Enter notice description/content') }}" id="content">{{ old('content') }}</textarea>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="p-3 bg-light rounded border">
                                         <div class="form-group mb-3">
-                                            <label class="font-weight-semibold text-dark">{{ __('Notice Date (BS)') }}</label>
-                                            <input type="text" name="notice_date_bs" class="form-control nepali-date" value="{{ old('notice_date_bs', $today_bs ?? '') }}" placeholder="YYYY-MM-DD">
+                                            <label class="font-weight-semibold text-dark" for="notice_date_bs">{{ __('Notice Date (BS)') }}</label>
+                                            <input type="text" name="notice_date_bs" class="form-control nepali-date" value="{{ old('notice_date_bs', $today_bs ?? '') }}" placeholder="YYYY-MM-DD" id="notice_date_bs">
                                         </div>
                                         <div class="form-group mb-3">
-                                            <label class="font-weight-semibold text-dark">{{ __('Expiry Date (BS)') }}</label>
-                                            <input type="text" name="expiry_date_bs" class="form-control nepali-date" value="{{ old('expiry_date_bs') }}" placeholder="YYYY-MM-DD">
+                                            <label class="font-weight-semibold text-dark" for="expiry_date_bs">{{ __('Expiry Date (BS)') }}</label>
+                                            <input type="text" name="expiry_date_bs" class="form-control nepali-date" value="{{ old('expiry_date_bs') }}" placeholder="YYYY-MM-DD" id="expiry_date_bs">
                                         </div>
                                         <div class="form-group mb-3">
                                             <label class="font-weight-semibold text-dark">{{ __('Target Role Visibility') }}</label>

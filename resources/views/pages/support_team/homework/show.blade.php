@@ -65,11 +65,11 @@
                 <table class="table table-bordered">
                     <thead>
                         <tr>
-                            <th>{{ __('Student') }}</th>
-                            <th>{{ __('Answer') }}</th>
-                            <th>{{ __('Status') }}</th>
-                            <th>{{ __('Marks / Remarks') }}</th>
-                            @if(Qs::userIsTeamSAT()) <th>{{ __('Evaluate') }}</th> @endif
+                            <th scope="col">{{ __('Student') }}</th>
+                            <th scope="col">{{ __('Answer') }}</th>
+                            <th scope="col">{{ __('Status') }}</th>
+                            <th scope="col">{{ __('Marks / Remarks') }}</th>
+                            @if(Qs::userIsTeamSAT()) <th scope="col">{{ __('Evaluate') }}</th> @endif
                         </tr>
                     </thead>
                     <tbody>
@@ -91,8 +91,8 @@
                                                 <option value="incomplete" {{ $sub->status === 'incomplete' ? 'selected' : '' }}>{{ __('Incomplete') }}</option>
                                                 <option value="submitted" {{ $sub->status === 'submitted' ? 'selected' : '' }}>{{ __('Submitted') }}</option>
                                             </select>
-                                            <input type="number" step="0.5" min="0" max="{{ $homework->max_marks }}" name="marks_obtained" value="{{ $sub->marks_obtained }}" class="form-control form-control-sm" style="width: 80px;" placeholder="{{ __('Marks') }}">
-                                            <input type="text" name="teacher_remarks" value="{{ $sub->teacher_remarks }}" class="form-control form-control-sm" placeholder="{{ __('Remarks') }}">
+                                            <input type="number" step="0.5" min="0" max="{{ $homework->max_marks }}" name="marks_obtained" value="{{ old('marks_obtained', $sub->marks_obtained) }}" class="form-control form-control-sm" style="width: 80px;" placeholder="{{ __('Marks') }}">
+                                            <input type="text" name="teacher_remarks" value="{{ old('teacher_remarks', $sub->teacher_remarks) }}" class="form-control form-control-sm" placeholder="{{ __('Remarks') }}">
                                             <button type="submit" class="btn btn-sm btn-success">{{ __('Save') }}</button>
                                         </form>
                                     </td>

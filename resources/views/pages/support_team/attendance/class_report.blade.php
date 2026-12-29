@@ -48,8 +48,8 @@
                 <form method="get" action="{{ route('attendance.class_report') }}">
                     <div class="row align-items-end">
                         <div class="col-md-4 mb-2 mb-md-0">
-                            <label class="font-weight-semibold font-size-xs text-uppercase text-muted">{{ __('Select Attendance Date (BS)') }} <span class="text-danger">*</span></label>
-                            <input type="text" name="attendance_date_bs" value="{{ $selected_date }}" required class="form-control nepali-date" placeholder="YYYY-MM-DD (BS)">
+                            <label class="font-weight-semibold font-size-xs text-uppercase text-muted" for="attendance_date_bs">{{ __('Select Attendance Date (BS)') }} <span class="text-danger">*</span></label>
+                            <input type="text" name="attendance_date_bs" value="{{ old('attendance_date_bs', $selected_date) }}" required class="form-control nepali-date" placeholder="YYYY-MM-DD (BS)" id="attendance_date_bs">
                             @if(isset($date_info) && $date_info['ad_date'])
                                 <span class="form-text text-muted font-size-xs mb-0">{{ $date_info['ad_date'] }} AD</span>
                             @endif
@@ -169,16 +169,16 @@
                     <table class="table table-striped table-hover">
                         <thead class="bg-light">
                         <tr>
-                            <th style="width: 50px;">#</th>
-                            <th>{{ __('Class') }}</th>
-                            <th>{{ __('Enrolled') }}</th>
-                            <th>{{ __('Recorded') }}</th>
-                            <th>{{ __('Present') }}</th>
-                            <th>{{ __('Absent') }}</th>
-                            <th>{{ __('Late') }}</th>
-                            <th>{{ __('Leave') }}</th>
-                            <th style="min-width: 160px;">{{ __('Attendance %') }}</th>
-                            <th class="d-print-none text-center">{{ __('Action') }}</th>
+                            <th scope="col" style="width: 50px;">#</th>
+                            <th scope="col">{{ __('Class') }}</th>
+                            <th scope="col">{{ __('Enrolled') }}</th>
+                            <th scope="col">{{ __('Recorded') }}</th>
+                            <th scope="col">{{ __('Present') }}</th>
+                            <th scope="col">{{ __('Absent') }}</th>
+                            <th scope="col">{{ __('Late') }}</th>
+                            <th scope="col">{{ __('Leave') }}</th>
+                            <th scope="col" style="min-width: 160px;">{{ __('Attendance %') }}</th>
+                            <th scope="col" class="d-print-none text-center">{{ __('Action') }}</th>
                         </tr>
                         </thead>
                         <tbody>

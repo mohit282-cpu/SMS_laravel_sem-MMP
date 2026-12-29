@@ -31,8 +31,8 @@
 
     {{-- Activation Link Flash Notification --}}
     @if(session('activation_url'))
-        <div class="alert alert-success alert-dismissible shadow-sm mb-4" style="border-left: 5px solid #28a745; border-radius: 12px;">
-            <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+        <div class="alert alert-success alert-dismissible shadow-sm mb-4" style="border: 1px solid #86efac; border-radius: 10px;">
+            <button type="button" class="close" data-dismiss="alert" aria-label="{{ __('Close') }}"><span aria-hidden="true">&times;</span></button>
             <div class="d-flex align-items-center mb-2">
                 <i class="icon-checkmark-circle icon-2x text-success mr-2"></i>
                 <div>
@@ -157,7 +157,7 @@
                         <div class="row">
                             <div class="col-md-7 col-lg-6">
                                 <div class="input-group">
-                                    <input type="text" name="search" class="form-control" placeholder="{{ __('Search by parent name, mobile number, email, or username...') }}" value="{{ request('search') }}">
+                                    <input type="text" name="search" class="form-control" placeholder="{{ __('Search by parent name, mobile number, email, or username...') }}" value="{{ old('search', request('search')) }}">
                                     <div class="input-group-append">
                                         <button class="btn btn-primary" type="submit"><i class="icon-search4 mr-1"></i>{{ __('Search') }}</button>
                                         @if(request('search'))
@@ -181,12 +181,12 @@
                         <table class="table table-hover table-striped">
                             <thead class="thead-light">
                             <tr>
-                                <th style="width: 50px;">#</th>
-                                <th>{{ __('Parent Details') }}</th>
-                                <th>{{ __('Contact Information') }}</th>
-                                <th>{{ __('Status') }}</th>
-                                <th>{{ __('Linked Student(s)') }}</th>
-                                <th class="text-center" style="width: 100px;">{{ __('Actions') }}</th>
+                                <th scope="col" style="width: 50px;">#</th>
+                                <th scope="col">{{ __('Parent Details') }}</th>
+                                <th scope="col">{{ __('Contact Information') }}</th>
+                                <th scope="col">{{ __('Status') }}</th>
+                                <th scope="col">{{ __('Linked Student(s)') }}</th>
+                                <th scope="col" class="text-center" style="width: 100px;">{{ __('Actions') }}</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -342,12 +342,12 @@
                         <table class="table table-hover table-striped">
                             <thead class="thead-light">
                             <tr>
-                                <th>#</th>
-                                <th>{{ __('Student Details') }}</th>
-                                <th>{{ __('Class & Section') }}</th>
-                                <th>{{ __('Admission No') }}</th>
-                                <th>{{ __('Gender & Session') }}</th>
-                                <th class="text-center">{{ __('Action') }}</th>
+                                <th scope="col">#</th>
+                                <th scope="col">{{ __('Student Details') }}</th>
+                                <th scope="col">{{ __('Class & Section') }}</th>
+                                <th scope="col">{{ __('Admission No') }}</th>
+                                <th scope="col">{{ __('Gender & Session') }}</th>
+                                <th scope="col" class="text-center">{{ __('Action') }}</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -413,30 +413,30 @@
                                         @csrf
                                         <div class="row">
                                             <div class="col-md-6 form-group">
-                                                <label class="font-weight-semibold">{{ __('Parent Full Name') }}: <span class="text-danger">*</span></label>
-                                                <input type="text" name="name" class="form-control" required placeholder="{{ __('e.g. Maya Devi Adhikari') }}" value="{{ old('name') }}">
+                                                <label class="font-weight-semibold" for="name">{{ __('Parent Full Name') }}: <span class="text-danger">*</span></label>
+                                                <input type="text" name="name" class="form-control" required placeholder="{{ __('e.g. Maya Devi Adhikari') }}" value="{{ old('name') }}" id="name">
                                             </div>
 
                                             <div class="col-md-6 form-group">
-                                                <label class="font-weight-semibold">{{ __('Mobile Number (Login & SMS)') }}: <span class="text-danger">*</span></label>
-                                                <input type="text" name="phone" class="form-control" required placeholder="{{ __('e.g. 9841234567') }}" value="{{ old('phone') }}">
+                                                <label class="font-weight-semibold" for="phone">{{ __('Mobile Number (Login & SMS)') }}: <span class="text-danger">*</span></label>
+                                                <input type="text" name="phone" class="form-control" required placeholder="{{ __('e.g. 9841234567') }}" value="{{ old('phone') }}" id="phone">
                                                 <span class="form-text text-muted font-size-xs">{{ __('10-digit mobile number used for login and instant SMS notifications.') }}</span>
                                             </div>
 
                                             <div class="col-md-6 form-group">
-                                                <label class="font-weight-semibold">{{ __('Email Address') }}: </label>
-                                                <input type="email" name="email" class="form-control" placeholder="{{ __('e.g. parent@example.com') }}" value="{{ old('email') }}">
+                                                <label class="font-weight-semibold" for="email">{{ __('Email Address') }}: </label>
+                                                <input type="email" name="email" class="form-control" placeholder="{{ __('e.g. parent@example.com') }}" value="{{ old('email') }}" id="email">
                                             </div>
 
                                             <div class="col-md-6 form-group">
-                                                <label class="font-weight-semibold">{{ __('Residential Address') }}: </label>
-                                                <input type="text" name="address" class="form-control" placeholder="{{ __('e.g. Kathmandu Ward 4, Nepal') }}" value="{{ old('address') }}">
+                                                <label class="font-weight-semibold" for="address">{{ __('Residential Address') }}: </label>
+                                                <input type="text" name="address" class="form-control" placeholder="{{ __('e.g. Kathmandu Ward 4, Nepal') }}" value="{{ old('address') }}" id="address">
                                             </div>
 
                                             <div class="col-12"><hr class="my-3"></div>
 
                                             <div class="col-md-8 form-group">
-                                                <label class="font-weight-semibold">{{ __('Link Enrolled Student') }}:</label>
+                                                <label class="font-weight-semibold" for="inline_student_id">{{ __('Link Enrolled Student') }}:</label>
                                                 <select name="student_id" id="inline_student_id" class="form-control" data-smart-search="student" data-placeholder="{{ __('Search student by name or ADM no...') }}">
                                                     <option value="">{{ __('None (Create Parent Account Only)') }}</option>
                                                     @foreach($unlinked_students as $st)
@@ -447,8 +447,8 @@
                                             </div>
 
                                             <div class="col-md-4 form-group">
-                                                <label class="font-weight-semibold">{{ __('Relationship') }}:</label>
-                                                <select name="relationship" class="form-control select">
+                                                <label class="font-weight-semibold" for="relationship">{{ __('Relationship') }}:</label>
+                                                <select name="relationship" class="form-control select" id="relationship">
                                                     <option value="Father">{{ __('Father') }}</option>
                                                     <option value="Mother">{{ __('Mother') }}</option>
                                                     <option value="Guardian" selected>{{ __('Guardian') }}</option>
@@ -509,7 +509,7 @@
                             <div class="border-top pt-3 mt-3">
                                 <h6 class="font-weight-bold text-dark mb-2">{{ __('Optionally Link Student Immediately') }}</h6>
                                 <div class="form-group">
-                                    <label class="font-size-sm">{{ __('Select Student') }}:</label>
+                                    <label class="font-size-sm" for="modal_student_id">{{ __('Select Student') }}:</label>
                                     <select name="student_id" id="modal_student_id" class="form-control" data-smart-search="student" data-placeholder="{{ __('Search student by name or ADM no...') }}">
                                         <option value="">{{ __('None (Link Later)') }}</option>
                                         @foreach($unlinked_students as $st)

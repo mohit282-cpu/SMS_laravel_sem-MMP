@@ -27,12 +27,12 @@
                         <table class="table table-hover">
                             <thead>
                             <tr>
-                                <th>{{ __('Code') }}</th>
-                                <th>{{ __('Department Name') }}</th>
-                                <th>{{ __('Head of Dept (HOD)') }}</th>
-                                <th>{{ __('Programs') }}</th>
-                                <th>{{ __('Courses') }}</th>
-                                <th>{{ __('Action') }}</th>
+                                <th scope="col">{{ __('Code') }}</th>
+                                <th scope="col">{{ __('Department Name') }}</th>
+                                <th scope="col">{{ __('Head of Dept (HOD)') }}</th>
+                                <th scope="col">{{ __('Programs') }}</th>
+                                <th scope="col">{{ __('Courses') }}</th>
+                                <th scope="col">{{ __('Action') }}</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -49,7 +49,7 @@
                                             @if(Qs::userIsSuperAdmin())
                                                 <form method="POST" action="{{ route('departments.destroy', $dept->id) }}" onsubmit="return confirm('{{ __('Delete this department?') }}');">
                                                     @csrf @method('DELETE')
-                                                    <button type="submit" class="btn btn-outline-danger btn-xs"><i class="icon-trash"></i></button>
+                                                    <button type="submit" class="btn btn-outline-danger btn-xs" aria-label="{{ __('Delete department') }}" title="{{ __('Delete') }}"><i class="icon-trash" aria-hidden="true"></i></button>
                                                 </form>
                                             @endif
                                         </div>
@@ -74,16 +74,16 @@
                     <form method="POST" action="{{ route('departments.store') }}">
                         @csrf
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Department Name') }} <span class="text-danger">*</span></label>
-                            <input type="text" name="name" class="form-control" required placeholder="e.g. Computer Science & IT">
+                            <label class="font-weight-semibold" for="name">{{ __('Department Name') }} <span class="text-danger">*</span></label>
+                            <input type="text" name="name" class="form-control" required placeholder="e.g. Computer Science & IT" id="name">
                         </div>
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Department Code') }} <span class="text-danger">*</span></label>
-                            <input type="text" name="code" class="form-control text-uppercase" required placeholder="e.g. CSIT">
+                            <label class="font-weight-semibold" for="code">{{ __('Department Code') }} <span class="text-danger">*</span></label>
+                            <input type="text" name="code" class="form-control text-uppercase" required placeholder="e.g. CSIT" id="code">
                         </div>
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Head of Department (HOD)') }}</label>
-                            <select name="hod_id" class="form-control select-search">
+                            <label class="font-weight-semibold" for="hod_id">{{ __('Head of Department (HOD)') }}</label>
+                            <select name="hod_id" class="form-control select-search" id="hod_id">
                                 <option value="">{{ __('Select Faculty Member...') }}</option>
                                 @foreach($faculty_members as $fm)
                                     <option value="{{ $fm->id }}">{{ $fm->name }} ({{ ucwords(str_replace('_', ' ', $fm->user_type)) }})</option>
@@ -91,8 +91,8 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Description') }}</label>
-                            <textarea name="description" rows="2" class="form-control"></textarea>
+                            <label class="font-weight-semibold" for="description">{{ __('Description') }}</label>
+                            <textarea name="description" rows="2" class="form-control" id="description"></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary btn-block font-weight-semibold">{{ __('Create Department') }}</button>
                     </form>

@@ -8,10 +8,10 @@
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6FAFD">
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A1931">
     <meta id="csrf-token" name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="author" content="SMS Academy">
-    <meta name="description" content="@yield('meta_description', (Qs::getSystemName() ?: config('app.name', 'SMS Academy')) . ' — Academic, Student, Attendance, Examination and Billing Management Portal.')">
+    <meta name="author" content="Manmohan Memorial Polytechnic">
+    <meta name="description" content="@yield('meta_description', (Qs::getSystemName() ?: config('app.name', 'Manmohan Memorial Polytechnic')) . ' — CTEVT Diploma Semester Academic, Attendance, Examination and Billing Portal.')">
 
-    <title> @yield('page_title') | {{ Qs::getSystemName() ?: config('app.name', 'School Management System Academy') }} </title>
+    <title> @yield('page_title') | {{ Qs::getSystemName() ?: config('app.name', 'Manmohan Memorial Polytechnic') }} </title>
 
     @include('partials.inc_top')
 </head>
@@ -95,7 +95,8 @@
                 </div>
             @endif
 
-            <div id="ajax-alert" style="display: none"></div>
+            {{-- Live region: AJAX validation / error messages are announced by screen readers --}}
+            <div id="ajax-alert" role="alert" aria-live="assertive" aria-atomic="true" tabindex="-1" style="display: none"></div>
 
             @include('partials.password_reset_modal')
             @include('partials.confirm_modal')

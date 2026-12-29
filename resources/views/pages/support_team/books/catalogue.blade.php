@@ -18,15 +18,15 @@
                 <div class="row">
                     <div class="col-md-5">
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Keyword / Title / Author / ISBN') }}</label>
-                            <input type="text" name="search" value="{{ request('search') }}" class="form-control" placeholder="{{ __('Search by title, author name, or ISBN...') }}">
+                            <label class="font-weight-semibold" for="search">{{ __('Keyword / Title / Author / ISBN') }}</label>
+                            <input type="text" name="search" value="{{ old('search', request('search')) }}" class="form-control" placeholder="{{ __('Search by title, author name, or ISBN...') }}" id="search">
                         </div>
                     </div>
 
                     <div class="col-md-3">
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Category') }}</label>
-                            <select name="category_id" class="form-control select">
+                            <label class="font-weight-semibold" for="category_id">{{ __('Category') }}</label>
+                            <select name="category_id" class="form-control select" id="category_id">
                                 <option value="">{{ __('All Categories') }}</option>
                                 @foreach($categories as $cat)
                                     <option {{ request('category_id') == $cat->id ? 'selected' : '' }} value="{{ $cat->id }}">{{ $cat->name }}</option>
@@ -37,8 +37,8 @@
 
                     <div class="col-md-2">
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Grade / Class') }}</label>
-                            <select name="my_class_id" class="form-control select">
+                            <label class="font-weight-semibold" for="my_class_id">{{ __('Grade / Class') }}</label>
+                            <select name="my_class_id" class="form-control select" id="my_class_id">
                                 <option value="">{{ __('All Classes') }}</option>
                                 @foreach($my_classes as $c)
                                     <option {{ request('my_class_id') == $c->id ? 'selected' : '' }} value="{{ $c->id }}">{{ $c->name }}</option>
@@ -72,14 +72,14 @@
                     <table class="table table-striped table-hover">
                         <thead>
                         <tr>
-                            <th>#</th>
-                            <th>{{ __('Book Title') }}</th>
-                            <th>{{ __('Author') }}</th>
-                            <th>{{ __('Category') }}</th>
-                            <th>{{ __('Class') }}</th>
-                            <th>{{ __('Shelf Location') }}</th>
-                            <th>{{ __('Availability') }}</th>
-                            <th class="text-center">{{ __('Action') }}</th>
+                            <th scope="col">#</th>
+                            <th scope="col">{{ __('Book Title') }}</th>
+                            <th scope="col">{{ __('Author') }}</th>
+                            <th scope="col">{{ __('Category') }}</th>
+                            <th scope="col">{{ __('Class') }}</th>
+                            <th scope="col">{{ __('Shelf Location') }}</th>
+                            <th scope="col">{{ __('Availability') }}</th>
+                            <th scope="col" class="text-center">{{ __('Action') }}</th>
                         </tr>
                         </thead>
                         <tbody>

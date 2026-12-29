@@ -85,8 +85,7 @@
         }
         .feature-box {
             background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(179, 207, 229, 0.2);
-            border-left: 3px solid #4A7FA7;
+            border: 1px solid rgba(179, 207, 229, 0.25);
             padding: 13px 14px;
             border-radius: 12px;
             text-align: left;

@@ -69,34 +69,44 @@
 
         <div class="card-body">
             {{-- Step Navigation Pills --}}
-            <ul class="nav nav-pills nav-pills-bordered mb-4" id="admission-steps" role="tablist">
+            <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
+            <ul class="nav nav-pills nav-pills-bordered mb-0" id="admission-steps" role="tablist">
                 <li class="nav-item">
-                    <a class="nav-link active font-weight-semibold py-2 px-3" id="tab-personal" data-toggle="pill" href="#step-personal" role="tab">
-                        <span class="badge badge-light border mr-2 font-weight-bold">1</span>
+                    <a class="nav-link active font-weight-semibold py-2 px-3" id="tab-personal" data-toggle="pill" href="#step-personal" role="tab" aria-selected="true" aria-controls="step-personal" data-label="{{ __('Personal Data') }}">
+                        <span class="badge badge-light border mr-2 font-weight-bold" aria-hidden="true">1</span>
                         <i class="icon-user mr-1 text-primary" aria-hidden="true"></i> {{ __('Personal Data') }}
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link font-weight-semibold py-2 px-3" id="tab-academic" data-toggle="pill" href="#step-academic" role="tab">
-                        <span class="badge badge-light border mr-2 font-weight-bold">2</span>
+                    <a class="nav-link font-weight-semibold py-2 px-3" id="tab-academic" data-toggle="pill" href="#step-academic" role="tab" aria-selected="false" aria-controls="step-academic" data-label="{{ __('Academic & Class') }}">
+                        <span class="badge badge-light border mr-2 font-weight-bold" aria-hidden="true">2</span>
                         <i class="icon-graduation2 mr-1 text-success" aria-hidden="true"></i> {{ __('Academic & Class') }}
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link font-weight-semibold py-2 px-3" id="tab-address" data-toggle="pill" href="#step-address" role="tab">
-                        <span class="badge badge-light border mr-2 font-weight-bold">3</span>
+                    <a class="nav-link font-weight-semibold py-2 px-3" id="tab-address" data-toggle="pill" href="#step-address" role="tab" aria-selected="false" aria-controls="step-address" data-label="{{ __('Nepal Address') }}">
+                        <span class="badge badge-light border mr-2 font-weight-bold" aria-hidden="true">3</span>
                         <i class="icon-location4 mr-1 text-warning" aria-hidden="true"></i> {{ __('Nepal Address') }}
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link font-weight-semibold py-2 px-3" id="tab-parent" data-toggle="pill" href="#step-parent" role="tab">
-                        <span class="badge badge-light border mr-2 font-weight-bold">4</span>
+                    <a class="nav-link font-weight-semibold py-2 px-3" id="tab-parent" data-toggle="pill" href="#step-parent" role="tab" aria-selected="false" aria-controls="step-parent" data-label="{{ __('Parent / Guardian') }}">
+                        <span class="badge badge-light border mr-2 font-weight-bold" aria-hidden="true">4</span>
                         <i class="icon-users4 mr-1 text-info" aria-hidden="true"></i> {{ __('Parent / Guardian') }}
                     </a>
                 </li>
             </ul>
+            {{-- Announces progress to screen readers and sighted users as they move between steps --}}
+            <p class="mb-0 ml-3 font-size-xs font-weight-semibold text-primary"
+               id="admission-step-status"
+               data-template="{{ __('Step :current of :total') }}"
+               data-total="4"
+               role="status" aria-live="polite">
+                {{ __('Step :current of :total', ['current' => 1, 'total' => 4]) }} &mdash; {{ __('Personal Data') }}
+            </p>
+            </div>
 
-            <form id="ajax-reg" method="post" enctype="multipart/form-data" novalidate action="{{ route('students.store') }}">
+            <form id="ajax-reg" method="post" enctype="multipart/form-data" novalidate action="{{ route('students.store') }}" data-warn-unsaved="true">
                 @csrf
 
                 <div class="tab-content" id="admission-steps-content">
@@ -479,6 +489,33 @@
             }
         });
 
+        // Keep the "Step N of 4" progress text and aria-selected in sync
+        // whenever a step becomes active (pill click, next/prev buttons, or the
+        // programmatic reveal of the step holding a validation error).
+        function syncStepStatus($pill) {
+            if (!$pill || !$pill.length) {
+                return;
+            }
+            $('#admission-steps a[role="tab"]').attr('aria-selected', 'false');
+            $pill.attr('aria-selected', 'true');
+
+            var $status = $('#admission-step-status');
+            if (!$status.length) {
+                return;
+            }
+            var total = parseInt($status.attr('data-total'), 10) || 0;
+            var current = $pill.closest('li').index() + 1;
+            var text = String($status.attr('data-template') || '')
+                .replace(':current', current)
+                .replace(':total', total);
+            var label = $pill.attr('data-label') || '';
+            $status.text(label ? text + ' \u2014 ' + label : text);
+        }
+
+        $('#admission-steps').on('shown.bs.tab', 'a[role="tab"]', function () {
+            syncStepStatus($(this));
+        });
+
         // Trigger class sections if class already selected
         var selectedClassId = $('#my_class_id').val();
         if (selectedClassId) {
@@ -496,49 +533,44 @@
         $('#ajax-reg').off('submit').on('submit', function(e) {
             e.preventDefault();
             var form = $(this);
-            var firstInvalid = null;
+            var invalidFields = [];
 
             form.find('input, select, textarea').each(function() {
                 if (this.disabled) {
                     return;
                 }
                 if (typeof this.checkValidity === 'function' && !this.checkValidity()) {
-                    firstInvalid = this;
-                    return false;
+                    invalidFields.push(this);
                 }
             });
 
-            if (firstInvalid) {
-                var $invalid = $(firstInvalid);
-                var $pane = $invalid.closest('.tab-pane');
-                var stepTitle = '';
-                if ($pane.length && $pane.attr('id')) {
-                    var $tabLink = $('#admission-steps a[href="#' + $pane.attr('id') + '"]');
-                    if ($tabLink.length) {
-                        $tabLink.tab('show');
-                        stepTitle = $.trim($tabLink.text().replace(/\s+/g, ' '));
-                    }
-                }
+            if (invalidFields.length) {
+                // Report every invalid field at once: displayAjaxErr() marks them
+                // inline, builds a linked summary and reveals/focuses the first.
+                var payload = {};
+                var unkeyedCount = 0;
 
-                var labelText = $.trim($('label[for="' + ($invalid.attr('id') || '') + '"]').text().replace(/\*/g, ''))
-                    || $invalid.attr('name')
-                    || '{{ __('Required field') }}';
-                var validationMsg = firstInvalid.validationMessage || '{{ __('Please complete this required field.') }}';
-                var fullMsg = (stepTitle ? '[' + stepTitle + '] ' : '') + labelText + ': ' + validationMsg;
+                invalidFields.forEach(function(el) {
+                    var $el = $(el);
+                    var key = $el.attr('name');
+                    var labelText = $.trim($('label[for="' + ($el.attr('id') || '') + '"]').text().replace(/\*/g, ''))
+                        || key
+                        || '{{ __('Required field') }}';
+                    var validationMsg = el.validationMessage || '{{ __('Please complete this required field.') }}';
+                    var fullMsg = labelText + ': ' + validationMsg;
+
+                    if (key && !payload[key]) {
+                        payload[key] = fullMsg;
+                    } else if (!key) {
+                        payload['~unkeyed-' + (++unkeyedCount)] = fullMsg;
+                    }
+                });
 
                 if (typeof displayAjaxErr === 'function') {
-                    displayAjaxErr([fullMsg]);
+                    displayAjaxErr(payload, form);
                 } else if (typeof flash === 'function') {
-                    flash({ msg: fullMsg, type: 'warning' });
+                    flash({ msg: payload[Object.keys(payload)[0]], type: 'warning' });
                 }
-
-                setTimeout(function() {
-                    if ($invalid.hasClass('select2-hidden-accessible') && $invalid.next('.select2-container').length) {
-                        $invalid.next('.select2-container').find('.select2-selection').trigger('focus');
-                    } else {
-                        $invalid.trigger('focus');
-                    }
-                }, 180);
 
                 return false;
             }

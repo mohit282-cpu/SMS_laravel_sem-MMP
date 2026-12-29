@@ -54,7 +54,7 @@
                     @else
                         <div class="table-responsive">
                             <table class="table table-hover datatable-button-html5-columns">
-                                <thead><tr><th>S/N</th><th>{{ __('Photo') }}</th><th>{{ __('Name') }}</th><th>{{ __('ADM_No') }}</th><th>{{ __('Class / Section') }}</th><th>{{ __('Grad Year') }}</th><th class="text-center">{{ __('Action') }}</th></tr></thead>
+                                <thead><tr><th scope="col">S/N</th><th scope="col">{{ __('Photo') }}</th><th scope="col">{{ __('Name') }}</th><th scope="col">{{ __('ADM_No') }}</th><th scope="col">{{ __('Class / Section') }}</th><th scope="col">{{ __('Grad Year') }}</th><th scope="col" class="text-center">{{ __('Action') }}</th></tr></thead>
                                 <tbody>
                                 @foreach($students as $s)
                                     @php $sUser = $s->user; @endphp
@@ -106,7 +106,7 @@
                         @else
                             <div class="table-responsive">
                                 <table class="table table-hover datatable-button-html5-columns">
-                                    <thead><tr><th>S/N</th><th>{{ __('Photo') }}</th><th>{{ __('Name') }}</th><th>{{ __('ADM_No') }}</th><th>{{ __('Section') }}</th><th>{{ __('Grad Year') }}</th><th class="text-center">{{ __('Action') }}</th></tr></thead>
+                                    <thead><tr><th scope="col">S/N</th><th scope="col">{{ __('Photo') }}</th><th scope="col">{{ __('Name') }}</th><th scope="col">{{ __('ADM_No') }}</th><th scope="col">{{ __('Section') }}</th><th scope="col">{{ __('Grad Year') }}</th><th scope="col" class="text-center">{{ __('Action') }}</th></tr></thead>
                                     <tbody>
                                     @foreach($classGrads as $s)
                                         @php $sUser = $s->user; @endphp

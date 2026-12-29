@@ -6,7 +6,7 @@ use App\Helpers\Qs;
 use App\Http\Controllers\Controller;
 use App\Models\PaymentRecord;
 use App\Models\Receipt;
-use App\Models\Setting;
+use App\Services\CacheService;
 use App\Models\StudentRecord;
 use App\Repositories\MyClassRepo;
 use App\Repositories\StudentRepo;
@@ -361,7 +361,7 @@ class AccountantBillingController extends Controller
 
         $pr = $receipt->pr;
         $sr = StudentRecord::with(['user', 'my_class', 'section'])->where('user_id', $pr->student_id)->first();
-        $settings = Setting::all()->flatMap(fn ($s) => [$s->type => $s->description]);
+        $settings = collect(app(CacheService::class)->getSettingsMap());
 
         return [
             'receipt' => $receipt,
@@ -387,7 +387,7 @@ class AccountantBillingController extends Controller
         }
 
         $sr = StudentRecord::with(['user', 'my_class', 'section'])->where('user_id', $pr->student_id)->first();
-        $settings = Setting::all()->flatMap(fn ($s) => [$s->type => $s->description]);
+        $settings = collect(app(CacheService::class)->getSettingsMap());
 
         return [
             'receipt' => $pr->receipts->sortByDesc('id')->first(),

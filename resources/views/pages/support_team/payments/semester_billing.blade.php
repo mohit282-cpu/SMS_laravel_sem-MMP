@@ -27,8 +27,8 @@
                     <form method="POST" action="{{ route('payments.generate_semester_invoices') }}">
                         @csrf
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Program (Optional if Semester selected)') }}</label>
-                            <select name="program_id" class="form-control select-search">
+                            <label class="font-weight-semibold" for="program_id">{{ __('Program (Optional if Semester selected)') }}</label>
+                            <select name="program_id" class="form-control select-search" id="program_id">
                                 <option value="">{{ __('Select Program...') }}</option>
                                 @foreach($programs as $prog)
                                     <option value="{{ $prog->id }}" {{ (string)$selected_program_id === (string)$prog->id ? 'selected' : '' }}>{{ $prog->code }} - {{ $prog->name }}</option>
@@ -37,8 +37,8 @@
                         </div>
 
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Target Semester Cohort') }}</label>
-                            <select name="my_class_id" class="form-control select-search">
+                            <label class="font-weight-semibold" for="my_class_id">{{ __('Target Semester Cohort') }}</label>
+                            <select name="my_class_id" class="form-control select-search" id="my_class_id">
                                 <option value="">{{ __('All Semesters in Selected Program') }}</option>
                                 @foreach($my_classes as $mc)
                                     <option value="{{ $mc->id }}" {{ (string)$selected_class_id === (string)$mc->id ? 'selected' : '' }}>
@@ -51,14 +51,14 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="font-weight-semibold">{{ __('Semester Label') }} <span class="text-danger">*</span></label>
-                                    <input type="text" name="semester_label" class="form-control" required placeholder="e.g. Semester I (2083)" value="{{ old('semester_label', 'Semester I (' . $year . ')') }}">
+                                    <label class="font-weight-semibold" for="semester_label">{{ __('Semester Label') }} <span class="text-danger">*</span></label>
+                                    <input type="text" name="semester_label" class="form-control" required placeholder="e.g. Semester I (2083)" value="{{ old('semester_label', 'Semester I (' . $year . ')') }}" id="semester_label">
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="font-weight-semibold">{{ __('Fee Category') }} <span class="text-danger">*</span></label>
-                                    <select name="fee_category" class="form-control" required>
+                                    <label class="font-weight-semibold" for="fee_category">{{ __('Fee Category') }} <span class="text-danger">*</span></label>
+                                    <select name="fee_category" class="form-control" required id="fee_category">
                                         <option value="semester_tuition">{{ __('Semester Tuition Fee') }}</option>
                                         <option value="exam_form">{{ __('Exam Form Fee') }}</option>
                                         <option value="lab_fee">{{ __('Lab & Computing Fee') }}</option>
@@ -75,8 +75,8 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="font-weight-semibold">{{ __('Billing Calculation') }}</label>
-                                    <select name="billing_mode" class="form-control" required>
+                                    <label class="font-weight-semibold" for="billing_mode">{{ __('Billing Calculation') }}</label>
+                                    <select name="billing_mode" class="form-control" required id="billing_mode">
                                         <option value="flat">{{ __('Flat Amount Per Student') }}</option>
                                         <option value="per_backlog">{{ __('Per Pending Backlog Paper') }} ({{ $pending_backlog_students }} {{ __('students') }})</option>
                                     </select>
@@ -84,20 +84,20 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="font-weight-semibold">{{ __('Amount (NPR)') }} <span class="text-danger">*</span></label>
-                                    <input type="number" step="0.01" min="1" name="amount" class="form-control" required placeholder="e.g. 45000">
+                                    <label class="font-weight-semibold" for="amount">{{ __('Amount (NPR)') }} <span class="text-danger">*</span></label>
+                                    <input type="number" step="0.01" min="1" name="amount" class="form-control" required placeholder="e.g. 45000" id="amount">
                                 </div>
                             </div>
                         </div>
 
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Due Date (BS YYYY-MM-DD)') }}</label>
-                            <input type="text" name="due_date_bs" class="form-control nepali-datepicker" placeholder="e.g. 2083-02-15">
+                            <label class="font-weight-semibold" for="due_date_bs">{{ __('Due Date (BS YYYY-MM-DD)') }}</label>
+                            <input type="text" name="due_date_bs" class="form-control nepali-datepicker" placeholder="e.g. 2083-02-15" id="due_date_bs">
                         </div>
 
                         <div class="form-group">
-                            <label class="font-weight-semibold">{{ __('Remarks / Description') }}</label>
-                            <input type="text" name="description" class="form-control" placeholder="{{ __('Optional invoice note...') }}">
+                            <label class="font-weight-semibold" for="description">{{ __('Remarks / Description') }}</label>
+                            <input type="text" name="description" class="form-control" placeholder="{{ __('Optional invoice note...') }}" id="description">
                         </div>
 
                         <button type="submit" class="btn btn-primary btn-block font-weight-semibold">
@@ -118,10 +118,10 @@
                         <table class="table table-hover">
                             <thead>
                             <tr>
-                                <th>{{ __('Semester Label / Title') }}</th>
-                                <th>{{ __('Program / Cohort') }}</th>
-                                <th>{{ __('Amount') }}</th>
-                                <th>{{ __('Due Date (BS)') }}</th>
+                                <th scope="col">{{ __('Semester Label / Title') }}</th>
+                                <th scope="col">{{ __('Program / Cohort') }}</th>
+                                <th scope="col">{{ __('Amount') }}</th>
+                                <th scope="col">{{ __('Due Date (BS)') }}</th>
                             </tr>
                             </thead>
                             <tbody>

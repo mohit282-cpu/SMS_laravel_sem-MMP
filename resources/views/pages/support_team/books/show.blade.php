@@ -153,13 +153,13 @@
                             <table class="table table-striped table-hover">
                                 <thead>
                                 <tr>
-                                    <th>{{ __('Borrower') }}</th>
-                                    <th>{{ __('Role') }}</th>
-                                    <th>{{ __('Issue Date (BS)') }}</th>
-                                    <th>{{ __('Due Date (BS)') }}</th>
-                                    <th>{{ __('Status') }}</th>
+                                    <th scope="col">{{ __('Borrower') }}</th>
+                                    <th scope="col">{{ __('Role') }}</th>
+                                    <th scope="col">{{ __('Issue Date (BS)') }}</th>
+                                    <th scope="col">{{ __('Due Date (BS)') }}</th>
+                                    <th scope="col">{{ __('Status') }}</th>
                                     @if(Qs::userIsTeamLibrary())
-                                        <th class="text-center">{{ __('Action') }}</th>
+                                        <th scope="col" class="text-center">{{ __('Action') }}</th>
                                     @endif
                                 </tr>
                                 </thead>
@@ -227,11 +227,11 @@
                             <table class="table table-striped table-hover">
                                 <thead>
                                 <tr>
-                                    <th>{{ __('Borrower') }}</th>
-                                    <th>{{ __('Issued') }}</th>
-                                    <th>{{ __('Due Date') }}</th>
-                                    <th>{{ __('Returned Date') }}</th>
-                                    <th>{{ __('Status') }}</th>
+                                    <th scope="col">{{ __('Borrower') }}</th>
+                                    <th scope="col">{{ __('Issued') }}</th>
+                                    <th scope="col">{{ __('Due Date') }}</th>
+                                    <th scope="col">{{ __('Returned Date') }}</th>
+                                    <th scope="col">{{ __('Status') }}</th>
                                 </tr>
                                 </thead>
                                 <tbody>

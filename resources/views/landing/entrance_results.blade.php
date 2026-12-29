@@ -158,7 +158,7 @@
                 @csrf
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                        <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Academic Batch <span class="text-rose-600">*</span></label>
+                        <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5" for="batch_year">Academic Batch <span class="text-rose-600">*</span></label>
                         <select id="batch_year" name="batch_year" required class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-navy-800 focus:bg-white transition-all">
                             @if(empty($batches) || count($batches) == 0)
                                 <option value="2083 B.S.">2083 B.S.</option>
@@ -172,7 +172,7 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Select Examination <span class="text-rose-600">*</span></label>
+                        <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5" for="exam_name">Select Examination <span class="text-rose-600">*</span></label>
                         <select id="exam_name" name="exam_name" required class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-navy-800 focus:bg-white transition-all">
                             @if(empty($exams) || count($exams) == 0)
                                 <option value="Second Mid-Terminal Examination 2083">Second Mid-Terminal Examination 2083</option>
@@ -185,7 +185,7 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Select Grade / Class <span class="text-rose-600">*</span></label>
+                        <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5" for="class_name">Select Grade / Class <span class="text-rose-600">*</span></label>
                         <select id="class_name" name="class_name" required class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-navy-800 focus:bg-white transition-all">
                             @if(empty($classes) || count($classes) == 0)
                                 <option value="Grade: 1">Grade: 1</option>
@@ -202,12 +202,12 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Symbol Number <span class="text-rose-600">*</span></label>
+                        <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5" for="symbol_no">Symbol Number <span class="text-rose-600">*</span></label>
                         <input type="text" id="symbol_no" name="symbol_no" placeholder="e.g. 1001" required class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-navy-800 focus:bg-white transition-all">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Student Name or Roll No <span class="text-rose-600">*</span></label>
+                        <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5" for="verification_query">Student Name or Roll No <span class="text-rose-600">*</span></label>
                         <input type="text" id="verification_query" name="verification_query" placeholder="Verification: e.g. Pooja or 1" required class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-navy-800 focus:bg-white transition-all">
                     </div>
                 </div>
@@ -277,11 +277,11 @@
                 <table class="w-full text-left border-collapse border border-slate-400 text-xs sm:text-sm">
                     <thead>
                         <tr class="bg-navy-800 text-white font-bold uppercase tracking-wider text-xs">
-                            <th class="border border-slate-400 px-3 py-2.5 text-center w-12">S.N.</th>
-                            <th class="border border-slate-400 px-4 py-2.5">Subjects</th>
-                            <th class="border border-slate-400 px-3 py-2.5 text-center">Full Marks</th>
-                            <th class="border border-slate-400 px-3 py-2.5 text-center">Final Grade</th>
-                            <th class="border border-slate-400 px-3 py-2.5 text-center">Grade Point (GP)</th>
+                            <th scope="col" class="border border-slate-400 px-3 py-2.5 text-center w-12">S.N.</th>
+                            <th scope="col" class="border border-slate-400 px-4 py-2.5">Subjects</th>
+                            <th scope="col" class="border border-slate-400 px-3 py-2.5 text-center">Full Marks</th>
+                            <th scope="col" class="border border-slate-400 px-3 py-2.5 text-center">Final Grade</th>
+                            <th scope="col" class="border border-slate-400 px-3 py-2.5 text-center">Grade Point (GP)</th>
                         </tr>
                     </thead>
                     <tbody id="ms_table_body">
@@ -311,10 +311,10 @@
                     <table class="w-full text-center border-collapse border border-slate-300 text-[10px] sm:text-xs">
                         <thead>
                             <tr class="bg-slate-200 text-slate-800 font-bold">
-                                <th class="border border-slate-300 px-1.5 py-1">Interval %</th>
-                                <th class="border border-slate-300 px-1.5 py-1">Grade</th>
-                                <th class="border border-slate-300 px-1.5 py-1">Grade Point</th>
-                                <th class="border border-slate-300 px-1.5 py-1">Description</th>
+                                <th scope="col" class="border border-slate-300 px-1.5 py-1">Interval %</th>
+                                <th scope="col" class="border border-slate-300 px-1.5 py-1">Grade</th>
+                                <th scope="col" class="border border-slate-300 px-1.5 py-1">Grade Point</th>
+                                <th scope="col" class="border border-slate-300 px-1.5 py-1">Description</th>
                             </tr>
                         </thead>
                         <tbody class="text-slate-700 font-medium">

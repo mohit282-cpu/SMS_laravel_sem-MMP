@@ -1,15 +1,15 @@
 <table class="table table-bordered table-responsive text-center">
     <thead>
     <tr>
-        <th>{{ __('SN') }}</th>
-        <th>{{ __('Subject') }}</th>
-        <th>{{ __('Credit Hour') }}</th>
-        <th>{{ __('Theory') }}</th>
-        <th>{{ __('Practical') }}</th>
-        <th>{{ __('Total') }}</th>
-        <th>{{ __('Grade Point') }}</th>
-        <th>{{ __('Letter Grade') }}</th>
-        <th>{{ __('Remarks') }}</th>
+        <th scope="col">{{ __('SN') }}</th>
+        <th scope="col">{{ __('Subject') }}</th>
+        <th scope="col">{{ __('Credit Hour') }}</th>
+        <th scope="col">{{ __('Theory') }}</th>
+        <th scope="col">{{ __('Practical') }}</th>
+        <th scope="col">{{ __('Total') }}</th>
+        <th scope="col">{{ __('Grade Point') }}</th>
+        <th scope="col">{{ __('Letter Grade') }}</th>
+        <th scope="col">{{ __('Remarks') }}</th>
     </tr>
     </thead>
 

@@ -143,13 +143,13 @@
                         <table class="table table-hover table-striped datatable-button-html5-columns">
                             <thead class="thead-light">
                             <tr>
-                                <th style="width: 50px;">#</th>
-                                <th>{{ __('Subject Title') }}</th>
-                                <th>{{ __('Short Code') }}</th>
-                                <th>{{ __('Academic Class') }}</th>
-                                <th>{{ __('Subject Teacher') }}</th>
-                                <th>{{ __('Evaluation Scheme') }}</th>
-                                <th class="text-center" style="width: 120px;">{{ __('Action') }}</th>
+                                <th scope="col" style="width: 50px;">#</th>
+                                <th scope="col">{{ __('Subject Title') }}</th>
+                                <th scope="col">{{ __('Short Code') }}</th>
+                                <th scope="col">{{ __('Academic Class') }}</th>
+                                <th scope="col">{{ __('Subject Teacher') }}</th>
+                                <th scope="col">{{ __('Evaluation Scheme') }}</th>
+                                <th scope="col" class="text-center" style="width: 120px;">{{ __('Action') }}</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -304,12 +304,12 @@
                             <table class="table table-hover table-striped datatable-button-html5-columns">
                                 <thead class="thead-light">
                                 <tr>
-                                    <th style="width: 50px;">#</th>
-                                    <th>{{ __('Subject Title') }}</th>
-                                    <th>{{ __('Short Code') }}</th>
-                                    <th>{{ __('Subject Teacher') }}</th>
-                                    <th>{{ __('Evaluation Scheme') }}</th>
-                                    <th class="text-center" style="width: 120px;">{{ __('Action') }}</th>
+                                    <th scope="col" style="width: 50px;">#</th>
+                                    <th scope="col">{{ __('Subject Title') }}</th>
+                                    <th scope="col">{{ __('Short Code') }}</th>
+                                    <th scope="col">{{ __('Subject Teacher') }}</th>
+                                    <th scope="col">{{ __('Evaluation Scheme') }}</th>
+                                    <th scope="col" class="text-center" style="width: 120px;">{{ __('Action') }}</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -445,8 +445,8 @@
 
                                         <div class="row">
                                             <div class="col-md-4 form-group mb-3">
-                                                <label class="font-weight-semibold">{{ __('Department') }}</label>
-                                                <select name="department_id" class="form-control select-search">
+                                                <label class="font-weight-semibold" for="department_id">{{ __('Department') }}</label>
+                                                <select name="department_id" class="form-control select-search" id="department_id">
                                                     <option value="">{{ __('General / None') }}</option>
                                                     @foreach(($departments ?? collect()) as $dept)
                                                         <option value="{{ $dept->id }}">{{ $dept->code }} - {{ $dept->name }}</option>
@@ -454,8 +454,8 @@
                                                 </select>
                                             </div>
                                             <div class="col-md-4 form-group mb-3">
-                                                <label class="font-weight-semibold">{{ __('Course Type') }}</label>
-                                                <select name="course_type" class="form-control">
+                                                <label class="font-weight-semibold" for="course_type">{{ __('Course Type') }}</label>
+                                                <select name="course_type" class="form-control" id="course_type">
                                                     <option value="core">{{ __('Core / Compulsory') }}</option>
                                                     <option value="elective">{{ __('Elective / Optional') }}</option>
                                                     <option value="lab">{{ __('Laboratory / Practical') }}</option>
@@ -464,8 +464,8 @@
                                                 </select>
                                             </div>
                                             <div class="col-md-4 form-group mb-3">
-                                                <label class="font-weight-semibold">{{ __('Elective Group (Optional)') }}</label>
-                                                <input name="elective_group" value="{{ old('elective_group') }}" type="text" class="form-control" placeholder="{{ __('e.g. Elective I') }}">
+                                                <label class="font-weight-semibold" for="elective_group">{{ __('Elective Group (Optional)') }}</label>
+                                                <input name="elective_group" value="{{ old('elective_group') }}" type="text" class="form-control" placeholder="{{ __('e.g. Elective I') }}" id="elective_group">
                                             </div>
                                         </div>
 

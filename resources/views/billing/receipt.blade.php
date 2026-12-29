@@ -181,12 +181,12 @@
         <table class="items-table">
             <thead>
                 <tr>
-                    <th>{{ __('Date') }}</th>
-                    <th>{{ __('Fee Description') }}</th>
-                    <th>{{ __('Method') }}</th>
-                    <th>{{ __('Reference') }}</th>
-                    <th class="text-right">{{ __('Amount Paid') }}</th>
-                    <th class="text-right">{{ __('Remaining Balance') }}</th>
+                    <th scope="col">{{ __('Date') }}</th>
+                    <th scope="col">{{ __('Fee Description') }}</th>
+                    <th scope="col">{{ __('Method') }}</th>
+                    <th scope="col">{{ __('Reference') }}</th>
+                    <th scope="col" class="text-right">{{ __('Amount Paid') }}</th>
+                    <th scope="col" class="text-right">{{ __('Remaining Balance') }}</th>
                 </tr>
             </thead>
             <tbody>

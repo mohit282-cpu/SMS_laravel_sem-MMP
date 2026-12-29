@@ -81,7 +81,7 @@
                 <a href="{{ route('notices.index') }}" class="sms-nav-pill position-relative" aria-label="{{ __('Notices') }}" title="{{ __('Notices') }}">
                     <i class="icon-bell2" aria-hidden="true"></i>
                     @if($noticeCount > 0)
-                        <span class="badge badge-primary badge-pill ml-1" style="font-size: 0.68rem;">{{ $noticeCount }}</span>
+                        <span class="badge badge-primary badge-pill ml-1" style="font-size: 0.75rem;">{{ $noticeCount }}</span>
                     @endif
                 </a>
             </li>

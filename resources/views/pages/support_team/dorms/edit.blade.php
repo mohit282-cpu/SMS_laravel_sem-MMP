@@ -41,14 +41,14 @@
                         @method('PUT')
 
                         <div class="form-group mb-3">
-                            <label class="font-weight-semibold">{{ __('Dormitory Name') }}: <span class="text-danger">*</span></label>
-                            <input name="name" value="{{ $dorm->name }}" required type="text" class="form-control" placeholder="{{ __('Name of Dormitory') }}">
+                            <label class="font-weight-semibold" for="name">{{ __('Dormitory Name') }}: <span class="text-danger">*</span></label>
+                            <input id="name" name="name" value="{{ old('name', $dorm->name) }}" required type="text" class="form-control" placeholder="{{ __('Name of Dormitory') }}">
                             <span class="form-text text-muted font-size-xs">{{ __('Unique title identifying this hostel facility.') }}</span>
                         </div>
 
                         <div class="form-group mb-4">
-                            <label class="font-weight-semibold">{{ __('Description / Notes') }}:</label>
-                            <textarea name="description" rows="3" class="form-control" placeholder="{{ __('Description of Dormitory') }}">{{ $dorm->description }}</textarea>
+                            <label class="font-weight-semibold" for="description">{{ __('Description / Notes') }}:</label>
+                            <textarea name="description" rows="3" class="form-control" placeholder="{{ __('Description of Dormitory') }}" id="description">{{ old('description', $dorm->description) }}</textarea>
                             <span class="form-text text-muted font-size-xs">{{ __('Facility details, room layout, or allocation notes.') }}</span>
                         </div>
 

@@ -40,7 +40,6 @@
         border-radius: var(--radius-sm);
         border: 1px solid var(--border-subtle);
         font-size: 0.9375rem;
-        outline: none;
         background-color: #fafafa;
         transition: border-color var(--transition-fast), background-color var(--transition-fast);
         box-sizing: border-box;

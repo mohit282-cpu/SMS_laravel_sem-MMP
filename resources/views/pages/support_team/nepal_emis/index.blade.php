@@ -32,27 +32,27 @@
                     <form method="POST" action="{{ route('nepal_emis.profile.update') }}">
                         @csrf
                         <div class="row">
-                            <div class="col-md-4 form-group"><label>{{ __('College Name (EN)') }} *</label><input type="text" name="name" value="{{ old('name', $profile->name) }}" class="form-control" required></div>
-                            <div class="col-md-4 form-group"><label>{{ __('College Name (Nepali)') }}</label><input type="text" name="name_ne" value="{{ old('name_ne', $profile->name_ne) }}" class="form-control"></div>
-                            <div class="col-md-4 form-group"><label>{{ __('CTEVT / College Code') }}</label><input type="text" name="emis_code" value="{{ old('emis_code', $profile->emis_code) }}" class="form-control"></div>
+                            <div class="col-md-4 form-group"><label for="name">{{ __('College Name (EN)') }} *</label><input id="name" type="text" name="name" value="{{ old('name', $profile->name) }}" class="form-control" required></div>
+                            <div class="col-md-4 form-group"><label for="name_ne">{{ __('College Name (Nepali)') }}</label><input id="name_ne" type="text" name="name_ne" value="{{ old('name_ne', $profile->name_ne) }}" class="form-control"></div>
+                            <div class="col-md-4 form-group"><label for="emis_code">{{ __('CTEVT / College Code') }}</label><input id="emis_code" type="text" name="emis_code" value="{{ old('emis_code', $profile->emis_code) }}" class="form-control"></div>
                             <div class="col-md-3 form-group">
-                                <label>{{ __('Institution Type') }}</label>
-                                <select name="school_type" class="form-control">
+                                <label for="school_type">{{ __('Institution Type') }}</label>
+                                <select name="school_type" class="form-control" id="school_type">
                                     @foreach(['technical', 'institutional', 'community', 'other'] as $t)
                                         <option value="{{ $t }}" {{ $profile->school_type === $t ? 'selected' : '' }}>{{ ucfirst($t) }}</option>
                                     @endforeach
                                 </select>
                             </div>
                             <div class="col-md-3 form-group">
-                                <label>{{ __('Boarding Type') }}</label>
-                                <select name="boarding_type" class="form-control">
+                                <label for="boarding_type">{{ __('Boarding Type') }}</label>
+                                <select name="boarding_type" class="form-control" id="boarding_type">
                                     @foreach(['day', 'boarding', 'both'] as $b)<option value="{{ $b }}" {{ $profile->boarding_type === $b ? 'selected' : '' }}>{{ ucfirst($b) }}</option>@endforeach
                                 </select>
                             </div>
-                            <div class="col-md-3 form-group"><label>{{ __('PAN Number') }}</label><input type="text" name="pan_number" value="{{ old('pan_number', $profile->pan_number) }}" class="form-control"></div>
+                            <div class="col-md-3 form-group"><label for="pan_number">{{ __('PAN Number') }}</label><input id="pan_number" type="text" name="pan_number" value="{{ old('pan_number', $profile->pan_number) }}" class="form-control"></div>
                             <div class="col-md-3 form-group">
-                                <label>{{ __('Calendar Preference') }}</label>
-                                <select name="calendar_preference" class="form-control">
+                                <label for="calendar_preference">{{ __('Calendar Preference') }}</label>
+                                <select name="calendar_preference" class="form-control" id="calendar_preference">
                                     <option value="both" {{ $profile->calendar_preference === 'both' ? 'selected' : '' }}>Both (BS & AD)</option>
                                     <option value="bs" {{ $profile->calendar_preference === 'bs' ? 'selected' : '' }}>BS Only</option>
                                     <option value="ad" {{ $profile->calendar_preference === 'ad' ? 'selected' : '' }}>AD Only</option>
@@ -68,18 +68,18 @@
                         @csrf
                         <div class="row">
                             <div class="col-md-4 form-group"><label>{{ __('Curriculum Name') }} *</label><input type="text" name="name" class="form-control" required placeholder="CTEVT Diploma in IT 2083"></div>
-                            <div class="col-md-2 form-group"><label>{{ __('Version') }} *</label><input type="text" name="version" class="form-control" value="2083.1" required></div>
-                            <div class="col-md-3 form-group"><label>{{ __('Subject Name') }} *</label><input type="text" name="subject_name" class="form-control" required></div>
-                            <div class="col-md-3 form-group"><label>{{ __('Subject Code') }}</label><input type="text" name="subject_code" class="form-control"></div>
+                            <div class="col-md-2 form-group"><label for="version">{{ __('Version') }} *</label><input type="text" name="version" class="form-control" value="2083.1" required id="version"></div>
+                            <div class="col-md-3 form-group"><label for="subject_name">{{ __('Subject Name') }} *</label><input type="text" name="subject_name" class="form-control" required id="subject_name"></div>
+                            <div class="col-md-3 form-group"><label for="subject_code">{{ __('Subject Code') }}</label><input type="text" name="subject_code" class="form-control" id="subject_code"></div>
                             <div class="col-md-3 form-group">
-                                <label>{{ __('Subject Type') }}</label>
-                                <select name="subject_type" class="form-control"><option value="compulsory">Compulsory</option><option value="optional">Optional</option><option value="practical">Practical</option></select>
+                                <label for="subject_type">{{ __('Subject Type') }}</label>
+                                <select name="subject_type" class="form-control" id="subject_type"><option value="compulsory">Compulsory</option><option value="optional">Optional</option><option value="practical">Practical</option></select>
                             </div>
-                            <div class="col-md-2 form-group"><label>{{ __('Theory Max') }}</label><input type="number" name="theory_max" value="80" class="form-control"></div>
-                            <div class="col-md-2 form-group"><label>{{ __('Theory Pass') }}</label><input type="number" name="theory_pass" value="32" class="form-control"></div>
-                            <div class="col-md-2 form-group"><label>{{ __('Practical Max') }}</label><input type="number" name="practical_max" value="20" class="form-control"></div>
-                            <div class="col-md-2 form-group"><label>{{ __('Practical Pass') }}</label><input type="number" name="practical_pass" value="8" class="form-control"></div>
-                            <div class="col-md-1 form-group"><label>{{ __('Cr.') }}</label><input type="number" step="0.5" name="credit_hour" value="4" class="form-control"></div>
+                            <div class="col-md-2 form-group"><label for="theory_max">{{ __('Theory Max') }}</label><input type="number" name="theory_max" value="80" class="form-control" id="theory_max"></div>
+                            <div class="col-md-2 form-group"><label for="theory_pass">{{ __('Theory Pass') }}</label><input type="number" name="theory_pass" value="32" class="form-control" id="theory_pass"></div>
+                            <div class="col-md-2 form-group"><label for="practical_max">{{ __('Practical Max') }}</label><input type="number" name="practical_max" value="20" class="form-control" id="practical_max"></div>
+                            <div class="col-md-2 form-group"><label for="practical_pass">{{ __('Practical Pass') }}</label><input type="number" name="practical_pass" value="8" class="form-control" id="practical_pass"></div>
+                            <div class="col-md-1 form-group"><label for="credit_hour">{{ __('Cr.') }}</label><input type="number" step="0.5" name="credit_hour" value="4" class="form-control" id="credit_hour"></div>
                         </div>
                         <button type="submit" class="btn btn-primary btn-sm">{{ __('Add Curriculum Subject') }}</button>
                     </form>
@@ -102,16 +102,16 @@
                         <input type="hidden" name="academic_year" value="{{ $session }}">
                         <div class="row">
                             <div class="col-md-4 form-group">
-                                <label>{{ __('Student') }} *</label>
-                                <select name="student_record_id" class="form-control" data-smart-search="student_record" data-placeholder="{{ __('Search student by name or ADM no...') }}" required>
+                                <label for="student_record_id">{{ __('Student') }} *</label>
+                                <select name="student_record_id" class="form-control" data-smart-search="student_record" data-placeholder="{{ __('Search student by name or ADM no...') }}" required id="student_record_id">
                                     @foreach($students as $st)<option value="{{ $st->id }}">{{ $st->adm_no }} - {{ $st->user->name ?? '' }} ({{ $st->my_class->name ?? '' }})</option>@endforeach
                                 </select>
                             </div>
-                            <div class="col-md-3 form-group"><label>{{ __('Symbol Number') }}</label><input type="text" name="symbol_number" class="form-control"></div>
-                            <div class="col-md-3 form-group"><label>{{ __('GPA') }}</label><input type="number" step="0.01" min="0" max="4" name="gpa" class="form-control"></div>
+                            <div class="col-md-3 form-group"><label for="symbol_number">{{ __('Symbol Number') }}</label><input type="text" name="symbol_number" class="form-control" id="symbol_number"></div>
+                            <div class="col-md-3 form-group"><label for="gpa">{{ __('GPA') }}</label><input type="number" step="0.01" min="0" max="4" name="gpa" class="form-control" id="gpa"></div>
                             <div class="col-md-2 form-group">
-                                <label>{{ __('Status') }}</label>
-                                <select name="result_status" class="form-control">
+                                <label for="result_status">{{ __('Status') }}</label>
+                                <select name="result_status" class="form-control" id="result_status">
                                     @foreach(['registered','eligible','appeared','passed','ng','absent','withheld'] as $rs)<option value="{{ $rs }}">{{ strtoupper($rs) }}</option>@endforeach
                                 </select>
                             </div>
@@ -121,7 +121,7 @@
 
                     <div class="table-responsive">
                         <table class="table table-bordered">
-                            <thead><tr><th>{{ __('Student') }}</th><th>{{ __('Symbol No.') }}</th><th>{{ __('GPA') }}</th><th>{{ __('Status') }}</th></tr></thead>
+                            <thead><tr><th scope="col">{{ __('Student') }}</th><th scope="col">{{ __('Symbol No.') }}</th><th scope="col">{{ __('GPA') }}</th><th scope="col">{{ __('Status') }}</th></tr></thead>
                             <tbody>
                                 @forelse($seeCandidates as $see)
                                     <tr>

@@ -333,8 +333,7 @@ body.modal-open #pwa-install-banner {
 /* Push Notification Settings Card */
 .pwa-push-card {
     border: 1px solid #dbe6f0;
-    border-left: 4px solid var(--pwa-accent);
-    border-radius: 14px;
+    border-radius: 10px;
     overflow: hidden;
     background: #ffffff;
 }

@@ -126,22 +126,39 @@ document.addEventListener('DOMContentLoaded', () => {
     if (noticeSearchInput) noticeSearchInput.addEventListener('input', filterNotices);
     if (noticeMonthSelect) noticeMonthSelect.addEventListener('change', filterNotices);
 
-    // 5. Global Modal Handlers
+    // 5. Global Modal Handlers (with focus management, Tab trap, and Escape close)
+    let lastModalOpener = null;
+
+    function getFocusable(container) {
+        return Array.from(container.querySelectorAll(
+            'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )).filter(el => el.offsetParent !== null);
+    }
+
     window.openModal = function(title, contentHtml) {
         const backdrop = document.getElementById('modalBackdrop');
         const modal = document.getElementById('modalWindow');
         const modalBody = document.getElementById('modalBody');
 
         if (backdrop && modal && modalBody) {
+            lastModalOpener = document.activeElement;
+            modal.setAttribute('role', 'dialog');
+            modal.setAttribute('aria-modal', 'true');
+            modal.setAttribute('aria-label', title || 'Dialog');
             modalBody.innerHTML = `
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.25rem;">
                     <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--primary-navy);">${title}</h2>
-                    <button onclick="closeModal()" style="background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--text-muted); line-height: 1;">&times;</button>
+                    <button type="button" onclick="closeModal()" aria-label="Close dialog" style="background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--text-muted); line-height: 1; min-width: 44px; min-height: 44px; margin: -0.5rem -0.5rem 0 0;">&times;</button>
                 </div>
                 <div>${contentHtml}</div>
             `;
             backdrop.classList.add('active');
             modal.classList.add('active');
+
+            const focusables = getFocusable(modal);
+            if (focusables.length) {
+                focusables[0].focus();
+            }
         }
     };
 
@@ -151,6 +168,35 @@ document.addEventListener('DOMContentLoaded', () => {
         if (backdrop && modal) {
             backdrop.classList.remove('active');
             modal.classList.remove('active');
+            if (lastModalOpener && typeof lastModalOpener.focus === 'function') {
+                lastModalOpener.focus();
+                lastModalOpener = null;
+            }
         }
     };
+
+    document.addEventListener('keydown', function(e) {
+        const modal = document.getElementById('modalWindow');
+        if (!modal || !modal.classList.contains('active')) return;
+
+        if (e.key === 'Escape') {
+            e.preventDefault();
+            window.closeModal();
+            return;
+        }
+
+        if (e.key === 'Tab') {
+            const focusables = getFocusable(modal);
+            if (!focusables.length) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        }
+    });
 });

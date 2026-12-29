@@ -25,11 +25,11 @@
                 <div class="card-body">
                     <form method="POST" action="{{ route('communications.broadcast') }}">
                         @csrf
-                        <div class="form-group"><label>{{ __('Channel') }}</label><select name="channel" class="form-control"><option value="in_app">In-App Notification</option><option value="web_push">Web Push Notification</option><option value="sms_queued">Smart SMS (Queue Log)</option><option value="email_queued">Email (Queue Log)</option></select></div>
-                        <div class="form-group"><label>{{ __('Target Group') }}</label><select name="target_role" class="form-control"><option value="all">All Users</option><option value="parent">Parents</option><option value="student">Students</option><option value="teacher">Teachers</option></select></div>
-                        <div class="form-group"><label>{{ __('Category') }}</label><input type="text" name="category" class="form-control" value="general" required></div>
-                        <div class="form-group"><label>{{ __('Title') }} *</label><input type="text" name="title" class="form-control" required></div>
-                        <div class="form-group"><label>{{ __('Message') }} *</label><textarea name="message" rows="3" class="form-control" required></textarea></div>
+                        <div class="form-group"><label for="channel">{{ __('Channel') }}</label><select name="channel" class="form-control" id="channel"><option value="in_app">In-App Notification</option><option value="web_push">Web Push Notification</option><option value="sms_queued">Smart SMS (Queue Log)</option><option value="email_queued">Email (Queue Log)</option></select></div>
+                        <div class="form-group"><label for="target_role">{{ __('Target Group') }}</label><select name="target_role" class="form-control" id="target_role"><option value="all">All Users</option><option value="parent">Parents</option><option value="student">Students</option><option value="teacher">Teachers</option></select></div>
+                        <div class="form-group"><label for="category">{{ __('Category') }}</label><input type="text" name="category" class="form-control" value="general" required id="category"></div>
+                        <div class="form-group"><label for="title">{{ __('Title') }} *</label><input type="text" name="title" class="form-control" required id="title"></div>
+                        <div class="form-group"><label for="message">{{ __('Message') }} *</label><textarea name="message" rows="3" class="form-control" required id="message"></textarea></div>
                         <button type="submit" class="btn btn-primary btn-block">{{ __('Dispatch Broadcast') }}</button>
                     </form>
                 </div>
@@ -42,7 +42,7 @@
                 <div class="card-body">
                     <div class="table-responsive">
                         <table class="table table-bordered">
-                            <thead><tr><th>{{ __('Channel') }}</th><th>{{ __('Target') }}</th><th>{{ __('Title & Message') }}</th><th>{{ __('Status') }}</th></tr></thead>
+                            <thead><tr><th scope="col">{{ __('Channel') }}</th><th scope="col">{{ __('Target') }}</th><th scope="col">{{ __('Title & Message') }}</th><th scope="col">{{ __('Status') }}</th></tr></thead>
                             <tbody>
                                 @forelse($logs as $lg)
                                     <tr>

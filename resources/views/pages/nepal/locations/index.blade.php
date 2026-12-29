@@ -184,7 +184,7 @@
                             </div>
                             <div class="col-md-2 mb-2">
                                 <label for="filter_q" class="font-weight-semibold font-size-xs text-uppercase text-muted">{{ __('Search (EN / नेपाली)') }}</label>
-                                <input type="text" name="q" id="filter_q" value="{{ $q }}" class="form-control form-control-sm" placeholder="{{ __('Name or code...') }}">
+                                <input type="text" name="q" id="filter_q" value="{{ old('q', $q) }}" class="form-control form-control-sm" placeholder="{{ __('Name or code...') }}">
                             </div>
                             <div class="col-md-2 mb-2 d-flex">
                                 <button type="submit" class="btn btn-primary btn-sm btn-block shadow-sm mr-1">
@@ -201,17 +201,17 @@
                         <table class="table table-hover table-striped">
                             <thead class="bg-light">
                                 <tr>
-                                    <th style="width: 50px;">#</th>
-                                    <th>{{ __('Code') }}</th>
-                                    <th>{{ __('Local Government (EN & NE)') }}</th>
-                                    <th>{{ __('Type') }}</th>
-                                    <th>{{ __('Wards') }}</th>
-                                    <th>{{ __('District') }}</th>
-                                    <th>{{ __('Province') }}</th>
-                                    <th>{{ __('Source & Verified') }}</th>
-                                    <th>{{ __('Status') }}</th>
+                                    <th scope="col" style="width: 50px;">#</th>
+                                    <th scope="col">{{ __('Code') }}</th>
+                                    <th scope="col">{{ __('Local Government (EN & NE)') }}</th>
+                                    <th scope="col">{{ __('Type') }}</th>
+                                    <th scope="col">{{ __('Wards') }}</th>
+                                    <th scope="col">{{ __('District') }}</th>
+                                    <th scope="col">{{ __('Province') }}</th>
+                                    <th scope="col">{{ __('Source & Verified') }}</th>
+                                    <th scope="col">{{ __('Status') }}</th>
                                     @if(Qs::userIsSuperAdmin())
-                                        <th class="text-center" style="width: 140px;">{{ __('Action') }}</th>
+                                        <th scope="col" class="text-center" style="width: 140px;">{{ __('Action') }}</th>
                                     @endif
                                 </tr>
                             </thead>
@@ -311,14 +311,14 @@
                         <table class="table table-hover table-striped datatable-button-html5-columns">
                             <thead class="bg-light">
                                 <tr>
-                                    <th style="width: 50px;">#</th>
-                                    <th>{{ __('District (जिल्ला)') }}</th>
-                                    <th>{{ __('Code') }}</th>
-                                    <th>{{ __('Province') }}</th>
-                                    <th>{{ __('Local Levels') }}</th>
-                                    <th>{{ __('Status') }}</th>
+                                    <th scope="col" style="width: 50px;">#</th>
+                                    <th scope="col">{{ __('District (जिल्ला)') }}</th>
+                                    <th scope="col">{{ __('Code') }}</th>
+                                    <th scope="col">{{ __('Province') }}</th>
+                                    <th scope="col">{{ __('Local Levels') }}</th>
+                                    <th scope="col">{{ __('Status') }}</th>
                                     @if(Qs::userIsSuperAdmin())
-                                        <th class="text-center" style="width: 140px;">{{ __('Action') }}</th>
+                                        <th scope="col" class="text-center" style="width: 140px;">{{ __('Action') }}</th>
                                     @endif
                                 </tr>
                             </thead>
@@ -381,13 +381,13 @@
                         <table class="table table-hover table-striped">
                             <thead class="bg-light">
                                 <tr>
-                                    <th style="width: 50px;">#</th>
-                                    <th>{{ __('Province (प्रदेश)') }}</th>
-                                    <th>{{ __('Code') }}</th>
-                                    <th>{{ __('Districts Count') }}</th>
-                                    <th>{{ __('Status') }}</th>
+                                    <th scope="col" style="width: 50px;">#</th>
+                                    <th scope="col">{{ __('Province (प्रदेश)') }}</th>
+                                    <th scope="col">{{ __('Code') }}</th>
+                                    <th scope="col">{{ __('Districts Count') }}</th>
+                                    <th scope="col">{{ __('Status') }}</th>
                                     @if(Qs::userIsSuperAdmin())
-                                        <th class="text-center" style="width: 140px;">{{ __('Action') }}</th>
+                                        <th scope="col" class="text-center" style="width: 140px;">{{ __('Action') }}</th>
                                     @endif
                                 </tr>
                             </thead>
@@ -530,19 +530,19 @@
                         </div>
                         <div class="modal-body p-4">
                             <div class="form-group">
-                                <label class="font-weight-semibold text-dark">{{ __('Name (English)') }} <span class="text-danger">*</span></label>
+                                <label class="font-weight-semibold text-dark" for="modal_loc_name">{{ __('Name (English)') }} <span class="text-danger">*</span></label>
                                 <input type="text" name="name" id="modal_loc_name" required class="form-control">
                             </div>
                             <div class="form-group">
-                                <label class="font-weight-semibold text-dark">{{ __('Name (नेपाली)') }} <span class="text-danger">*</span></label>
+                                <label class="font-weight-semibold text-dark" for="modal_loc_name_ne">{{ __('Name (नेपाली)') }} <span class="text-danger">*</span></label>
                                 <input type="text" name="name_ne" id="modal_loc_name_ne" required class="form-control">
                             </div>
                             <div class="form-group">
-                                <label class="font-weight-semibold text-dark">{{ __('Official Code') }}</label>
+                                <label class="font-weight-semibold text-dark" for="modal_loc_code">{{ __('Official Code') }}</label>
                                 <input type="text" name="code" id="modal_loc_code" class="form-control">
                             </div>
                             <div class="form-group" id="modal_wards_container" style="display: none;">
-                                <label class="font-weight-semibold text-dark">{{ __('Total Wards') }}</label>
+                                <label class="font-weight-semibold text-dark" for="modal_loc_total_wards">{{ __('Total Wards') }}</label>
                                 <input type="number" name="total_wards" id="modal_loc_total_wards" min="1" max="50" class="form-control">
                             </div>
                         </div>

@@ -67,8 +67,8 @@
         <div class="card-body">
             <form method="GET" action="{{ route('backlogs.index') }}" class="row align-items-end">
                 <div class="col-md-4">
-                    <label class="font-weight-semibold">{{ __('Program') }}</label>
-                    <select name="program_id" class="form-control select-search">
+                    <label class="font-weight-semibold" for="program_id">{{ __('Program') }}</label>
+                    <select name="program_id" class="form-control select-search" id="program_id">
                         <option value="">{{ __('All Programs') }}</option>
                         @foreach($programs as $prog)
                             <option value="{{ $prog->id }}" {{ (string)$filters['programId'] === (string)$prog->id ? 'selected' : '' }}>{{ $prog->code }} - {{ $prog->name }}</option>
@@ -76,8 +76,8 @@
                     </select>
                 </div>
                 <div class="col-md-4">
-                    <label class="font-weight-semibold">{{ __('Semester') }}</label>
-                    <select name="my_class_id" class="form-control select-search">
+                    <label class="font-weight-semibold" for="my_class_id">{{ __('Semester') }}</label>
+                    <select name="my_class_id" class="form-control select-search" id="my_class_id">
                         <option value="">{{ __('All Semesters') }}</option>
                         @foreach($semesters as $sem)
                             <option value="{{ $sem->id }}" {{ (string)$filters['classId'] === (string)$sem->id ? 'selected' : '' }}>{{ $sem->name }}</option>
@@ -85,8 +85,8 @@
                     </select>
                 </div>
                 <div class="col-md-2">
-                    <label class="font-weight-semibold">{{ __('Status') }}</label>
-                    <select name="status" class="form-control">
+                    <label class="font-weight-semibold" for="status">{{ __('Status') }}</label>
+                    <select name="status" class="form-control" id="status">
                         <option value="all">{{ __('All') }}</option>
                         <option value="pending" {{ $filters['status'] === 'pending' ? 'selected' : '' }}>{{ __('Pending') }}</option>
                         <option value="registered" {{ $filters['status'] === 'registered' ? 'selected' : '' }}>{{ __('Registered') }}</option>
@@ -109,14 +109,14 @@
                 <table class="table table-hover datatable-button-html5-columns">
                     <thead>
                     <tr>
-                        <th>{{ __('Student') }}</th>
-                        <th>{{ __('Semester') }}</th>
-                        <th>{{ __('Course') }}</th>
-                        <th>{{ __('Orig. Session') }}</th>
-                        <th>{{ __('Attempts') }}</th>
-                        <th>{{ __('Latest Score / Grade') }}</th>
-                        <th>{{ __('Status') }}</th>
-                        <th class="text-right">{{ __('Actions') }}</th>
+                        <th scope="col">{{ __('Student') }}</th>
+                        <th scope="col">{{ __('Semester') }}</th>
+                        <th scope="col">{{ __('Course') }}</th>
+                        <th scope="col">{{ __('Orig. Session') }}</th>
+                        <th scope="col">{{ __('Attempts') }}</th>
+                        <th scope="col">{{ __('Latest Score / Grade') }}</th>
+                        <th scope="col">{{ __('Status') }}</th>
+                        <th scope="col" class="text-right">{{ __('Actions') }}</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -181,8 +181,8 @@
                                             <strong>{{ optional($bl->student)->name }}</strong> &mdash; {{ optional($bl->subject)->name }}
                                         </p>
                                         <div class="form-group">
-                                            <label class="font-weight-semibold">{{ __('Select Backlog / Final Exam') }}</label>
-                                            <select name="exam_id" class="form-control" required>
+                                            <label class="font-weight-semibold" for="exam_id">{{ __('Select Backlog / Final Exam') }}</label>
+                                            <select name="exam_id" class="form-control" required id="exam_id">
                                                 @foreach($back_exams as $ex)
                                                     <option value="{{ $ex->id }}">{{ $ex->name }} ({{ $ex->year }} &bull; {{ ucwords(str_replace('_', ' ', $ex->exam_type)) }})</option>
                                                 @endforeach
@@ -224,16 +224,16 @@
                                             @if($sch['has_theory'])
                                                 <div class="col-md-6">
                                                     <div class="form-group">
-                                                        <label class="font-weight-semibold">{{ __('Theory Marks') }} (Max: {{ $sch['theory_max'] }})</label>
-                                                        <input type="number" step="0.01" min="0" max="{{ $sch['theory_max'] }}" name="theory_mark" class="form-control">
+                                                        <label class="font-weight-semibold" for="theory_mark">{{ __('Theory Marks') }} (Max: {{ $sch['theory_max'] }})</label>
+                                                        <input type="number" step="0.01" min="0" max="{{ $sch['theory_max'] }}" name="theory_mark" class="form-control" id="theory_mark">
                                                     </div>
                                                 </div>
                                             @endif
                                             @if($sch['has_practical'])
                                                 <div class="col-md-6">
                                                     <div class="form-group">
-                                                        <label class="font-weight-semibold">{{ __('Practical Marks') }} (Max: {{ $sch['practical_max'] }})</label>
-                                                        <input type="number" step="0.01" min="0" max="{{ $sch['practical_max'] }}" name="practical_mark" class="form-control">
+                                                        <label class="font-weight-semibold" for="practical_mark">{{ __('Practical Marks') }} (Max: {{ $sch['practical_max'] }})</label>
+                                                        <input type="number" step="0.01" min="0" max="{{ $sch['practical_max'] }}" name="practical_mark" class="form-control" id="practical_mark">
                                                     </div>
                                                 </div>
                                             @endif

@@ -56,14 +56,14 @@
                     <table class="table table-striped table-hover">
                         <thead>
                             <tr class="bg-light text-dark font-weight-bold">
-                                <th>#</th>
-                                <th>{{ __('Applicant Name') }}</th>
-                                <th>{{ __('Contact Phone') }}</th>
-                                <th>{{ __('Email') }}</th>
-                                <th>{{ __('Seeking Level') }}</th>
-                                <th>{{ __('Status') }}</th>
-                                <th>{{ __('Received Date') }}</th>
-                                <th class="text-center">{{ __('Action') }}</th>
+                                <th scope="col">#</th>
+                                <th scope="col">{{ __('Applicant Name') }}</th>
+                                <th scope="col">{{ __('Contact Phone') }}</th>
+                                <th scope="col">{{ __('Email') }}</th>
+                                <th scope="col">{{ __('Seeking Level') }}</th>
+                                <th scope="col">{{ __('Status') }}</th>
+                                <th scope="col">{{ __('Received Date') }}</th>
+                                <th scope="col" class="text-center">{{ __('Action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -167,7 +167,7 @@
                     <form id="modal_status_form" method="post" action="">
                         @csrf
                         <div class="form-group">
-                            <label class="font-weight-bold">{{ __('Update Status') }}:</label>
+                            <label class="font-weight-bold" for="modal_status_select">{{ __('Update Status') }}:</label>
                             <select name="status" id="modal_status_select" class="form-control">
                                 <option value="pending">{{ __('Pending Review') }}</option>
                                 <option value="contacted">{{ __('Contacted / Follow-up Sent') }}</option>
@@ -177,7 +177,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label class="font-weight-bold">{{ __('Internal Counselor Notes') }}:</label>
+                            <label class="font-weight-bold" for="modal_notes">{{ __('Internal Counselor Notes') }}:</label>
                             <textarea name="admin_notes" id="modal_notes" rows="2" class="form-control" placeholder="Add confidential notes about phone call or entrance interview..."></textarea>
                         </div>
 

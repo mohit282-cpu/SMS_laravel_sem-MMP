@@ -220,13 +220,13 @@
             <table class="routine-table">
                 <thead>
                 <tr>
-                    <th style="width: 42px; text-align: center;">S.N.</th>
-                    <th style="width: 150px;">{{ __('Exam Date (BS / AD)') }}</th>
-                    <th style="width: 95px;">{{ __('Day') }}</th>
-                    <th>{{ __('Subject') }}</th>
-                    <th style="width: 150px;">{{ __('Time') }}</th>
-                    <th style="width: 105px;">{{ __('Room / Hall') }}</th>
-                    <th>{{ __('Remarks') }}</th>
+                    <th scope="col" style="width: 42px; text-align: center;">S.N.</th>
+                    <th scope="col" style="width: 150px;">{{ __('Exam Date (BS / AD)') }}</th>
+                    <th scope="col" style="width: 95px;">{{ __('Day') }}</th>
+                    <th scope="col">{{ __('Subject') }}</th>
+                    <th scope="col" style="width: 150px;">{{ __('Time') }}</th>
+                    <th scope="col" style="width: 105px;">{{ __('Room / Hall') }}</th>
+                    <th scope="col">{{ __('Remarks') }}</th>
                 </tr>
                 </thead>
                 <tbody>

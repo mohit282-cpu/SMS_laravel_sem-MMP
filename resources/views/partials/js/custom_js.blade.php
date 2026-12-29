@@ -372,6 +372,7 @@
     }
 
     function submitForm(form, formType){
+        clearAjaxFieldErrors(form);
         var btn = form.find('button[type=submit]');
         disableBtn(btn);
         var ajaxOptions = {
@@ -412,47 +413,247 @@
         req.fail(function(e){
             if (e.status == 422){
                 if (e.responseJSON && e.responseJSON.errors) {
-                    displayAjaxErr(e.responseJSON.errors);
+                    displayAjaxErr(e.responseJSON.errors, form);
                 } else if (e.responseJSON && e.responseJSON.msg) {
-                    displayAjaxErr([e.responseJSON.msg]);
+                    displayAjaxErr([e.responseJSON.msg], form);
                 }
             } else if (e.status == 403){
                 var msg403 = (e.responseJSON && e.responseJSON.msg) ? e.responseJSON.msg : 'You are not authorized to perform this action.';
-                displayAjaxErr([msg403]);
+                displayAjaxErr([msg403], form);
             } else if (e.status == 419){
-                displayAjaxErr(['Session expired (CSRF mismatch). Please refresh the page and try again.']);
+                displayAjaxErr(['Session expired (CSRF mismatch). Please refresh the page and try again.'], form);
             } else if (e.status == 500){
-                displayAjaxErr([e.status + ' ' + e.statusText + ' Please Check for Duplicate entry or Contact School Administrator/IT Personnel']);
+                displayAjaxErr([e.status + ' ' + e.statusText + ' Please Check for Duplicate entry or Contact School Administrator/IT Personnel'], form);
             } else if (e.status == 404){
-                displayAjaxErr([e.status + ' ' + e.statusText + ' - Requested Resource or Record Not Found']);
+                displayAjaxErr([e.status + ' ' + e.statusText + ' - Requested Resource or Record Not Found'], form);
             } else {
                 var fallbackMsg = (e.responseJSON && (e.responseJSON.message || e.responseJSON.msg))
                     ? (e.responseJSON.message || e.responseJSON.msg)
                     : ('Request failed (' + (e.status || 'Network Error') + '). Please check your inputs and try again.');
-                displayAjaxErr([fallbackMsg]);
+                displayAjaxErr([fallbackMsg], form);
             }
             enableBtn(btn);
             return e.status;
         });
     }
 
+    /* =======================================================================
+       Submit button loading state
+       The button's original markup is captured once and restored on completion,
+       so a failed submit never leaves the button reading "Submit Form".
+       ======================================================================= */
     function disableBtn(btn){
-        var btnText = btn.data('text') ? btn.data('text') : 'Submitting';
-        btn.prop('disabled', true).html('<i class="icon-spinner mr-2 spinner"></i>' + btnText);
+        if (!btn || !btn.length) return;
+        if (btn.data('sms-btn-original-html') === undefined) {
+            btn.data('sms-btn-original-html', btn.html());
+        }
+        var original = btn.data('sms-btn-original-html') || '';
+        var derivedLabel = String(original).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+        var btnText = btn.data('text') ? btn.data('text') : (derivedLabel || 'Please wait');
+        btn.prop('disabled', true)
+           .attr('aria-busy', 'true')
+           .html('<i class="icon-spinner mr-2 spinner" aria-hidden="true"></i>' + $('<div>').text(btnText).html());
     }
 
     function enableBtn(btn){
-        var btnText = btn.data('text') ? btn.data('text') : 'Submit Form';
-        btn.prop('disabled', false).html(btnText + '<i class="icon-paperplane ml-2"></i>');
+        if (!btn || !btn.length) return;
+        var original = btn.data('sms-btn-original-html');
+        btn.prop('disabled', false).removeAttr('aria-busy');
+        if (original !== undefined && original !== null && original !== '') {
+            btn.html(original);
+        }
+        btn.removeData('sms-btn-original-html');
     }
 
-    function displayAjaxErr(errors){
-        $('#ajax-alert').show().html(' <div class="alert alert-danger border-0 alert-dismissible" id="ajax-msg"><button type="button" class="close" data-dismiss="alert"><span>&times;</span></button></div>');
-        $.each(errors, function(k, v){
-            $('#ajax-msg').append('<span><i class="icon-arrow-right5"></i> '+ v +'</span><br/>');
+    /* =======================================================================
+       Inline field validation feedback
+       Server-side (422) errors are keyed by field name; map them back onto the
+       control so the message sits next to the input instead of only in a list
+       at the top of the page.
+       ======================================================================= */
+    function clearAjaxFieldErrors(form){
+        var $scope = (form && form.length) ? form : $(document);
+        $scope.find('.is-invalid').each(function(){
+            var $el = $(this);
+            $el.removeClass('is-invalid').removeAttr('aria-invalid');
+            var original = $el.data('sms-describedby');
+            if (original === undefined || original === null || original === '') {
+                $el.removeAttr('aria-describedby');
+            } else {
+                $el.attr('aria-describedby', original);
+            }
+            $el.removeData('sms-describedby');
         });
-        scrollTo('body');
+        $scope.find('.sms-field-error').remove();
+        $('#ajax-alert').hide().empty();
     }
+
+    function resolveErrorField(form, key){
+        if (!form || !form.length || key === undefined || key === null) return $();
+        var name = String(key);
+        // Keys beginning with '~' are synthetic (no matching control) and are
+        // summary-only; an empty key would make [name^=""] match every control.
+        if (!name || name.charAt(0) === '~') return $();
+        name = name.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+        var $el = form.find('[name="' + name + '"]');
+        if (!$el.length) $el = form.find('[name="' + name + '[]"]');
+        if (!$el.length) $el = form.find('[name^="' + name + '["]');
+        if (!$el.length) return $();
+        return $el.first();
+    }
+
+    function markFieldInvalid($field, message, suffix){
+        if (!$field.length) return null;
+        if (!$field.hasClass('is-invalid')) {
+            $field.data('sms-describedby', $field.attr('aria-describedby') || '');
+            $field.addClass('is-invalid').attr('aria-invalid', 'true');
+        }
+
+        // Anchor after the visible control: select2 hides the original <select>
+        // behind a container, and input-groups need the message outside the group.
+        var $anchor = $field;
+        var $group = $field.closest('.input-group');
+        if ($group.length) {
+            $anchor = $group;
+        } else {
+            var $s2 = $field.next('.select2-container');
+            if ($s2.length) $anchor = $s2;
+        }
+
+        var id = $field.attr('id');
+        if (!id) {
+            id = 'sms-field-' + Math.random().toString(36).slice(2, 9);
+            $field.attr('id', id);
+        }
+        var errId = id + '-error-' + suffix;
+        var $feedback = $('<div class="invalid-feedback sms-field-error" data-sms-generated="1" role="alert"></div>')
+            .attr('id', errId)
+            .text(message);
+
+        $anchor.after($feedback);
+
+        var describedBy = ($field.attr('aria-describedby') || '').split(/\s+/).filter(Boolean);
+        if (describedBy.indexOf(errId) === -1) describedBy.push(errId);
+        $field.attr('aria-describedby', describedBy.join(' '));
+
+        return { id: id, errId: errId };
+    }
+
+    // Reveal whichever tab / collapsible pane hides the field, then focus it.
+    function revealAndFocusField($field, done){
+        var $pane = $field.closest('.tab-pane, .collapse, [role="tabpanel"]').first();
+        var needsReveal = $pane.length && !$pane.is(':visible');
+        var paneId = needsReveal ? $pane.attr('id') : '';
+
+        if (paneId) {
+            var $trigger = $('.nav a[href="#' + paneId + '"], .nav [data-target="#' + paneId + '"]').first();
+            if ($trigger.length && typeof $trigger.tab === 'function') {
+                $trigger.tab('show');
+            }
+        }
+
+        setTimeout(function(){
+            var top = $field.offset().top - 100;
+            if (window.jQuery) {
+                window.jQuery('html, body').animate({ scrollTop: Math.max(top, 0) }, 250);
+            } else {
+                window.scrollTo(0, Math.max(top, 0));
+            }
+            // select2 visually hides the original <select>; focus the rendered
+            // combobox instead so assistive tech and keyboard users land on it.
+            var $target = $field;
+            var $s2 = $field.next('.select2-container');
+            if ($s2.length) {
+                var $selection = $s2.find('.select2-selection').first();
+                if ($selection.length) $target = $selection;
+            }
+            try { $target.trigger('focus'); } catch (err) {}
+            if (typeof done === 'function') done();
+        }, paneId ? 320 : 60);
+    }
+
+    function displayAjaxErr(errors, form){
+        var $form = (form && form.length) ? form : $();
+        clearAjaxFieldErrors($form);
+
+        var summary = [];
+        var firstFieldId = '';
+
+        $.each(errors, function(k, v){
+            var message = (typeof v === 'string') ? v : String(v);
+            var $field = $form.length ? resolveErrorField($form, k) : $();
+            var ids = $field.length ? markFieldInvalid($field, message, summary.length) : null;
+
+            if (ids && !firstFieldId) firstFieldId = ids.id;
+            summary.push({ label: message, target: ids ? '#' + ids.id : '' });
+        });
+
+        var listHtml = '';
+        $.each(summary, function(i, item){
+            listHtml += item.target
+                ? '<li><a href="' + item.target + '" class="text-danger font-weight-medium sms-error-link">' + $('<div>').text(item.label).html() + '</a></li>'
+                : '<li>' + $('<div>').text(item.label).html() + '</li>';
+        });
+
+        var title = summary.length > 1
+            ? 'Please fix the following ' + summary.length + ' issues:'
+            : 'Please fix the following issue:';
+
+        $('#ajax-alert').show().html(
+            '<div class="alert alert-danger border-0 alert-dismissible shadow-sm fade show mb-0" tabindex="-1" role="group" aria-labelledby="ajax-errors-title">' +
+                '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>' +
+                '<div class="font-weight-bold mb-1" id="ajax-errors-title">' +
+                    '<i class="icon-warning2 mr-1" aria-hidden="true"></i>' + title +
+                '</div>' +
+                '<ul class="mb-0 pl-3">' + listHtml + '</ul>' +
+            '</div>'
+        );
+
+        var $summaryBox = $('#ajax-alert .alert');
+
+        // Links inside the summary jump straight to the offending control.
+        $('#ajax-alert .sms-error-link').on('click', function(e){
+            e.preventDefault();
+            var $target = $($(this).attr('href'));
+            if ($target.length) revealAndFocusField($target);
+        });
+
+        var $firstField = firstFieldId ? $('#' + firstFieldId) : $();
+        if ($firstField.length) {
+            revealAndFocusField($firstField, function(){
+                $summaryBox.attr('tabindex', '-1');
+            });
+        } else {
+            try { $summaryBox.trigger('focus'); } catch (err) {}
+        }
+    }
+
+    // Clear a field's error as soon as the user starts correcting it.
+    $(document).on('input change', '.is-invalid', function(){
+        var $el = $(this);
+        $el.removeClass('is-invalid').removeAttr('aria-invalid');
+        var original = $el.data('sms-describedby');
+        if (original === undefined || original === null || original === '') {
+            $el.removeAttr('aria-describedby');
+        } else {
+            $el.attr('aria-describedby', original);
+        }
+        $el.removeData('sms-describedby');
+        var id = $el.attr('id');
+        if (id) {
+            $('[id^="' + id + '-error-"]').remove();
+            // Keep the summary honest: drop the bullet once the field is fixed.
+            var $link = $('#ajax-alert .sms-error-link[href="#' + id + '"]');
+            if ($link.length) {
+                $link.closest('li').remove();
+                if ($('#ajax-alert ul li').length === 0) {
+                    $('#ajax-alert').hide().empty();
+                }
+            }
+        } else {
+            $el.siblings('.sms-field-error[data-sms-generated="1"]').remove();
+        }
+    });
 
     function scrollTo(el){
         $('html, body').animate({

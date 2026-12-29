@@ -146,15 +146,15 @@
                         <table class="table table-hover table-striped datatable-button-html5-columns">
                             <thead class="bg-light">
                             <tr>
-                                <th style="width: 50px;">#</th>
-                                <th>{{ __('Book Title') }}</th>
-                                <th>{{ __('Borrower') }}</th>
-                                <th>{{ __('Role') }}</th>
-                                <th>{{ __('Issue Date (BS)') }}</th>
-                                <th>{{ __('Due Date (BS)') }}</th>
-                                <th>{{ __('Days Left / Overdue') }}</th>
-                                <th>{{ __('Issued By') }}</th>
-                                <th class="text-center" style="width: 120px;">{{ __('Action') }}</th>
+                                <th scope="col" style="width: 50px;">#</th>
+                                <th scope="col">{{ __('Book Title') }}</th>
+                                <th scope="col">{{ __('Borrower') }}</th>
+                                <th scope="col">{{ __('Role') }}</th>
+                                <th scope="col">{{ __('Issue Date (BS)') }}</th>
+                                <th scope="col">{{ __('Due Date (BS)') }}</th>
+                                <th scope="col">{{ __('Days Left / Overdue') }}</th>
+                                <th scope="col">{{ __('Issued By') }}</th>
+                                <th scope="col" class="text-center" style="width: 120px;">{{ __('Action') }}</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -233,14 +233,14 @@
                         <table class="table table-hover table-striped datatable-button-html5-columns">
                             <thead class="bg-light">
                             <tr>
-                                <th style="width: 50px;">#</th>
-                                <th>{{ __('Book Title') }}</th>
-                                <th>{{ __('Borrower') }}</th>
-                                <th>{{ __('Role') }}</th>
-                                <th>{{ __('Due Date (BS)') }}</th>
-                                <th>{{ __('Due Date (AD)') }}</th>
-                                <th>{{ __('Days Overdue') }}</th>
-                                <th class="text-center" style="width: 130px;">{{ __('Action') }}</th>
+                                <th scope="col" style="width: 50px;">#</th>
+                                <th scope="col">{{ __('Book Title') }}</th>
+                                <th scope="col">{{ __('Borrower') }}</th>
+                                <th scope="col">{{ __('Role') }}</th>
+                                <th scope="col">{{ __('Due Date (BS)') }}</th>
+                                <th scope="col">{{ __('Due Date (AD)') }}</th>
+                                <th scope="col">{{ __('Days Overdue') }}</th>
+                                <th scope="col" class="text-center" style="width: 130px;">{{ __('Action') }}</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -294,14 +294,14 @@
                         <table class="table table-hover table-striped datatable-button-html5-columns">
                             <thead class="bg-light">
                             <tr>
-                                <th style="width: 50px;">#</th>
-                                <th>{{ __('Book Title') }}</th>
-                                <th>{{ __('Borrower') }}</th>
-                                <th>{{ __('Issue Date (BS)') }}</th>
-                                <th>{{ __('Returned Date (BS)') }}</th>
-                                <th>{{ __('Received By') }}</th>
-                                <th>{{ __('Fine Assessed') }}</th>
-                                <th>{{ __('Status') }}</th>
+                                <th scope="col" style="width: 50px;">#</th>
+                                <th scope="col">{{ __('Book Title') }}</th>
+                                <th scope="col">{{ __('Borrower') }}</th>
+                                <th scope="col">{{ __('Issue Date (BS)') }}</th>
+                                <th scope="col">{{ __('Returned Date (BS)') }}</th>
+                                <th scope="col">{{ __('Received By') }}</th>
+                                <th scope="col">{{ __('Fine Assessed') }}</th>
+                                <th scope="col">{{ __('Status') }}</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -359,8 +359,8 @@
                         <div class="modal-body p-4">
                             <div class="row">
                                 <div class="col-md-6 mb-3">
-                                    <label class="font-weight-semibold text-dark">{{ __('Select Book') }} <span class="text-danger">*</span></label>
-                                    <select class="form-control" name="book_id" data-smart-search="book" data-placeholder="{{ __('Search book by title, author, ISBN, or rack...') }}" required>
+                                    <label class="font-weight-semibold text-dark" for="book_id">{{ __('Select Book') }} <span class="text-danger">*</span></label>
+                                    <select class="form-control" name="book_id" data-smart-search="book" data-placeholder="{{ __('Search book by title, author, ISBN, or rack...') }}" required id="book_id">
                                         <option value="">{{ __('Choose a Book...') }}</option>
                                         @foreach($books as $b)
                                             @if(request('book_id') == $b->id)
@@ -373,8 +373,8 @@
                                 </div>
 
                                 <div class="col-md-6 mb-3">
-                                    <label class="font-weight-semibold text-dark">{{ __('Select Borrower') }} <span class="text-danger">*</span></label>
-                                    <select class="form-control" name="user_id" data-smart-search="member" data-placeholder="{{ __('Search student or staff by name, admission no, or email...') }}" required>
+                                    <label class="font-weight-semibold text-dark" for="user_id">{{ __('Select Borrower') }} <span class="text-danger">*</span></label>
+                                    <select class="form-control" name="user_id" data-smart-search="member" data-placeholder="{{ __('Search student or staff by name, admission no, or email...') }}" required id="user_id">
                                         <option value="">{{ __('Choose Student or Staff...') }}</option>
                                     </select>
                                 </div>
@@ -382,21 +382,21 @@
 
                             <div class="row">
                                 <div class="col-md-6 mb-3">
-                                    <label class="font-weight-semibold text-dark">{{ __('Issue Date (BS - YYYY-MM-DD)') }} <span class="text-danger">*</span></label>
-                                    <input type="text" name="issue_date_bs" value="{{ $today_bs }}" class="form-control nepali-date" required placeholder="YYYY-MM-DD">
+                                    <label class="font-weight-semibold text-dark" for="issue_date_bs">{{ __('Issue Date (BS - YYYY-MM-DD)') }} <span class="text-danger">*</span></label>
+                                    <input type="text" name="issue_date_bs" value="{{ old('issue_date_bs', $today_bs) }}" class="form-control nepali-date" required placeholder="YYYY-MM-DD" id="issue_date_bs">
                                     <span class="form-text text-muted font-size-xs">{{ __('Default: Today in Bikram Sambat') }}</span>
                                 </div>
 
                                 <div class="col-md-6 mb-3">
-                                    <label class="font-weight-semibold text-dark">{{ __('Due Date (BS - YYYY-MM-DD)') }} <span class="text-danger">*</span></label>
-                                    <input type="text" name="due_date_bs" value="{{ $default_due_bs }}" class="form-control nepali-date" required placeholder="YYYY-MM-DD">
+                                    <label class="font-weight-semibold text-dark" for="due_date_bs">{{ __('Due Date (BS - YYYY-MM-DD)') }} <span class="text-danger">*</span></label>
+                                    <input type="text" name="due_date_bs" value="{{ old('due_date_bs', $default_due_bs) }}" class="form-control nepali-date" required placeholder="YYYY-MM-DD" id="due_date_bs">
                                     <span class="form-text text-muted font-size-xs">{{ __('Default loan period: 14 days') }}</span>
                                 </div>
                             </div>
 
                             <div class="form-group mb-0">
-                                <label class="font-weight-semibold text-dark">{{ __('Circulation Notes (Optional)') }}</label>
-                                <textarea name="notes" rows="2" class="form-control" placeholder="{{ __('e.g. Clean condition, issued for semester study...') }}"></textarea>
+                                <label class="font-weight-semibold text-dark" for="notes">{{ __('Circulation Notes (Optional)') }}</label>
+                                <textarea name="notes" rows="2" class="form-control" placeholder="{{ __('e.g. Clean condition, issued for semester study...') }}" id="notes"></textarea>
                             </div>
                         </div>
 
@@ -429,13 +429,13 @@
                             </div>
 
                             <div class="form-group mb-3">
-                                <label class="font-weight-semibold text-dark">{{ __('Return Date (BS - YYYY-MM-DD)') }} <span class="text-danger">*</span></label>
-                                <input type="text" name="return_date_bs" value="{{ $today_bs }}" class="form-control nepali-date" required>
+                                <label class="font-weight-semibold text-dark" for="return_date_bs">{{ __('Return Date (BS - YYYY-MM-DD)') }} <span class="text-danger">*</span></label>
+                                <input type="text" name="return_date_bs" value="{{ old('return_date_bs', $today_bs) }}" class="form-control nepali-date" required id="return_date_bs">
                             </div>
 
                             <div class="form-group mb-3" id="fine-section">
-                                <label class="font-weight-semibold text-dark">{{ __('Overdue Fine Amount (NPR / Rs.)') }}</label>
-                                <input type="number" step="0.01" min="0" name="fine_amount" value="0.00" class="form-control">
+                                <label class="font-weight-semibold text-dark" for="fine_amount">{{ __('Overdue Fine Amount (NPR / Rs.)') }}</label>
+                                <input type="number" step="0.01" min="0" name="fine_amount" value="0.00" class="form-control" id="fine_amount">
                                 <span class="form-text text-muted font-size-xs">{{ __('Optional fine if returned past due date') }}</span>
                             </div>
 

@@ -14,15 +14,15 @@
         <table class="{{ $isPrint ? 'clz-print-table' : 'table table-bordered table-sm text-center mb-0' }}" style="width:100%; border-collapse:collapse; border: 1.5px solid #222;">
             <thead>
                 <tr style="background: #f1f5f9;">
-                    <th rowspan="2" class="align-middle text-center" style="border: 1px solid #333; min-width: 90px;">{{ __('Working Day') }}</th>
-                    <th rowspan="2" class="align-middle text-center" style="border: 1px solid #333; min-width: 130px;">{{ __('Period') }}</th>
-                    <th colspan="{{ max(1, $cols->count()) }}" class="text-center font-weight-bold" style="border: 1px solid #333;">
+                    <th scope="col" rowspan="2" class="align-middle text-center" style="border: 1px solid #333; min-width: 90px;">{{ __('Working Day') }}</th>
+                    <th scope="col" rowspan="2" class="align-middle text-center" style="border: 1px solid #333; min-width: 130px;">{{ __('Period') }}</th>
+                    <th scope="col" colspan="{{ max(1, $cols->count()) }}" class="text-center font-weight-bold" style="border: 1px solid #333;">
                         {{ strtoupper(optional($my_class)->name ?? '') }}
                     </th>
                 </tr>
                 <tr style="background: #f8fafc;">
                     @foreach($cols as $col)
-                        <th class="text-center font-weight-bold" style="border: 1px solid #333;">{{ $col->name }}</th>
+                        <th scope="col" class="text-center font-weight-bold" style="border: 1px solid #333;">{{ $col->name }}</th>
                     @endforeach
                 </tr>
             </thead>

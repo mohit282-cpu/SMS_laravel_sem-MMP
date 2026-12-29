@@ -5,7 +5,7 @@ namespace App\Http\Controllers\SupportTeam;
 use App\Helpers\Qs;
 use App\Helpers\Mk;
 use App\Http\Requests\Mark\MarkSelector;
-use App\Models\Setting;
+use App\Services\CacheService;
 use App\Repositories\ExamRepo;
 use App\Repositories\MarkRepo;
 use App\Repositories\MyClassRepo;
@@ -234,9 +234,7 @@ class MarkController extends Controller
         $d['exam_id'] = $exam_id;
 
         $d['skills'] = $this->exam->getSkillByClassType() ?: NULL;
-        $d['s'] = Setting::all()->flatMap(function($s){
-            return [$s->type => $s->description];
-        });
+        $d['s'] = collect(app(CacheService::class)->getSettingsMap());
 
         return $d;
     }
@@ -1039,9 +1037,7 @@ class MarkController extends Controller
             ];
         }
 
-        $settings = Setting::all()->flatMap(function ($s) {
-            return [$s->type => $s->description];
-        });
+        $settings = collect(app(CacheService::class)->getSettingsMap());
 
         return [
             'empty' => false,
@@ -1160,7 +1156,7 @@ class MarkController extends Controller
         }
 
         $data['student_id'] = $st_id;
-        $data['s'] = Setting::all()->flatMap(fn ($s) => [$s->type => $s->description]);
+        $data['s'] = collect(app(CacheService::class)->getSettingsMap());
 
         return view('pages.support_team.marks.transcript', $data);
     }
@@ -1180,7 +1176,7 @@ class MarkController extends Controller
         }
 
         $data['student_id'] = $st_id;
-        $data['s'] = Setting::all()->flatMap(fn ($s) => [$s->type => $s->description]);
+        $data['s'] = collect(app(CacheService::class)->getSettingsMap());
         $studentName = optional($data['student_record']->user)->name ?: 'Student';
 
         return \PDF::loadView('pages.support_team.marks.transcript_pdf', $data)

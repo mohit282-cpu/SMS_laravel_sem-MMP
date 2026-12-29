@@ -135,13 +135,13 @@
                         <table class="table table-hover table-striped datatable-button-html5-columns">
                             <thead class="thead-light">
                             <tr>
-                                <th style="width: 50px;">#</th>
-                                <th>{{ __('Class Name') }}</th>
-                                <th style="width: 120px;">{{ __('Class Code') }}</th>
-                                <th>{{ __('Class Level') }}</th>
-                                <th>{{ __('Sections') }}</th>
-                                <th>{{ __('Enrolled Students') }}</th>
-                                <th class="text-center" style="width: 120px;">{{ __('Action') }}</th>
+                                <th scope="col" style="width: 50px;">#</th>
+                                <th scope="col">{{ __('Class Name') }}</th>
+                                <th scope="col" style="width: 120px;">{{ __('Class Code') }}</th>
+                                <th scope="col">{{ __('Class Level') }}</th>
+                                <th scope="col">{{ __('Sections') }}</th>
+                                <th scope="col">{{ __('Enrolled Students') }}</th>
+                                <th scope="col" class="text-center" style="width: 120px;">{{ __('Action') }}</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -278,15 +278,15 @@
                                     <form class="ajax-store" method="post" action="{{ route('classes.store') }}">
                                         @csrf
                                         <div class="form-group mb-3">
-                                            <label class="font-weight-semibold">{{ __('Class / Semester Name') }}: <span class="text-danger">*</span></label>
-                                            <input name="name" value="{{ old('name') }}" required type="text" class="form-control" placeholder="{{ __('e.g. BCA Semester I, BBA Semester II') }}">
+                                            <label class="font-weight-semibold" for="name">{{ __('Class / Semester Name') }}: <span class="text-danger">*</span></label>
+                                            <input name="name" value="{{ old('name') }}" required type="text" class="form-control" placeholder="{{ __('e.g. BCA Semester I, BBA Semester II') }}" id="name">
                                             <span class="form-text text-muted font-size-xs">{{ __('The official academic label displayed across marksheets, transcripts, and fee receipts.') }}</span>
                                         </div>
 
                                         <div class="row">
                                             <div class="col-md-6 form-group mb-3">
-                                                <label class="font-weight-semibold">{{ __('Academic Program') }}:</label>
-                                                <select class="form-control select-search" name="program_id">
+                                                <label class="font-weight-semibold" for="program_id">{{ __('Academic Program') }}:</label>
+                                                <select class="form-control select-search" name="program_id" id="program_id">
                                                     <option value="">{{ __('Standalone / General') }}</option>
                                                     @foreach(($programs ?? collect()) as $prog)
                                                         <option value="{{ $prog->id }}" {{ old('program_id') == $prog->id ? 'selected' : '' }}>{{ $prog->code }} - {{ $prog->name }}</option>
@@ -294,14 +294,14 @@
                                                 </select>
                                             </div>
                                             <div class="col-md-6 form-group mb-3">
-                                                <label class="font-weight-semibold">{{ __('Semester Number (1-12)') }}:</label>
-                                                <input name="semester_number" value="{{ old('semester_number') }}" min="1" max="12" type="number" class="form-control" placeholder="{{ __('e.g. 1') }}">
+                                                <label class="font-weight-semibold" for="semester_number">{{ __('Semester Number (1-12)') }}:</label>
+                                                <input name="semester_number" value="{{ old('semester_number') }}" min="1" max="12" type="number" class="form-control" placeholder="{{ __('e.g. 1') }}" id="semester_number">
                                             </div>
                                         </div>
 
                                         <div class="form-group mb-3">
-                                            <label class="font-weight-semibold">{{ __('Class / Department Code') }}:</label>
-                                            <input name="code" value="{{ old('code') }}" maxlength="20" type="text" class="form-control" placeholder="{{ __('e.g. 700 (auto-assigned if left blank)') }}">
+                                            <label class="font-weight-semibold" for="code">{{ __('Class / Department Code') }}:</label>
+                                            <input name="code" value="{{ old('code') }}" maxlength="20" type="text" class="form-control" placeholder="{{ __('e.g. 700 (auto-assigned if left blank)') }}" id="code">
                                             <span class="form-text text-muted font-size-xs">{{ __('Used in auto-generated Student IDs (e.g. 8170028 = Year 81 + Code 700 + Roll 28).') }}</span>
                                         </div>
 
@@ -359,12 +359,12 @@
                         <table class="table table-hover table-striped mb-0">
                             <thead class="thead-light">
                             <tr>
-                                <th style="width: 55px;">#</th>
-                                <th>{{ __('Level Name') }}</th>
-                                <th>{{ __('Code') }}</th>
-                                <th>{{ __('Assigned Classes') }}</th>
-                                <th>{{ __('Grading Scales') }}</th>
-                                <th class="text-right" style="width: 170px;">{{ __('Actions') }}</th>
+                                <th scope="col" style="width: 55px;">#</th>
+                                <th scope="col">{{ __('Level Name') }}</th>
+                                <th scope="col">{{ __('Code') }}</th>
+                                <th scope="col">{{ __('Assigned Classes') }}</th>
+                                <th scope="col">{{ __('Grading Scales') }}</th>
+                                <th scope="col" class="text-right" style="width: 170px;">{{ __('Actions') }}</th>
                             </tr>
                             </thead>
                             <tbody id="class-types-table-body">

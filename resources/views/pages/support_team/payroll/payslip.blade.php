@@ -23,7 +23,7 @@
         <p style="margin:4px 0 16px;color:#475569;">Salary Slip — Month (BS): <strong>{{ $payroll->salary_month_bs }}</strong></p>
         <p><strong>Staff Name:</strong> {{ $payroll->staff->name ?? '-' }} | <strong>Role:</strong> {{ ucwords(str_replace('_', ' ', $payroll->staff->user_type ?? '')) }} | <strong>Status:</strong> {{ strtoupper($payroll->payment_status) }}</p>
         <table>
-            <thead><tr><th>Earnings</th><th>Amount (NPR)</th><th>Deductions</th><th>Amount (NPR)</th></tr></thead>
+            <thead><tr><th scope="col">Earnings</th><th scope="col">Amount (NPR)</th><th scope="col">Deductions</th><th scope="col">Amount (NPR)</th></tr></thead>
             <tbody>
                 <tr><td>Basic Salary</td><td>{{ number_format((float)$payroll->basic_salary, 2) }}</td><td>Provident Fund</td><td>{{ number_format((float)$payroll->provident_fund, 2) }}</td></tr>
                 <tr><td>Allowances</td><td>{{ number_format((float)$payroll->allowances, 2) }}</td><td>Tax / TDS</td><td>{{ number_format((float)$payroll->tax_amount, 2) }}</td></tr>

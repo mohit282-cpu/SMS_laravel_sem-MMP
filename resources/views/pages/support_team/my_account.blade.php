@@ -96,28 +96,28 @@
                                     <div class="form-group row">
                                         <label for="email" class="col-lg-3 col-form-label font-weight-semibold">{{ __('Email') }} </label>
                                         <div class="col-lg-9">
-                                            <input id="email" value="{{ $my->email }}" name="email" type="email" class="form-control" >
+                                            <input id="email" value="{{ old('email', $my->email) }}" name="email" type="email" class="form-control" >
                                         </div>
                                     </div>
 
                                     <div class="form-group row">
                                         <label for="phone" class="col-lg-3 col-form-label font-weight-semibold">{{ __('Phone') }} </label>
                                         <div class="col-lg-9">
-                                            <input id="phone" value="{{ $my->phone }}" name="phone" type="text" class="form-control" >
+                                            <input id="phone" value="{{ old('phone', $my->phone) }}" name="phone" type="text" class="form-control" >
                                         </div>
                                     </div>
 
                                     <div class="form-group row">
                                         <label for="phone2" class="col-lg-3 col-form-label font-weight-semibold">{{ __('Telephone') }} </label>
                                         <div class="col-lg-9">
-                                            <input id="phone2" value="{{ $my->phone2 }}" name="phone2" type="text" class="form-control" >
+                                            <input id="phone2" value="{{ old('phone2', $my->phone2) }}" name="phone2" type="text" class="form-control" >
                                         </div>
                                     </div>
 
                                     <div class="form-group row">
                                         <label for="address" class="col-lg-3 col-form-label font-weight-semibold">{{ __('Address') }} </label>
                                         <div class="col-lg-9">
-                                            <input id="address" value="{{ $my->address }}" name="address" type="text" class="form-control" >
+                                            <input id="address" value="{{ old('address', $my->address) }}" name="address" type="text" class="form-control" >
                                         </div>
                                     </div>
 
@@ -144,9 +144,9 @@
                                     </div>
 
                                     <div class="form-group row">
-                                        <label class="col-lg-3 col-form-label font-weight-semibold">{{ __('Photo') }} </label>
+                                        <label class="col-lg-3 col-form-label font-weight-semibold" for="photo">{{ __('Photo') }} </label>
                                         <div class="col-lg-9">
-                                            <input accept="image/*" type="file" name="photo" class="form-input-styled" data-fouc>
+                                            <input accept="image/*" type="file" name="photo" class="form-input-styled" data-fouc id="photo">
                                         </div>
                                     </div>
 

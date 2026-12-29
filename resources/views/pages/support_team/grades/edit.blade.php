@@ -14,9 +14,9 @@
                     <form method="post" action="{{ route('grades.update', $gr->id) }}">
                         @csrf @method('PUT')
                         <div class="form-group row">
-                            <label class="col-lg-3 col-form-label font-weight-semibold">Name <span class="text-danger">*</span></label>
+                            <label class="col-lg-3 col-form-label font-weight-semibold" for="name">Name <span class="text-danger">*</span></label>
                             <div class="col-lg-9">
-                                <input name="name" value="{{ $gr->name }}" required type="text" class="form-control" placeholder="Eg. C4">
+                                <input id="name" name="name" value="{{ old('name', $gr->name) }}" required type="text" class="form-control" placeholder="Eg. C4">
                             </div>
                         </div>
 
@@ -33,16 +33,16 @@
                         </div>
 
                         <div class="form-group row">
-                            <label class="col-lg-3 col-form-label font-weight-semibold">Mark From <span class="text-danger">*</span></label>
+                            <label class="col-lg-3 col-form-label font-weight-semibold" for="mark_from">Mark From <span class="text-danger">*</span></label>
                             <div class="col-lg-3">
-                                <input name="mark_from" min="0" max="100" value="{{ $gr->mark_from }}" required type="number" class="form-control" placeholder="0">
+                                <input id="mark_from" name="mark_from" min="0" max="100" value="{{ old('mark_from', $gr->mark_from) }}" required type="number" class="form-control" placeholder="0">
                             </div>
                         </div>
 
                         <div class="form-group row">
-                            <label class="col-lg-3 col-form-label font-weight-semibold">Mark To <span class="text-danger">*</span></label>
+                            <label class="col-lg-3 col-form-label font-weight-semibold" for="mark_to">Mark To <span class="text-danger">*</span></label>
                             <div class="col-lg-3">
-                                <input name="mark_to" min="0" max="100" value="{{ $gr->mark_to }}" required type="number" class="form-control" placeholder="0">
+                                <input id="mark_to" name="mark_to" min="0" max="100" value="{{ old('mark_to', $gr->mark_to) }}" required type="number" class="form-control" placeholder="0">
                             </div>
                         </div>
 

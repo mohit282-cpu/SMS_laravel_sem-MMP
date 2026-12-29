@@ -98,13 +98,13 @@
                         <table class="table table-hover">
                             <thead>
                                 <tr>
-                                    <th>{{ __('Title') }}</th>
-                                    <th>{{ __('Type') }}</th>
-                                    <th>{{ __('Class / Subject') }}</th>
-                                    <th>{{ __('Assigned (BS)') }}</th>
-                                    <th>{{ __('Due (BS)') }}</th>
-                                    <th>{{ __('Submissions') }}</th>
-                                    <th>{{ __('Action') }}</th>
+                                    <th scope="col">{{ __('Title') }}</th>
+                                    <th scope="col">{{ __('Type') }}</th>
+                                    <th scope="col">{{ __('Class / Subject') }}</th>
+                                    <th scope="col">{{ __('Assigned (BS)') }}</th>
+                                    <th scope="col">{{ __('Due (BS)') }}</th>
+                                    <th scope="col">{{ __('Submissions') }}</th>
+                                    <th scope="col">{{ __('Action') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -191,7 +191,7 @@
                                 </div>
                                 <div class="col-md-3 form-group">
                                     <label for="hw_assigned_bs">{{ __('Assigned Date (BS)') }}</label>
-                                    <input id="hw_assigned_bs" type="text" name="assigned_date_bs" class="form-control" value="{{ $todayBs }}" placeholder="2083-08-12">
+                                    <input id="hw_assigned_bs" type="text" name="assigned_date_bs" class="form-control" value="{{ old('assigned_date_bs', $todayBs) }}" placeholder="2083-08-12">
                                 </div>
                                 <div class="col-md-3 form-group">
                                     <label for="hw_due_bs">{{ __('Due Date (BS)') }}</label>

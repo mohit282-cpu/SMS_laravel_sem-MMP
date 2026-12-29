@@ -6,15 +6,15 @@
         <div class="text-center mb-4">
             <div class="sms-auth-icon" aria-hidden="true" style="background: #ffffff; border: 1px solid #e2e8f0; overflow: hidden;">
                 <img src="{{ Qs::getSchoolLogo() }}"
-                     alt="{{ Qs::getSystemName() ?: 'School Logo' }}"
+                     alt="{{ Qs::getSystemName() ?: 'Manmohan Memorial Polytechnic Logo' }}"
                      style="width: 42px; height: 42px; object-fit: contain;">
             </div>
-            <div class="text-uppercase font-weight-bold text-muted mb-1" style="font-size: 0.72rem; letter-spacing: 0.06em;">
-                {{ Qs::getSystemName() ?: 'SMS Academy' }}
+            <div class="font-weight-semibold text-muted mb-1" style="font-size: 0.78rem; letter-spacing: 0.01em;">
+                {{ Qs::getSystemName() ?: 'Manmohan Memorial Polytechnic' }}
             </div>
             <h1 class="h4 font-weight-bold text-dark mb-1">{{ __('Login to your account') }}</h1>
-            <p class="text-muted mb-0" style="font-size: 0.84rem;">
-                {{ __('Smart School Management. Simplified.') }}
+            <p class="text-muted mb-0" style="font-size: 0.875rem;">
+                {{ __('CTEVT Diploma Semester Portal') }}
             </p>
         </div>
 

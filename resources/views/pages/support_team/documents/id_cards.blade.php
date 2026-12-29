@@ -47,8 +47,8 @@
                         </option>
                     @endforeach
                 </select>
-                <input type="date" name="admitted_from" value="{{ request('admitted_from') }}" class="form-control form-control-sm" title="{{ __('Admitted From') }}">
-                <input type="date" name="admitted_to" value="{{ request('admitted_to') }}" class="form-control form-control-sm" title="{{ __('Admitted To') }}">
+                <input type="date" name="admitted_from" value="{{ old('admitted_from', request('admitted_from')) }}" class="form-control form-control-sm" title="{{ __('Admitted From') }}">
+                <input type="date" name="admitted_to" value="{{ old('admitted_to', request('admitted_to')) }}" class="form-control form-control-sm" title="{{ __('Admitted To') }}">
                 <button type="submit" class="btn btn-sm btn-primary">{{ __('Filter Cards') }}</button>
             </form>
         </div>

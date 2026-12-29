@@ -46,10 +46,10 @@
                 <table class="table table-responsive table-striped">
                     <thead>
                     <tr>
-                        <th rowspan="2">Time <i class="icon-arrow-right7 ml-2"></i> <br> Date<i class="icon-arrow-down7 ml-2"></i>
+                        <th scope="col" rowspan="2">Time <i class="icon-arrow-right7 ml-2"></i> <br> Date<i class="icon-arrow-down7 ml-2"></i>
                         </th>
                         @foreach($time_slots as $tms)
-                            <th rowspan="2">{{ $tms->time_from }} <br>
+                            <th scope="col" rowspan="2">{{ $tms->time_from }} <br>
                             {{ $tms->time_to }}
                             </th>
                         @endforeach

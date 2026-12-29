@@ -198,13 +198,13 @@
                 <div class="col-6 form-group mb-0">
                     <label for="{{ $idPrefix }}_t_max" class="font-size-xs font-weight-semibold text-muted mb-1">{{ __('Theory Full Marks') }}</label>
                     <input id="{{ $idPrefix }}_t_max" name="theory_max" type="number" step="0.5" min="0" max="1000"
-                           value="{{ $tDirectMax }}"
+                           value="{{ old('theory_max', $tDirectMax) }}"
                            class="form-control js-scheme-input js-t-max">
                 </div>
                 <div class="col-6 form-group mb-0">
                     <label for="{{ $idPrefix }}_t_pass" class="font-size-xs font-weight-semibold text-muted mb-1">{{ __('Theory Pass Marks') }}</label>
                     <input id="{{ $idPrefix }}_t_pass" name="theory_pass" type="number" step="0.5" min="0" max="1000"
-                           value="{{ $tDirectPass }}"
+                           value="{{ old('theory_pass', $tDirectPass) }}"
                            class="form-control js-scheme-input js-t-pass">
                 </div>
             </div>
@@ -214,25 +214,25 @@
                 <div class="col-6 col-md-3 form-group mb-2 mb-md-0">
                     <label for="{{ $idPrefix }}_t_int_max" class="font-size-xs font-weight-semibold text-muted mb-1 d-block">{{ __('Internal (I) Full') }}</label>
                     <input id="{{ $idPrefix }}_t_int_max" name="theory_internal_max" type="number" step="0.5" min="0" max="500"
-                           value="{{ $tIntMax }}"
+                           value="{{ old('theory_internal_max', $tIntMax) }}"
                            class="form-control js-scheme-input js-t-int-max">
                 </div>
                 <div class="col-6 col-md-3 form-group mb-2 mb-md-0">
                     <label for="{{ $idPrefix }}_t_int_pass" class="font-size-xs font-weight-semibold text-muted mb-1 d-block">{{ __('Internal (I) Pass') }}</label>
                     <input id="{{ $idPrefix }}_t_int_pass" name="theory_internal_pass" type="number" step="0.5" min="0" max="500"
-                           value="{{ $tIntPass }}"
+                           value="{{ old('theory_internal_pass', $tIntPass) }}"
                            class="form-control js-scheme-input js-t-int-pass">
                 </div>
                 <div class="col-6 col-md-3 form-group mb-0">
                     <label for="{{ $idPrefix }}_t_fin_max" class="font-size-xs font-weight-semibold text-muted mb-1 d-block">{{ __('Final (F) Full') }}</label>
                     <input id="{{ $idPrefix }}_t_fin_max" name="theory_final_max" type="number" step="0.5" min="0" max="500"
-                           value="{{ $tFinMax }}"
+                           value="{{ old('theory_final_max', $tFinMax) }}"
                            class="form-control js-scheme-input js-t-fin-max">
                 </div>
                 <div class="col-6 col-md-3 form-group mb-0">
                     <label for="{{ $idPrefix }}_t_fin_pass" class="font-size-xs font-weight-semibold text-muted mb-1 d-block">{{ __('Final (F) Pass') }}</label>
                     <input id="{{ $idPrefix }}_t_fin_pass" name="theory_final_pass" type="number" step="0.5" min="0" max="500"
-                           value="{{ $tFinPass }}"
+                           value="{{ old('theory_final_pass', $tFinPass) }}"
                            class="form-control js-scheme-input js-t-fin-pass">
                 </div>
             </div>
@@ -261,13 +261,13 @@
                 <div class="col-6 form-group mb-0">
                     <label for="{{ $idPrefix }}_p_max" class="font-size-xs font-weight-semibold text-muted mb-1">{{ __('Practical Full Marks') }}</label>
                     <input id="{{ $idPrefix }}_p_max" name="practical_max" type="number" step="0.5" min="0" max="1000"
-                           value="{{ $pDirectMax }}"
+                           value="{{ old('practical_max', $pDirectMax) }}"
                            class="form-control js-scheme-input js-p-max">
                 </div>
                 <div class="col-6 form-group mb-0">
                     <label for="{{ $idPrefix }}_p_pass" class="font-size-xs font-weight-semibold text-muted mb-1">{{ __('Practical Pass Marks') }}</label>
                     <input id="{{ $idPrefix }}_p_pass" name="practical_pass" type="number" step="0.5" min="0" max="1000"
-                           value="{{ $pDirectPass }}"
+                           value="{{ old('practical_pass', $pDirectPass) }}"
                            class="form-control js-scheme-input js-p-pass">
                 </div>
             </div>
@@ -277,25 +277,25 @@
                 <div class="col-6 col-md-3 form-group mb-2 mb-md-0">
                     <label for="{{ $idPrefix }}_p_int_max" class="font-size-xs font-weight-semibold text-muted mb-1 d-block">{{ __('Internal (I) Full') }}</label>
                     <input id="{{ $idPrefix }}_p_int_max" name="practical_internal_max" type="number" step="0.5" min="0" max="500"
-                           value="{{ $pIntMax }}"
+                           value="{{ old('practical_internal_max', $pIntMax) }}"
                            class="form-control js-scheme-input js-p-int-max">
                 </div>
                 <div class="col-6 col-md-3 form-group mb-2 mb-md-0">
                     <label for="{{ $idPrefix }}_p_int_pass" class="font-size-xs font-weight-semibold text-muted mb-1 d-block">{{ __('Internal (I) Pass') }}</label>
                     <input id="{{ $idPrefix }}_p_int_pass" name="practical_internal_pass" type="number" step="0.5" min="0" max="500"
-                           value="{{ $pIntPass }}"
+                           value="{{ old('practical_internal_pass', $pIntPass) }}"
                            class="form-control js-scheme-input js-p-int-pass">
                 </div>
                 <div class="col-6 col-md-3 form-group mb-0">
                     <label for="{{ $idPrefix }}_p_fin_max" class="font-size-xs font-weight-semibold text-muted mb-1 d-block">{{ __('Final (F) Full') }}</label>
                     <input id="{{ $idPrefix }}_p_fin_max" name="practical_final_max" type="number" step="0.5" min="0" max="500"
-                           value="{{ $pFinMax }}"
+                           value="{{ old('practical_final_max', $pFinMax) }}"
                            class="form-control js-scheme-input js-p-fin-max">
                 </div>
                 <div class="col-6 col-md-3 form-group mb-0">
                     <label for="{{ $idPrefix }}_p_fin_pass" class="font-size-xs font-weight-semibold text-muted mb-1 d-block">{{ __('Final (F) Pass') }}</label>
                     <input id="{{ $idPrefix }}_p_fin_pass" name="practical_final_pass" type="number" step="0.5" min="0" max="500"
-                           value="{{ $pFinPass }}"
+                           value="{{ old('practical_final_pass', $pFinPass) }}"
                            class="form-control js-scheme-input js-p-fin-pass">
                 </div>
             </div>
@@ -305,7 +305,7 @@
             <div class="col-12 col-sm-4 form-group mb-0">
                 <label for="{{ $idPrefix }}_credit_hour" class="font-size-xs font-weight-semibold text-muted mb-1">{{ __('Credit Hour') }}</label>
                 <input id="{{ $idPrefix }}_credit_hour" name="credit_hour" type="number" step="0.25" min="0.5" max="20"
-                       value="{{ $creditHourVal }}" class="form-control js-credit-hour" style="min-height: 40px; border-radius: 8px; font-weight: 600;">
+                       value="{{ old('credit_hour', $creditHourVal) }}" class="form-control js-credit-hour" style="min-height: 40px; border-radius: 8px; font-weight: 600;">
             </div>
             <div class="col-12 col-sm-8 mt-2 mt-sm-0">
                 <div class="px-3 py-2 rounded border bg-light font-size-xs text-muted js-practical-exception-note" style="{{ $hasPracticalVal ? 'display: none;' : '' }}">

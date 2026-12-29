@@ -54,7 +54,7 @@
         </div>
 
         <div class="col-sm-6 col-xl-2 mb-3 mb-xl-0">
-            <div class="card sms-stat-card border-0 shadow-sm h-100" style="border-radius: 12px; border-left: 4px solid #111827 !important;">
+            <div class="card sms-stat-card border-0 shadow-sm h-100" style="border-radius: 10px;">
                 <div class="card-body p-3">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
@@ -197,12 +197,12 @@
                     <form method="GET" action="{{ route('books.index') }}" class="mb-4 p-3 bg-light rounded border">
                         <div class="row align-items-end">
                             <div class="col-md-4 mb-2">
-                                <label class="font-weight-semibold font-size-xs text-uppercase text-muted">{{ __('Search Title / Author / ISBN') }}</label>
-                                <input type="text" name="search" value="{{ $search }}" class="form-control form-control-sm" placeholder="{{ __('Type book name, author or ISBN...') }}">
+                                <label class="font-weight-semibold font-size-xs text-uppercase text-muted" for="search">{{ __('Search Title / Author / ISBN') }}</label>
+                                <input type="text" name="search" value="{{ old('search', $search) }}" class="form-control form-control-sm" placeholder="{{ __('Type book name, author or ISBN...') }}" id="search">
                             </div>
                             <div class="col-md-3 mb-2">
-                                <label class="font-weight-semibold font-size-xs text-uppercase text-muted">{{ __('Category') }}</label>
-                                <select name="category_id" class="form-control form-control-sm">
+                                <label class="font-weight-semibold font-size-xs text-uppercase text-muted" for="category_id">{{ __('Category') }}</label>
+                                <select name="category_id" class="form-control form-control-sm" id="category_id">
                                     <option value="">{{ __('All Categories') }}</option>
                                     @foreach($categories as $cat)
                                         <option value="{{ $cat->id }}" {{ $category_id == $cat->id ? 'selected' : '' }}>{{ $cat->name }}</option>
@@ -210,8 +210,8 @@
                                 </select>
                             </div>
                             <div class="col-md-3 mb-2">
-                                <label class="font-weight-semibold font-size-xs text-uppercase text-muted">{{ __('Class Specification') }}</label>
-                                <select name="my_class_id" class="form-control form-control-sm">
+                                <label class="font-weight-semibold font-size-xs text-uppercase text-muted" for="my_class_id">{{ __('Class Specification') }}</label>
+                                <select name="my_class_id" class="form-control form-control-sm" id="my_class_id">
                                     <option value="">{{ __('All Classes / General') }}</option>
                                     @foreach($my_classes as $c)
                                         <option value="{{ $c->id }}" {{ $my_class_id == $c->id ? 'selected' : '' }}>{{ $c->name }}</option>
@@ -233,15 +233,15 @@
                         <table class="table table-hover table-striped datatable-button-html5-columns">
                             <thead class="bg-light">
                             <tr>
-                                <th style="width: 50px;">#</th>
-                                <th>{{ __('Book Title') }}</th>
-                                <th>{{ __('ISBN') }}</th>
-                                <th>{{ __('Author') }}</th>
-                                <th>{{ __('Category') }}</th>
-                                <th>{{ __('Location / Shelf') }}</th>
-                                <th>{{ __('Copies (Total / Avail)') }}</th>
-                                <th>{{ __('Status') }}</th>
-                                <th class="text-center" style="width: 100px;">{{ __('Action') }}</th>
+                                <th scope="col" style="width: 50px;">#</th>
+                                <th scope="col">{{ __('Book Title') }}</th>
+                                <th scope="col">{{ __('ISBN') }}</th>
+                                <th scope="col">{{ __('Author') }}</th>
+                                <th scope="col">{{ __('Category') }}</th>
+                                <th scope="col">{{ __('Location / Shelf') }}</th>
+                                <th scope="col">{{ __('Copies (Total / Avail)') }}</th>
+                                <th scope="col">{{ __('Status') }}</th>
+                                <th scope="col" class="text-center" style="width: 100px;">{{ __('Action') }}</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -333,14 +333,14 @@
                             @csrf
                             <div class="row">
                                 <div class="col-md-6 mb-3">
-                                    <label class="font-weight-semibold text-dark">{{ __('Book Title / Name') }} <span class="text-danger">*</span></label>
-                                    <input name="name" value="{{ old('name') }}" required type="text" class="form-control" placeholder="{{ __('e.g. Compulsory English Grade 10') }}">
+                                    <label class="font-weight-semibold text-dark" for="name">{{ __('Book Title / Name') }} <span class="text-danger">*</span></label>
+                                    <input name="name" value="{{ old('name') }}" required type="text" class="form-control" placeholder="{{ __('e.g. Compulsory English Grade 10') }}" id="name">
                                     @error('name')<span class="text-danger font-size-xs">{{ $message }}</span>@enderror
                                 </div>
 
                                 <div class="col-md-3 mb-3">
-                                    <label class="font-weight-semibold text-dark">{{ __('ISBN') }}</label>
-                                    <input name="isbn" value="{{ old('isbn') }}" type="text" class="form-control" placeholder="{{ __('e.g. 978-9937-12345-6') }}">
+                                    <label class="font-weight-semibold text-dark" for="isbn">{{ __('ISBN') }}</label>
+                                    <input name="isbn" value="{{ old('isbn') }}" type="text" class="form-control" placeholder="{{ __('e.g. 978-9937-12345-6') }}" id="isbn">
                                     @error('isbn')<span class="text-danger font-size-xs">{{ $message }}</span>@enderror
                                 </div>
 
@@ -358,13 +358,13 @@
 
                             <div class="row">
                                 <div class="col-md-4 mb-3">
-                                    <label class="font-weight-semibold text-dark">{{ __('Author') }}</label>
-                                    <input name="author" value="{{ old('author') }}" type="text" class="form-control" placeholder="{{ __('e.g. Laxmi Prasad Devkota') }}">
+                                    <label class="font-weight-semibold text-dark" for="author">{{ __('Author') }}</label>
+                                    <input name="author" value="{{ old('author') }}" type="text" class="form-control" placeholder="{{ __('e.g. Laxmi Prasad Devkota') }}" id="author">
                                 </div>
 
                                 <div class="col-md-4 mb-3">
-                                    <label class="font-weight-semibold text-dark">{{ __('Publisher') }}</label>
-                                    <input name="publisher" value="{{ old('publisher') }}" type="text" class="form-control" placeholder="{{ __('e.g. Sajha Prakashan') }}">
+                                    <label class="font-weight-semibold text-dark" for="publisher">{{ __('Publisher') }}</label>
+                                    <input name="publisher" value="{{ old('publisher') }}" type="text" class="form-control" placeholder="{{ __('e.g. Sajha Prakashan') }}" id="publisher">
                                 </div>
 
                                 <div class="col-md-4 mb-3">
@@ -380,31 +380,31 @@
 
                             <div class="row">
                                 <div class="col-md-3 mb-3">
-                                    <label class="font-weight-semibold text-dark">{{ __('Total Copies') }} <span class="text-danger">*</span></label>
-                                    <input name="total_copies" value="{{ old('total_copies', 1) }}" required type="number" min="1" max="1000" class="form-control">
+                                    <label class="font-weight-semibold text-dark" for="total_copies">{{ __('Total Copies') }} <span class="text-danger">*</span></label>
+                                    <input name="total_copies" value="{{ old('total_copies', 1) }}" required type="number" min="1" max="1000" class="form-control" id="total_copies">
                                     @error('total_copies')<span class="text-danger font-size-xs">{{ $message }}</span>@enderror
                                 </div>
 
                                 <div class="col-md-3 mb-3">
-                                    <label class="font-weight-semibold text-dark">{{ __('Shelf / Rack Location') }}</label>
-                                    <input name="location" value="{{ old('location') }}" type="text" class="form-control" placeholder="{{ __('e.g. Shelf A-3, Rack 2') }}">
+                                    <label class="font-weight-semibold text-dark" for="location">{{ __('Shelf / Rack Location') }}</label>
+                                    <input name="location" value="{{ old('location') }}" type="text" class="form-control" placeholder="{{ __('e.g. Shelf A-3, Rack 2') }}" id="location">
                                 </div>
 
                                 <div class="col-md-3 mb-3">
-                                    <label class="font-weight-semibold text-dark">{{ __('Publication Year') }}</label>
-                                    <input name="publication_year" value="{{ old('publication_year') }}" type="number" min="1900" max="2100" class="form-control" placeholder="{{ __('e.g. 2024') }}">
+                                    <label class="font-weight-semibold text-dark" for="publication_year">{{ __('Publication Year') }}</label>
+                                    <input name="publication_year" value="{{ old('publication_year') }}" type="number" min="1900" max="2100" class="form-control" placeholder="{{ __('e.g. 2024') }}" id="publication_year">
                                 </div>
 
                                 <div class="col-md-3 mb-3">
-                                    <label class="font-weight-semibold text-dark">{{ __('Cover Image') }}</label>
-                                    <input name="cover_image" type="file" class="form-control-file font-size-xs" accept="image/*">
+                                    <label class="font-weight-semibold text-dark" for="cover_image">{{ __('Cover Image') }}</label>
+                                    <input name="cover_image" type="file" class="form-control-file font-size-xs" accept="image/*" id="cover_image">
                                 </div>
                             </div>
 
                             <div class="row">
                                 <div class="col-md-12 mb-3">
-                                    <label class="font-weight-semibold text-dark">{{ __('Description / Synopsis') }}</label>
-                                    <textarea name="description" rows="3" class="form-control" placeholder="{{ __('Brief overview of the book, topics covered, edition...') }}">{{ old('description') }}</textarea>
+                                    <label class="font-weight-semibold text-dark" for="description">{{ __('Description / Synopsis') }}</label>
+                                    <textarea name="description" rows="3" class="form-control" placeholder="{{ __('Brief overview of the book, topics covered, edition...') }}" id="description">{{ old('description') }}</textarea>
                                 </div>
                             </div>
 
@@ -428,11 +428,11 @@
                             <table class="table table-hover table-striped">
                                 <thead class="bg-light">
                                 <tr>
-                                    <th>#</th>
-                                    <th>{{ __('Category Name') }}</th>
-                                    <th>{{ __('Slug') }}</th>
-                                    <th>{{ __('Assigned Books') }}</th>
-                                    <th>{{ __('Description') }}</th>
+                                    <th scope="col">#</th>
+                                    <th scope="col">{{ __('Category Name') }}</th>
+                                    <th scope="col">{{ __('Slug') }}</th>
+                                    <th scope="col">{{ __('Assigned Books') }}</th>
+                                    <th scope="col">{{ __('Description') }}</th>
                                 </tr>
                                 </thead>
                                 <tbody>

@@ -80,13 +80,13 @@
                 <table class="table table-hover mb-0 datatable-button-html5-columns">
                     <thead class="thead-light">
                         <tr>
-                            <th>#</th>
-                            <th>{{ __('Student Name') }}</th>
-                            <th>{{ __('ADM No') }}</th>
-                            <th>{{ __('Section') }}</th>
-                            <th class="text-right">{{ __('Total Paid') }}</th>
-                            <th class="text-right">{{ __('Remaining Due') }}</th>
-                            <th class="text-right">{{ __('Action') }}</th>
+                            <th scope="col">#</th>
+                            <th scope="col">{{ __('Student Name') }}</th>
+                            <th scope="col">{{ __('ADM No') }}</th>
+                            <th scope="col">{{ __('Section') }}</th>
+                            <th scope="col" class="text-right">{{ __('Total Paid') }}</th>
+                            <th scope="col" class="text-right">{{ __('Remaining Due') }}</th>
+                            <th scope="col" class="text-right">{{ __('Action') }}</th>
                         </tr>
                     </thead>
                     <tbody>

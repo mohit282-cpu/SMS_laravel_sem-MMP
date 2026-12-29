@@ -64,11 +64,11 @@
             <table class="table datatable-button-html5-columns">
                 <thead>
                 <tr>
-                    <th>S/N</th>
-                    <th>Photo</th>
-                    <th>Name</th>
-                    <th>ADM_No</th>
-                    <th>Action</th>
+                    <th scope="col">S/N</th>
+                    <th scope="col">Photo</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">ADM_No</th>
+                    <th scope="col">Action</th>
                 </tr>
                 </thead>
                 <tbody>

@@ -126,11 +126,11 @@
                         <table class="table table-hover table-striped datatable-button-html5-columns">
                             <thead class="thead-light">
                             <tr>
-                                <th style="width: 50px;">#</th>
-                                <th>{{ __('Dormitory Name') }}</th>
-                                <th>{{ __('Description / Location') }}</th>
-                                <th>{{ __('Boarding Students') }}</th>
-                                <th class="text-center" style="width: 120px;">{{ __('Action') }}</th>
+                                <th scope="col" style="width: 50px;">#</th>
+                                <th scope="col">{{ __('Dormitory Name') }}</th>
+                                <th scope="col">{{ __('Description / Location') }}</th>
+                                <th scope="col">{{ __('Boarding Students') }}</th>
+                                <th scope="col" class="text-center" style="width: 120px;">{{ __('Action') }}</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -224,14 +224,14 @@
                                     <form class="ajax-store" method="post" action="{{ route('dorms.store') }}">
                                         @csrf
                                         <div class="form-group mb-3">
-                                            <label class="font-weight-semibold">{{ __('Dormitory Name') }}: <span class="text-danger">*</span></label>
-                                            <input name="name" value="{{ old('name') }}" required type="text" class="form-control" placeholder="{{ __('e.g. Sagarmatha Hostel, Everest Hall') }}">
+                                            <label class="font-weight-semibold" for="name">{{ __('Dormitory Name') }}: <span class="text-danger">*</span></label>
+                                            <input name="name" value="{{ old('name') }}" required type="text" class="form-control" placeholder="{{ __('e.g. Sagarmatha Hostel, Everest Hall') }}" id="name">
                                             <span class="form-text text-muted font-size-xs">{{ __('Unique identifier or official hostel house name.') }}</span>
                                         </div>
 
                                         <div class="form-group mb-4">
-                                            <label class="font-weight-semibold">{{ __('Description / Notes') }}:</label>
-                                            <textarea name="description" rows="3" class="form-control" placeholder="{{ __('e.g. Senior Boys Hostel, Block B, 40-bed capacity with warden quarters') }}">{{ old('description') }}</textarea>
+                                            <label class="font-weight-semibold" for="description">{{ __('Description / Notes') }}:</label>
+                                            <textarea name="description" rows="3" class="form-control" placeholder="{{ __('e.g. Senior Boys Hostel, Block B, 40-bed capacity with warden quarters') }}" id="description">{{ old('description') }}</textarea>
                                             <span class="form-text text-muted font-size-xs">{{ __('Optional notes regarding location, gender allocation, room counts, or capacity.') }}</span>
                                         </div>
 

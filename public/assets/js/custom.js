@@ -220,6 +220,37 @@ function smsCustomBoot() {
         sidebar.dataset.hoverInit = '1';
     })();
 
+    // Keyboard shortcut: Ctrl+K / Cmd+K jumps to Universal Search or Sidebar Filter
+    document.addEventListener('keydown', function(e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            var toggle = document.querySelector('.sms-universal-search-toggle');
+            var searchInput = document.getElementById('sms-universal-search');
+            var sidebarFilter = document.getElementById('sms-sidebar-filter');
+            if (toggle && searchInput && typeof $ !== 'undefined' && $.fn.dropdown) {
+                e.preventDefault();
+                $(toggle).dropdown('show');
+                setTimeout(function() { searchInput.focus(); }, 60);
+            } else if (sidebarFilter) {
+                e.preventDefault();
+                sidebarFilter.focus();
+            }
+        }
+    });
+
+    // Unsaved changes guard for forms marked data-warn-unsaved="true"
+    document.querySelectorAll('form[data-warn-unsaved="true"]').forEach(function(form) {
+        var dirty = false;
+        form.addEventListener('input', function() { dirty = true; });
+        form.addEventListener('change', function() { dirty = true; });
+        form.addEventListener('submit', function() { dirty = false; });
+        window.addEventListener('beforeunload', function(e) {
+            if (dirty) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+    });
+
 }
 
 if (document.readyState === 'loading') {

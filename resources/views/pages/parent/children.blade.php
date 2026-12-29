@@ -22,13 +22,13 @@
                     <table class="table datatable-button-html5-columns table-hover">
                         <thead>
                         <tr>
-                            <th>{{ __('S/N') }}</th>
-                            <th>{{ __('Photo') }}</th>
-                            <th>{{ __('Name') }}</th>
-                            <th>{{ __('ADM No') }}</th>
-                            <th>{{ __('Class & Section') }}</th>
-                            <th>{{ __('Relationship') }}</th>
-                            <th class="text-right">{{ __('Actions') }}</th>
+                            <th scope="col">{{ __('S/N') }}</th>
+                            <th scope="col">{{ __('Photo') }}</th>
+                            <th scope="col">{{ __('Name') }}</th>
+                            <th scope="col">{{ __('ADM No') }}</th>
+                            <th scope="col">{{ __('Class & Section') }}</th>
+                            <th scope="col">{{ __('Relationship') }}</th>
+                            <th scope="col" class="text-right">{{ __('Actions') }}</th>
                         </tr>
                         </thead>
                         <tbody>

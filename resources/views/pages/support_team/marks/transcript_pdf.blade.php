@@ -54,15 +54,15 @@
         <table class="sem-table">
             <thead>
             <tr>
-                <th>Code</th>
-                <th>Course Title</th>
-                <th class="text-center">Cr</th>
-                <th class="text-center">Theory</th>
-                <th class="text-center">Prac</th>
-                <th class="text-center">Total</th>
-                <th class="text-center">GP</th>
-                <th class="text-center">Grade</th>
-                <th class="text-center">Result</th>
+                <th scope="col">Code</th>
+                <th scope="col">Course Title</th>
+                <th scope="col" class="text-center">Cr</th>
+                <th scope="col" class="text-center">Theory</th>
+                <th scope="col" class="text-center">Prac</th>
+                <th scope="col" class="text-center">Total</th>
+                <th scope="col" class="text-center">GP</th>
+                <th scope="col" class="text-center">Grade</th>
+                <th scope="col" class="text-center">Result</th>
             </tr>
             </thead>
             <tbody>

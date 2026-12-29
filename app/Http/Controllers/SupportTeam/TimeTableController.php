@@ -6,7 +6,7 @@ use App\Helpers\Qs;
 use App\Http\Requests\TimeTable\TSRequest;
 use App\Http\Requests\TimeTable\TTRecordRequest;
 use App\Http\Requests\TimeTable\TTRequest;
-use App\Models\Setting;
+use App\Services\CacheService;
 use App\Repositories\ExamRepo;
 use App\Repositories\MyClassRepo;
 use App\Repositories\TimeTableRepo;
@@ -474,9 +474,7 @@ class TimeTableController extends Controller
     {
         $ttr = $this->authorizeViewRecord($ttr_id);
         $d = $this->prepareShowPrintData($ttr);
-        $d['s'] = Setting::all()->flatMap(function($s){
-            return [$s->type => $s->description];
-        });
+        $d['s'] = collect(app(CacheService::class)->getSettingsMap());
 
         return view('pages.support_team.timetables.print', $d);
     }

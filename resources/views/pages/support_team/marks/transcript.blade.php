@@ -128,15 +128,15 @@
                         <table class="table table-bordered table-sm mb-0">
                             <thead>
                             <tr>
-                                <th>{{ __('Code') }}</th>
-                                <th>{{ __('Course Title') }}</th>
-                                <th class="text-center">{{ __('Credit') }}</th>
-                                <th class="text-center">{{ __('Theory') }}</th>
-                                <th class="text-center">{{ __('Practical') }}</th>
-                                <th class="text-center">{{ __('Total') }}</th>
-                                <th class="text-center">{{ __('GP') }}</th>
-                                <th class="text-center">{{ __('Grade') }}</th>
-                                <th class="text-center">{{ __('Status') }}</th>
+                                <th scope="col">{{ __('Code') }}</th>
+                                <th scope="col">{{ __('Course Title') }}</th>
+                                <th scope="col" class="text-center">{{ __('Credit') }}</th>
+                                <th scope="col" class="text-center">{{ __('Theory') }}</th>
+                                <th scope="col" class="text-center">{{ __('Practical') }}</th>
+                                <th scope="col" class="text-center">{{ __('Total') }}</th>
+                                <th scope="col" class="text-center">{{ __('GP') }}</th>
+                                <th scope="col" class="text-center">{{ __('Grade') }}</th>
+                                <th scope="col" class="text-center">{{ __('Status') }}</th>
                             </tr>
                             </thead>
                             <tbody>

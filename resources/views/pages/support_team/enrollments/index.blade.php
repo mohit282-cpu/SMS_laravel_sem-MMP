@@ -20,8 +20,8 @@
         <div class="card-body">
             <form method="GET" action="{{ route('enrollments.index') }}" class="row align-items-end">
                 <div class="col-md-5">
-                    <label class="font-weight-semibold">{{ __('Semester / Cohort') }}</label>
-                    <select name="my_class_id" class="form-control select-search" required>
+                    <label class="font-weight-semibold" for="my_class_id">{{ __('Semester / Cohort') }}</label>
+                    <select name="my_class_id" class="form-control select-search" required id="my_class_id">
                         <option value="">{{ __('Select Semester...') }}</option>
                         @foreach($semesters as $sem)
                             <option value="{{ $sem->id }}" {{ (string)$selected_class_id === (string)$sem->id ? 'selected' : '' }}>
@@ -31,8 +31,8 @@
                     </select>
                 </div>
                 <div class="col-md-4">
-                    <label class="font-weight-semibold">{{ __('Academic Session') }}</label>
-                    <input type="text" name="session" class="form-control" value="{{ $session }}">
+                    <label class="font-weight-semibold" for="session">{{ __('Academic Session') }}</label>
+                    <input type="text" name="session" class="form-control" value="{{ old('session', $session) }}" id="session">
                 </div>
                 <div class="col-md-3 mt-2 mt-md-0">
                     <button type="submit" class="btn btn-primary btn-block font-weight-semibold">{{ __('Load Semester Roster') }}</button>
@@ -62,8 +62,8 @@
                                 <input type="hidden" name="session" value="{{ $session }}">
 
                                 <div class="form-group">
-                                    <label class="font-weight-semibold">{{ __('Course') }} <span class="text-danger">*</span></label>
-                                    <select name="subject_id" class="form-control select-search" required>
+                                    <label class="font-weight-semibold" for="subject_id">{{ __('Course') }} <span class="text-danger">*</span></label>
+                                    <select name="subject_id" class="form-control select-search" required id="subject_id">
                                         @foreach($courses as $c)
                                             <option value="{{ $c->id }}">
                                                 {{ $c->course_code ? $c->course_code . ' — ' : '' }}{{ $c->name }} ({{ $c->is_elective ? __('Elective') : ucfirst($c->course_type ?? 'Core') }}, {{ number_format($c->credit_hour ?: 3, 1) }} Cr)
@@ -73,8 +73,8 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label class="font-weight-semibold">{{ __('Enrollment Type') }}</label>
-                                    <select name="enrollment_type" class="form-control" required>
+                                    <label class="font-weight-semibold" for="enrollment_type">{{ __('Enrollment Type') }}</label>
+                                    <select name="enrollment_type" class="form-control" required id="enrollment_type">
                                         <option value="elective">{{ __('Elective Course') }}</option>
                                         <option value="core">{{ __('Core / Compulsory Course') }}</option>
                                         <option value="retake">{{ __('Backlog / Retake Course') }}</option>
@@ -116,10 +116,10 @@
                             <table class="table table-sm table-hover">
                                 <thead>
                                 <tr>
-                                    <th>{{ __('Student') }}</th>
-                                    <th>{{ __('Course') }}</th>
-                                    <th>{{ __('Type') }}</th>
-                                    <th>{{ __('Action') }}</th>
+                                    <th scope="col">{{ __('Student') }}</th>
+                                    <th scope="col">{{ __('Course') }}</th>
+                                    <th scope="col">{{ __('Type') }}</th>
+                                    <th scope="col">{{ __('Action') }}</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -136,7 +136,7 @@
                                         <td>
                                             <form method="POST" action="{{ route('enrollments.destroy', $en->id) }}" onsubmit="return confirm('{{ __('Remove enrollment?') }}');">
                                                 @csrf @method('DELETE')
-                                                <button type="submit" class="btn btn-outline-danger btn-xs"><i class="icon-trash"></i></button>
+                                                <button type="submit" class="btn btn-outline-danger btn-xs" aria-label="{{ __('Remove enrollment') }}" title="{{ __('Delete') }}"><i class="icon-trash" aria-hidden="true"></i></button>
                                             </form>
                                         </td>
                                     </tr>

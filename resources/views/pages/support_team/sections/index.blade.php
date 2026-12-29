@@ -143,13 +143,13 @@
                         <table class="table table-hover table-striped datatable-button-html5-columns">
                             <thead class="thead-light">
                             <tr>
-                                <th style="width: 50px;">#</th>
-                                <th>{{ __('Section Name') }}</th>
-                                <th>{{ __('Academic Class') }}</th>
-                                <th>{{ __('Class Teacher (Teacher-in-Charge)') }}</th>
-                                <th>{{ __('Enrolled Pupils') }}</th>
-                                <th>{{ __('Status') }}</th>
-                                <th class="text-center" style="width: 120px;">{{ __('Action') }}</th>
+                                <th scope="col" style="width: 50px;">#</th>
+                                <th scope="col">{{ __('Section Name') }}</th>
+                                <th scope="col">{{ __('Academic Class') }}</th>
+                                <th scope="col">{{ __('Class Teacher (Teacher-in-Charge)') }}</th>
+                                <th scope="col">{{ __('Enrolled Pupils') }}</th>
+                                <th scope="col">{{ __('Status') }}</th>
+                                <th scope="col" class="text-center" style="width: 120px;">{{ __('Action') }}</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -269,12 +269,12 @@
                             <table class="table table-hover table-striped datatable-button-html5-columns">
                                 <thead class="thead-light">
                                 <tr>
-                                    <th style="width: 50px;">#</th>
-                                    <th>{{ __('Section Name') }}</th>
-                                    <th>{{ __('Class Teacher') }}</th>
-                                    <th>{{ __('Enrolled Pupils') }}</th>
-                                    <th>{{ __('Status') }}</th>
-                                    <th class="text-center" style="width: 120px;">{{ __('Action') }}</th>
+                                    <th scope="col" style="width: 50px;">#</th>
+                                    <th scope="col">{{ __('Section Name') }}</th>
+                                    <th scope="col">{{ __('Class Teacher') }}</th>
+                                    <th scope="col">{{ __('Enrolled Pupils') }}</th>
+                                    <th scope="col">{{ __('Status') }}</th>
+                                    <th scope="col" class="text-center" style="width: 120px;">{{ __('Action') }}</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -381,8 +381,8 @@
                                     <form class="ajax-store" method="post" action="{{ route('sections.store') }}">
                                         @csrf
                                         <div class="form-group mb-3">
-                                            <label class="font-weight-semibold">{{ __('Section Name') }}: <span class="text-danger">*</span></label>
-                                            <input name="name" value="{{ old('name') }}" required type="text" class="form-control" placeholder="{{ __('e.g. B, C, Science, Commerce') }}">
+                                            <label class="font-weight-semibold" for="name">{{ __('Section Name') }}: <span class="text-danger">*</span></label>
+                                            <input name="name" value="{{ old('name') }}" required type="text" class="form-control" placeholder="{{ __('e.g. B, C, Science, Commerce') }}" id="name">
                                             <span class="form-text text-muted font-size-xs">{{ __('Short section identifier or cohort label.') }}</span>
                                         </div>
 

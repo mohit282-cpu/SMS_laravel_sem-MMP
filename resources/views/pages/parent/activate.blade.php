@@ -15,7 +15,7 @@
                                 <span class="d-block text-muted">{{ __('Welcome to SMS Academy Parent Portal') }}</span>
                             </div>
 
-                            <div class="alert alert-info border-0 py-2 px-3 mb-3" style="background: #EAF2F8; border-left: 4px solid #4A7FA7 !important;">
+                            <div class="alert alert-info py-2 px-3 mb-3" style="background: #EAF2F8; border: 1px solid #B3CFE5; border-radius: 10px;">
                                 <div class="font-weight-semibold text-dark">{{ $parent->name }}</div>
                                 <div class="font-size-sm text-muted">
                                     @if($parent->phone) <span><i class="icon-phone mr-1"></i>{{ $parent->phone }}</span> @endif
@@ -48,8 +48,8 @@
                             @endif
 
                             <div class="form-group form-group-feedback form-group-feedback-left position-relative">
-                                <label class="font-weight-semibold">{{ __('Create New Password') }}: <span class="text-danger">*</span></label>
-                                <input type="password" class="form-control" name="password" required placeholder="{{ __('Minimum 8 characters') }}" minlength="8" autocomplete="new-password" data-toggle-password>
+                                <label class="font-weight-semibold" for="password">{{ __('Create New Password') }}: <span class="text-danger">*</span></label>
+                                <input type="password" class="form-control" name="password" required placeholder="{{ __('Minimum 8 characters') }}" minlength="8" autocomplete="new-password" data-toggle-password id="password">
                                 <button type="button" class="sms-password-toggle" aria-label="{{ __('Show password') }}" title="{{ __('Show password') }}">
                                     <i class="icon-eye" aria-hidden="true"></i>
                                 </button>
@@ -59,8 +59,8 @@
                             </div>
 
                             <div class="form-group form-group-feedback form-group-feedback-left position-relative">
-                                <label class="font-weight-semibold">{{ __('Confirm New Password') }}: <span class="text-danger">*</span></label>
-                                <input type="password" class="form-control" name="password_confirmation" required placeholder="{{ __('Confirm password') }}" minlength="8" autocomplete="new-password" data-toggle-password>
+                                <label class="font-weight-semibold" for="password_confirmation">{{ __('Confirm New Password') }}: <span class="text-danger">*</span></label>
+                                <input type="password" class="form-control" name="password_confirmation" required placeholder="{{ __('Confirm password') }}" minlength="8" autocomplete="new-password" data-toggle-password id="password_confirmation">
                                 <button type="button" class="sms-password-toggle" aria-label="{{ __('Show password') }}" title="{{ __('Show password') }}">
                                     <i class="icon-eye" aria-hidden="true"></i>
                                 </button>

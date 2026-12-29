@@ -29,8 +29,8 @@
 
     {{-- Activation Link Flash Notification --}}
     @if(session('activation_url'))
-        <div class="alert alert-success alert-dismissible shadow-sm mb-4" style="border-left: 5px solid #28a745; border-radius: 12px;">
-            <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+        <div class="alert alert-success alert-dismissible shadow-sm mb-4" style="border: 1px solid #86efac; border-radius: 10px;">
+            <button type="button" class="close" data-dismiss="alert" aria-label="{{ __('Close') }}"><span aria-hidden="true">&times;</span></button>
             <div class="d-flex align-items-center mb-2">
                 <i class="icon-checkmark-circle icon-2x text-success mr-2"></i>
                 <div>
@@ -123,20 +123,20 @@
                         @csrf
                         @method('PUT')
                         <div class="form-group mb-2">
-                            <label class="font-size-xs font-weight-bold text-uppercase text-muted">{{ __('Full Name') }}: <span class="text-danger">*</span></label>
-                            <input type="text" name="name" class="form-control form-control-sm" value="{{ old('name', $parent->name) }}" required>
+                            <label class="font-size-xs font-weight-bold text-uppercase text-muted" for="name">{{ __('Full Name') }}: <span class="text-danger">*</span></label>
+                            <input id="name" type="text" name="name" class="form-control form-control-sm" value="{{ old('name', $parent->name) }}" required>
                         </div>
                         <div class="form-group mb-2">
-                            <label class="font-size-xs font-weight-bold text-uppercase text-muted">{{ __('Mobile Number') }}: <span class="text-danger">*</span></label>
-                            <input type="text" name="phone" class="form-control form-control-sm" value="{{ old('phone', $parent->phone) }}" required>
+                            <label class="font-size-xs font-weight-bold text-uppercase text-muted" for="phone">{{ __('Mobile Number') }}: <span class="text-danger">*</span></label>
+                            <input id="phone" type="text" name="phone" class="form-control form-control-sm" value="{{ old('phone', $parent->phone) }}" required>
                         </div>
                         <div class="form-group mb-2">
-                            <label class="font-size-xs font-weight-bold text-uppercase text-muted">{{ __('Email Address') }}:</label>
-                            <input type="email" name="email" class="form-control form-control-sm" value="{{ old('email', $parent->email) }}">
+                            <label class="font-size-xs font-weight-bold text-uppercase text-muted" for="email">{{ __('Email Address') }}:</label>
+                            <input id="email" type="email" name="email" class="form-control form-control-sm" value="{{ old('email', $parent->email) }}">
                         </div>
                         <div class="form-group mb-3">
-                            <label class="font-size-xs font-weight-bold text-uppercase text-muted">{{ __('Residential Address') }}:</label>
-                            <input type="text" name="address" class="form-control form-control-sm" value="{{ old('address', $parent->address) }}">
+                            <label class="font-size-xs font-weight-bold text-uppercase text-muted" for="address">{{ __('Residential Address') }}:</label>
+                            <input id="address" type="text" name="address" class="form-control form-control-sm" value="{{ old('address', $parent->address) }}">
                         </div>
                         <button type="submit" class="btn btn-primary btn-block btn-sm font-weight-semibold shadow-sm">
                             <i class="icon-checkmark4 mr-1"></i>{{ __('Save Changes') }}
@@ -169,8 +169,8 @@
                         @csrf
                         <div class="row align-items-end">
                             <div class="col-md-6 mb-2 mb-md-0">
-                                <label class="font-size-xs font-weight-bold text-uppercase text-muted">{{ __('Select Student') }}: <span class="text-danger">*</span></label>
-                                <select name="student_id" class="form-control" data-smart-search="student" data-placeholder="{{ __('Search student by name or ADM no...') }}" required>
+                                <label class="font-size-xs font-weight-bold text-uppercase text-muted" for="student_id">{{ __('Select Student') }}: <span class="text-danger">*</span></label>
+                                <select name="student_id" class="form-control" data-smart-search="student" data-placeholder="{{ __('Search student by name or ADM no...') }}" required id="student_id">
                                     <option value="">{{ __('Choose Student...') }}</option>
                                     @foreach($all_students as $st)
                                         <option value="{{ $st->id }}">{{ $st->user->name }} ({{ $st->my_class->name ?? '' }} - {{ $st->adm_no }})</option>
@@ -178,8 +178,8 @@
                                 </select>
                             </div>
                             <div class="col-md-4 mb-2 mb-md-0">
-                                <label class="font-size-xs font-weight-bold text-uppercase text-muted">{{ __('Relationship') }}:</label>
-                                <select name="relationship" class="form-control select">
+                                <label class="font-size-xs font-weight-bold text-uppercase text-muted" for="relationship">{{ __('Relationship') }}:</label>
+                                <select name="relationship" class="form-control select" id="relationship">
                                     <option value="Father">{{ __('Father') }}</option>
                                     <option value="Mother">{{ __('Mother') }}</option>
                                     <option value="Guardian" selected>{{ __('Guardian') }}</option>
@@ -200,12 +200,12 @@
                         <table class="table table-hover mb-0">
                             <thead class="thead-light">
                             <tr>
-                                <th style="width: 40px;">#</th>
-                                <th>{{ __('Student') }}</th>
-                                <th>{{ __('Class & Section') }}</th>
-                                <th>{{ __('ADM No') }}</th>
-                                <th>{{ __('Relationship') }}</th>
-                                <th class="text-center" style="width: 120px;">{{ __('Actions') }}</th>
+                                <th scope="col" style="width: 40px;">#</th>
+                                <th scope="col">{{ __('Student') }}</th>
+                                <th scope="col">{{ __('Class & Section') }}</th>
+                                <th scope="col">{{ __('ADM No') }}</th>
+                                <th scope="col">{{ __('Relationship') }}</th>
+                                <th scope="col" class="text-center" style="width: 120px;">{{ __('Actions') }}</th>
                             </tr>
                             </thead>
                             <tbody>

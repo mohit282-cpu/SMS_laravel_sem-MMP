@@ -188,14 +188,14 @@
                         <table class="table table-hover table-striped datatable-button-html5-columns">
                             <thead class="bg-light">
                             <tr>
-                                <th style="width: 50px;">#</th>
-                                <th>{{ __('Event Title') }}</th>
-                                <th>{{ __('Type') }}</th>
-                                <th>{{ __('Dates (BS)') }}</th>
-                                <th>{{ __('Dates (AD)') }}</th>
-                                <th>{{ __('School Closure') }}</th>
-                                <th>{{ __('Description') }}</th>
-                                <th class="text-center" style="width: 100px;">{{ __('Action') }}</th>
+                                <th scope="col" style="width: 50px;">#</th>
+                                <th scope="col">{{ __('Event Title') }}</th>
+                                <th scope="col">{{ __('Type') }}</th>
+                                <th scope="col">{{ __('Dates (BS)') }}</th>
+                                <th scope="col">{{ __('Dates (AD)') }}</th>
+                                <th scope="col">{{ __('School Closure') }}</th>
+                                <th scope="col">{{ __('Description') }}</th>
+                                <th scope="col" class="text-center" style="width: 100px;">{{ __('Action') }}</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -272,19 +272,19 @@
                         @csrf
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label class="font-weight-semibold text-dark">{{ __('Event Title (English)') }} <span class="text-danger">*</span></label>
-                                <input name="title" value="{{ old('title') }}" required type="text" class="form-control" placeholder="e.g. Dashain Vacation">
+                                <label class="font-weight-semibold text-dark" for="title">{{ __('Event Title (English)') }} <span class="text-danger">*</span></label>
+                                <input name="title" value="{{ old('title') }}" required type="text" class="form-control" placeholder="e.g. Dashain Vacation" id="title">
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label class="font-weight-semibold text-dark">{{ __('Event Title (Nepali)') }}</label>
-                                <input name="title_ne" value="{{ old('title_ne') }}" type="text" class="form-control" placeholder="उदा: दशैं बिदा">
+                                <label class="font-weight-semibold text-dark" for="title_ne">{{ __('Event Title (Nepali)') }}</label>
+                                <input name="title_ne" value="{{ old('title_ne') }}" type="text" class="form-control" placeholder="उदा: दशैं बिदा" id="title_ne">
                             </div>
                         </div>
 
                         <div class="row">
                             <div class="col-md-4 mb-3">
-                                <label class="font-weight-semibold text-dark">{{ __('Event Type') }} <span class="text-danger">*</span></label>
-                                <select name="type" required class="form-control select">
+                                <label class="font-weight-semibold text-dark" for="type">{{ __('Event Type') }} <span class="text-danger">*</span></label>
+                                <select name="type" required class="form-control select" id="type">
                                     <option value="public_holiday" {{ old('type') === 'public_holiday' ? 'selected' : '' }}>{{ __('Public Holiday (सार्वजनिक बिदा)') }}</option>
                                     <option value="school_holiday" {{ old('type', 'school_holiday') === 'school_holiday' ? 'selected' : '' }}>{{ __('School Holiday (विद्यालय बिदा)') }}</option>
                                     <option value="exam_period" {{ old('type') === 'exam_period' ? 'selected' : '' }}>{{ __('Examination Period (परीक्षा अवधि)') }}</option>
@@ -293,12 +293,12 @@
                                 </select>
                             </div>
                             <div class="col-md-4 mb-3">
-                                <label class="font-weight-semibold text-dark">{{ __('Start Date (BS)') }} <span class="text-danger">*</span></label>
-                                <input name="start_date_bs" value="{{ old('start_date_bs', $today_bs['bs_date'] ?? '') }}" required type="text" class="form-control nepali-date" placeholder="YYYY-MM-DD (BS)">
+                                <label class="font-weight-semibold text-dark" for="start_date_bs">{{ __('Start Date (BS)') }} <span class="text-danger">*</span></label>
+                                <input name="start_date_bs" value="{{ old('start_date_bs', $today_bs['bs_date'] ?? '') }}" required type="text" class="form-control nepali-date" placeholder="YYYY-MM-DD (BS)" id="start_date_bs">
                             </div>
                             <div class="col-md-4 mb-3">
-                                <label class="font-weight-semibold text-dark">{{ __('End Date (BS)') }} <span class="text-danger">*</span></label>
-                                <input name="end_date_bs" value="{{ old('end_date_bs', $today_bs['bs_date'] ?? '') }}" required type="text" class="form-control nepali-date" placeholder="YYYY-MM-DD (BS)">
+                                <label class="font-weight-semibold text-dark" for="end_date_bs">{{ __('End Date (BS)') }} <span class="text-danger">*</span></label>
+                                <input name="end_date_bs" value="{{ old('end_date_bs', $today_bs['bs_date'] ?? '') }}" required type="text" class="form-control nepali-date" placeholder="YYYY-MM-DD (BS)" id="end_date_bs">
                             </div>
                         </div>
 

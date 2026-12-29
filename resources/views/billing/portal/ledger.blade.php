@@ -112,13 +112,13 @@
             <table class="table table-hover mb-0">
                 <thead class="thead-light">
                     <tr>
-                        <th>{{ __('Ref') }}</th>
-                        <th>{{ __('Fee Item') }}</th>
-                        <th class="text-right">{{ __('Billed') }}</th>
-                        <th class="text-right">{{ __('Discount') }}</th>
-                        <th class="text-right">{{ __('Paid So Far') }}</th>
-                        <th class="text-right">{{ __('Amount to Pay') }}</th>
-                        <th>{{ __('Status') }}</th>
+                        <th scope="col">{{ __('Ref') }}</th>
+                        <th scope="col">{{ __('Fee Item') }}</th>
+                        <th scope="col" class="text-right">{{ __('Billed') }}</th>
+                        <th scope="col" class="text-right">{{ __('Discount') }}</th>
+                        <th scope="col" class="text-right">{{ __('Paid So Far') }}</th>
+                        <th scope="col" class="text-right">{{ __('Amount to Pay') }}</th>
+                        <th scope="col">{{ __('Status') }}</th>
                     </tr>
                 </thead>
                 <tbody id="portal-payable-body">
@@ -169,13 +169,13 @@
             <table class="table table-hover mb-0">
                 <thead class="thead-light">
                     <tr>
-                        <th>{{ __('Receipt No') }}</th>
-                        <th>{{ __('Payment Date') }}</th>
-                        <th>{{ __('Fee Item') }}</th>
-                        <th>{{ __('Method') }}</th>
-                        <th>{{ __('Status') }}</th>
-                        <th class="text-right">{{ __('Amount Paid') }}</th>
-                        <th class="text-right">{{ __('Paid Receipt') }}</th>
+                        <th scope="col">{{ __('Receipt No') }}</th>
+                        <th scope="col">{{ __('Payment Date') }}</th>
+                        <th scope="col">{{ __('Fee Item') }}</th>
+                        <th scope="col">{{ __('Method') }}</th>
+                        <th scope="col">{{ __('Status') }}</th>
+                        <th scope="col" class="text-right">{{ __('Amount Paid') }}</th>
+                        <th scope="col" class="text-right">{{ __('Paid Receipt') }}</th>
                     </tr>
                 </thead>
                 <tbody id="portal-receipts-body">

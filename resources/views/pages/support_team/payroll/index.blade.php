@@ -27,7 +27,7 @@
                 <div class="tab-pane fade show active" id="pr-list">
                     <div class="table-responsive">
                         <table class="table table-hover">
-                            <thead><tr><th>{{ __('Staff') }}</th><th>{{ __('Month (BS)') }}</th><th>{{ __('Basic + Allow.') }}</th><th>{{ __('Deductions / Tax') }}</th><th>{{ __('Net Salary') }}</th><th>{{ __('Status') }}</th><th>{{ __('Action') }}</th></tr></thead>
+                            <thead><tr><th scope="col">{{ __('Staff') }}</th><th scope="col">{{ __('Month (BS)') }}</th><th scope="col">{{ __('Basic + Allow.') }}</th><th scope="col">{{ __('Deductions / Tax') }}</th><th scope="col">{{ __('Net Salary') }}</th><th scope="col">{{ __('Status') }}</th><th scope="col">{{ __('Action') }}</th></tr></thead>
                             <tbody>
                                 @forelse($payrolls as $pr)
                                     <tr>
@@ -61,14 +61,14 @@
                         <form method="POST" action="{{ route('payroll.store') }}">
                             @csrf
                             <div class="row">
-                                <div class="col-md-4 form-group"><label>{{ __('Staff Member') }} *</label><select name="user_id" class="form-control" data-smart-search="staff" data-placeholder="{{ __('Search staff by name or role...') }}" required><option value="">{{ __('Search staff...') }}</option></select></div>
-                                <div class="col-md-4 form-group"><label>{{ __('Salary Month (BS YYYY-MM)') }} *</label><input type="text" name="salary_month_bs" class="form-control" value="{{ $currentMonthBs }}" required></div>
-                                <div class="col-md-4 form-group"><label>{{ __('Payment Method') }}</label><select name="payment_method" class="form-control"><option value="bank_transfer">Bank Transfer</option><option value="cash">Cash</option><option value="cheque">Cheque</option></select></div>
-                                <div class="col-md-3 form-group"><label>{{ __('Basic Salary') }} *</label><input type="number" step="0.01" name="basic_salary" class="form-control" required></div>
-                                <div class="col-md-3 form-group"><label>{{ __('Allowances') }}</label><input type="number" step="0.01" name="allowances" value="0" class="form-control"></div>
-                                <div class="col-md-2 form-group"><label>{{ __('Provident Fund') }}</label><input type="number" step="0.01" name="provident_fund" value="0" class="form-control"></div>
-                                <div class="col-md-2 form-group"><label>{{ __('TDS / Tax') }}</label><input type="number" step="0.01" name="tax_amount" value="0" class="form-control"></div>
-                                <div class="col-md-2 form-group"><label>{{ __('Other Deductions') }}</label><input type="number" step="0.01" name="deductions" value="0" class="form-control"></div>
+                                <div class="col-md-4 form-group"><label for="user_id">{{ __('Staff Member') }} *</label><select name="user_id" class="form-control" data-smart-search="staff" data-placeholder="{{ __('Search staff by name or role...') }}" required id="user_id"><option value="">{{ __('Search staff...') }}</option></select></div>
+                                <div class="col-md-4 form-group"><label for="salary_month_bs">{{ __('Salary Month (BS YYYY-MM)') }} *</label><input type="text" name="salary_month_bs" class="form-control" value="{{ old('salary_month_bs', $currentMonthBs) }}" required id="salary_month_bs"></div>
+                                <div class="col-md-4 form-group"><label for="payment_method">{{ __('Payment Method') }}</label><select name="payment_method" class="form-control" id="payment_method"><option value="bank_transfer">Bank Transfer</option><option value="cash">Cash</option><option value="cheque">Cheque</option></select></div>
+                                <div class="col-md-3 form-group"><label for="basic_salary">{{ __('Basic Salary') }} *</label><input type="number" step="0.01" name="basic_salary" class="form-control" required id="basic_salary"></div>
+                                <div class="col-md-3 form-group"><label for="allowances">{{ __('Allowances') }}</label><input type="number" step="0.01" name="allowances" value="0" class="form-control" id="allowances"></div>
+                                <div class="col-md-2 form-group"><label for="provident_fund">{{ __('Provident Fund') }}</label><input type="number" step="0.01" name="provident_fund" value="0" class="form-control" id="provident_fund"></div>
+                                <div class="col-md-2 form-group"><label for="tax_amount">{{ __('TDS / Tax') }}</label><input type="number" step="0.01" name="tax_amount" value="0" class="form-control" id="tax_amount"></div>
+                                <div class="col-md-2 form-group"><label for="deductions">{{ __('Other Deductions') }}</label><input type="number" step="0.01" name="deductions" value="0" class="form-control" id="deductions"></div>
                             </div>
                             <button type="submit" class="btn btn-primary">{{ __('Generate Payroll') }}</button>
                         </form>

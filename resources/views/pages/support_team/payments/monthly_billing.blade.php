@@ -185,17 +185,17 @@
                     <table class="table table-striped table-hover datatable-button-html5-columns">
                         <thead class="bg-light">
                             <tr>
-                                <th>#</th>
-                                <th>{{ __('Ref No') }}</th>
-                                <th>{{ __('Student') }}</th>
-                                <th>{{ __('Class') }}</th>
-                                <th>{{ __('Fee Item') }}</th>
-                                <th>{{ __('Due Date') }}</th>
-                                <th>{{ __('Billed') }}</th>
-                                <th>{{ __('Paid') }}</th>
-                                <th>{{ __('Balance') }}</th>
-                                <th>{{ __('Status') }}</th>
-                                <th class="text-center">{{ __('Action') }}</th>
+                                <th scope="col">#</th>
+                                <th scope="col">{{ __('Ref No') }}</th>
+                                <th scope="col">{{ __('Student') }}</th>
+                                <th scope="col">{{ __('Class') }}</th>
+                                <th scope="col">{{ __('Fee Item') }}</th>
+                                <th scope="col">{{ __('Due Date') }}</th>
+                                <th scope="col">{{ __('Billed') }}</th>
+                                <th scope="col">{{ __('Paid') }}</th>
+                                <th scope="col">{{ __('Balance') }}</th>
+                                <th scope="col">{{ __('Status') }}</th>
+                                <th scope="col" class="text-center">{{ __('Action') }}</th>
                             </tr>
                         </thead>
                         <tbody>

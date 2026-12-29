@@ -424,12 +424,12 @@
                 <thead>
                     {{-- Row 1: Institute Metadata + Subject Groups + Right Summary Titles --}}
                     <tr class="ledger-meta-row">
-                        <th colspan="3" rowspan="2" class="ledger-meta-box">
+                        <th scope="col" colspan="3" rowspan="2" class="ledger-meta-box">
                             <div><strong>{{ __('Name of Institute & Address') }}:</strong> {{ $schoolName }}@if($schoolAddress), {{ $schoolAddress }}@endif</div>
                             <div class="mt-1"><strong>{{ __('Class / Program') }}:</strong> {{ $my_class->name ?? '—' }} &nbsp;|&nbsp; <strong>{{ __('Section') }}:</strong> {{ $section->name ?? '—' }}</div>
                             <div><strong>{{ __('Examination') }}:</strong> {{ $ex->name ?? '—' }} ({{ $year }})</div>
                         </th>
-                        <th rowspan="2" style="min-width: 92px;">{{ __('Subjects') }}</th>
+                        <th scope="col" rowspan="2" style="min-width: 92px;">{{ __('Subjects') }}</th>
 
                         @foreach($subjects as $sub)
                             @php
@@ -438,21 +438,21 @@
                             @endphp
                             @if($lay['has_theory'] && $lay['has_practical'])
                                 @if($lay['use_if'])
-                                    <th colspan="{{ $lay['t_cols'] }}" class="subject-group-th">{{ $sub->name }}<br>{{ __('Theory') }}</th>
-                                    <th colspan="{{ $lay['p_cols'] }}" class="subject-group-th">{{ $sub->name }}<br>{{ __('Practical') }}</th>
+                                    <th scope="col" colspan="{{ $lay['t_cols'] }}" class="subject-group-th">{{ $sub->name }}<br>{{ __('Theory') }}</th>
+                                    <th scope="col" colspan="{{ $lay['p_cols'] }}" class="subject-group-th">{{ $sub->name }}<br>{{ __('Practical') }}</th>
                                 @else
-                                    <th colspan="{{ $lay['total_cols'] }}" class="subject-group-th">{{ $sub->name }}</th>
+                                    <th scope="col" colspan="{{ $lay['total_cols'] }}" class="subject-group-th">{{ $sub->name }}</th>
                                 @endif
                             @elseif($lay['has_practical'])
-                                <th colspan="{{ $lay['p_cols'] }}" class="subject-group-th">{{ $sub->name }}<br>{{ __('Practical') }}</th>
+                                <th scope="col" colspan="{{ $lay['p_cols'] }}" class="subject-group-th">{{ $sub->name }}<br>{{ __('Practical') }}</th>
                             @else
-                                <th colspan="{{ $lay['t_cols'] }}" class="subject-group-th">{{ $sub->name }}</th>
+                                <th scope="col" colspan="{{ $lay['t_cols'] }}" class="subject-group-th">{{ $sub->name }}</th>
                             @endif
                         @endforeach
 
-                        <th rowspan="2" style="min-width: 68px;">{{ __('Grand Total') }}</th>
-                        <th rowspan="4" style="min-width: 72px;">{{ __('Percentage') }}</th>
-                        <th rowspan="4" style="min-width: 58px;">{{ __('Status') }}</th>
+                        <th scope="col" rowspan="2" style="min-width: 68px;">{{ __('Grand Total') }}</th>
+                        <th scope="col" rowspan="4" style="min-width: 72px;">{{ __('Percentage') }}</th>
+                        <th scope="col" rowspan="4" style="min-width: 58px;">{{ __('Status') }}</th>
                     </tr>
 
                     {{-- Row 2: Component Sub-headers --}}
@@ -461,20 +461,20 @@
                             @php $lay = $subLayouts[$sub->id]['layout']; @endphp
                             @if($lay['has_theory'])
                                 @if($lay['use_if'])
-                                    @if($lay['t_int'])<th>I</th>@endif
-                                    @if($lay['t_fin'])<th>F</th>@endif
-                                    <th>T</th>
+                                    @if($lay['t_int'])<th scope="col">I</th>@endif
+                                    @if($lay['t_fin'])<th scope="col">F</th>@endif
+                                    <th scope="col">T</th>
                                 @else
-                                    <th>{{ __('TH') }}</th>
+                                    <th scope="col">{{ __('TH') }}</th>
                                 @endif
                             @endif
                             @if($lay['has_practical'])
                                 @if($lay['use_if'])
-                                    @if($lay['p_int'])<th>I</th>@endif
-                                    @if($lay['p_fin'])<th>F</th>@endif
-                                    <th>T</th>
+                                    @if($lay['p_int'])<th scope="col">I</th>@endif
+                                    @if($lay['p_fin'])<th scope="col">F</th>@endif
+                                    <th scope="col">T</th>
                                 @else
-                                    <th>{{ __('PR') }}</th>
+                                    <th scope="col">{{ __('PR') }}</th>
                                 @endif
                             @endif
                         @endforeach
@@ -482,8 +482,8 @@
 
                     {{-- Row 3: Full Marks --}}
                     <tr class="ledger-bounds-row">
-                        <th colspan="3" class="text-left">{{ __('Total Subjects') }}: {{ $subjects->count() }}</th>
-                        <th>{{ __('Full Marks') }}</th>
+                        <th scope="col" colspan="3" class="text-left">{{ __('Total Subjects') }}: {{ $subjects->count() }}</th>
+                        <th scope="col">{{ __('Full Marks') }}</th>
                         @foreach($subjects as $sub)
                             @php
                                 $sch = $subLayouts[$sub->id]['scheme'];
@@ -491,30 +491,30 @@
                             @endphp
                             @if($lay['has_theory'])
                                 @if($lay['use_if'])
-                                    @if($lay['t_int'])<th>{{ number_format($sch['theory_internal_max'], 2) }}</th>@endif
-                                    @if($lay['t_fin'])<th>{{ number_format($sch['theory_final_max'], 2) }}</th>@endif
-                                    <th>{{ $fmtMark($sch['theory_max']) }}</th>
+                                    @if($lay['t_int'])<th scope="col">{{ number_format($sch['theory_internal_max'], 2) }}</th>@endif
+                                    @if($lay['t_fin'])<th scope="col">{{ number_format($sch['theory_final_max'], 2) }}</th>@endif
+                                    <th scope="col">{{ $fmtMark($sch['theory_max']) }}</th>
                                 @else
-                                    <th>{{ $fmtMark($sch['theory_max']) }}</th>
+                                    <th scope="col">{{ $fmtMark($sch['theory_max']) }}</th>
                                 @endif
                             @endif
                             @if($lay['has_practical'])
                                 @if($lay['use_if'])
-                                    @if($lay['p_int'])<th>{{ number_format($sch['practical_internal_max'], 2) }}</th>@endif
-                                    @if($lay['p_fin'])<th>{{ number_format($sch['practical_final_max'], 2) }}</th>@endif
-                                    <th>{{ $fmtMark($sch['practical_max']) }}</th>
+                                    @if($lay['p_int'])<th scope="col">{{ number_format($sch['practical_internal_max'], 2) }}</th>@endif
+                                    @if($lay['p_fin'])<th scope="col">{{ number_format($sch['practical_final_max'], 2) }}</th>@endif
+                                    <th scope="col">{{ $fmtMark($sch['practical_max']) }}</th>
                                 @else
-                                    <th>{{ $fmtMark($sch['practical_max']) }}</th>
+                                    <th scope="col">{{ $fmtMark($sch['practical_max']) }}</th>
                                 @endif
                             @endif
                         @endforeach
-                        <th rowspan="2">{{ $fmtMark($grand_full_marks) }}</th>
+                        <th scope="col" rowspan="2">{{ $fmtMark($grand_full_marks) }}</th>
                     </tr>
 
                     {{-- Row 4: Pass Marks --}}
                     <tr class="ledger-bounds-row">
-                        <th colspan="3" class="text-left">{{ __('Qualifying Marks') }}</th>
-                        <th>{{ __('Pass Marks') }}</th>
+                        <th scope="col" colspan="3" class="text-left">{{ __('Qualifying Marks') }}</th>
+                        <th scope="col">{{ __('Pass Marks') }}</th>
                         @foreach($subjects as $sub)
                             @php
                                 $sch = $subLayouts[$sub->id]['scheme'];
@@ -522,20 +522,20 @@
                             @endphp
                             @if($lay['has_theory'])
                                 @if($lay['use_if'])
-                                    @if($lay['t_int'])<th>{{ number_format($sch['theory_internal_pass'], 2) }}</th>@endif
-                                    @if($lay['t_fin'])<th>{{ number_format($sch['theory_final_pass'], 2) }}</th>@endif
-                                    <th>{{ $fmtMark($sch['theory_pass']) }}</th>
+                                    @if($lay['t_int'])<th scope="col">{{ number_format($sch['theory_internal_pass'], 2) }}</th>@endif
+                                    @if($lay['t_fin'])<th scope="col">{{ number_format($sch['theory_final_pass'], 2) }}</th>@endif
+                                    <th scope="col">{{ $fmtMark($sch['theory_pass']) }}</th>
                                 @else
-                                    <th>{{ $fmtMark($sch['theory_pass']) }}</th>
+                                    <th scope="col">{{ $fmtMark($sch['theory_pass']) }}</th>
                                 @endif
                             @endif
                             @if($lay['has_practical'])
                                 @if($lay['use_if'])
-                                    @if($lay['p_int'])<th>{{ number_format($sch['practical_internal_pass'], 2) }}</th>@endif
-                                    @if($lay['p_fin'])<th>{{ number_format($sch['practical_final_pass'], 2) }}</th>@endif
-                                    <th>{{ $fmtMark($sch['practical_pass']) }}</th>
+                                    @if($lay['p_int'])<th scope="col">{{ number_format($sch['practical_internal_pass'], 2) }}</th>@endif
+                                    @if($lay['p_fin'])<th scope="col">{{ number_format($sch['practical_final_pass'], 2) }}</th>@endif
+                                    <th scope="col">{{ $fmtMark($sch['practical_pass']) }}</th>
                                 @else
-                                    <th>{{ $fmtMark($sch['practical_pass']) }}</th>
+                                    <th scope="col">{{ $fmtMark($sch['practical_pass']) }}</th>
                                 @endif
                             @endif
                         @endforeach
@@ -543,11 +543,11 @@
 
                     {{-- Row 5: Student Identity Columns --}}
                     <tr class="ledger-cols-row">
-                        <th style="width: 38px;">{{ __('S.N.') }}</th>
-                        <th style="min-width: 96px;">{{ __('Regd./Adm. No.') }}</th>
-                        <th style="min-width: 82px;">{{ __('Symbol No.') }}</th>
-                        <th class="sticky-student-col text-left">{{ __("Student's Name") }}</th>
-                        <th colspan="{{ $totalSubCols + 3 }}" class="text-left text-muted" style="font-size: 0.7rem; background: #f8fafc;">
+                        <th scope="col" style="width: 38px;">{{ __('S.N.') }}</th>
+                        <th scope="col" style="min-width: 96px;">{{ __('Regd./Adm. No.') }}</th>
+                        <th scope="col" style="min-width: 82px;">{{ __('Symbol No.') }}</th>
+                        <th scope="col" class="sticky-student-col text-left">{{ __("Student's Name") }}</th>
+                        <th scope="col" colspan="{{ $totalSubCols + 3 }}" class="text-left text-muted" style="font-size: 0.7rem; background: #f8fafc;">
                             {{ __('TH = Theory · PR = Practical · I = Internal · F = Final · T = Component Total') }}
                         </th>
                     </tr>

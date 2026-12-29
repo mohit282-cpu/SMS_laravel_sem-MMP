@@ -549,7 +549,7 @@ video {
 }
 
 .dock-item a span {
-    font-size: 0.68rem;
+    font-size: 0.72rem;
     font-weight: 500;
     line-height: 1.1;
 }
@@ -1633,7 +1633,7 @@ input:checked+.slider-round:before {
     }
 
     .dock-item a span {
-        font-size: 0.66rem;
+        font-size: 0.7rem;
     }
 }
 

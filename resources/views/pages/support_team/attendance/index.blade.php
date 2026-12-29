@@ -61,11 +61,11 @@
                     <table class="table table-sm table-striped mb-0">
                         <thead>
                             <tr class="table-active">
-                                <th>{{ __('Date (BS)') }}</th>
-                                <th>{{ __('Class & Section') }}</th>
-                                <th>{{ __('Records') }}</th>
-                                <th>{{ __('Sync Status') }}</th>
-                                <th class="text-right">{{ __('Actions') }}</th>
+                                <th scope="col">{{ __('Date (BS)') }}</th>
+                                <th scope="col">{{ __('Class & Section') }}</th>
+                                <th scope="col">{{ __('Records') }}</th>
+                                <th scope="col">{{ __('Sync Status') }}</th>
+                                <th scope="col" class="text-right">{{ __('Actions') }}</th>
                             </tr>
                         </thead>
                         <tbody id="pwa-drafts-tbody">
@@ -112,7 +112,7 @@
 
                         <div class="col-md-3 mb-2 mb-md-0">
                             <label for="attendance_date_bs" class="font-weight-semibold font-size-xs text-uppercase text-muted">{{ __('Attendance Date (BS)') }} <span class="text-danger">*</span></label>
-                            <input type="text" id="attendance_date_bs" name="attendance_date_bs" value="{{ $selected_date }}" required class="form-control nepali-date" placeholder="YYYY-MM-DD (BS)">
+                            <input type="text" id="attendance_date_bs" name="attendance_date_bs" value="{{ old('attendance_date_bs', $selected_date) }}" required class="form-control nepali-date" placeholder="YYYY-MM-DD (BS)">
                             @if(isset($date_info) && $date_info['ad_date'])
                                 <span class="form-text text-muted font-size-xs mb-0">{{ $date_info['ad_date'] }} AD</span>
                             @endif
@@ -255,13 +255,13 @@
                                 <table class="table table-striped table-hover">
                                     <thead class="bg-light">
                                     <tr>
-                                        <th style="width: 50px;">#</th>
-                                        <th>{{ __('Adm No') }}</th>
-                                        <th>{{ __('Photo') }}</th>
-                                        <th>{{ __('Student Name') }}</th>
-                                        <th>{{ __('Status') }}</th>
-                                        <th>{{ __('Remarks / Reason') }}</th>
-                                        <th class="text-center">{{ __('History') }}</th>
+                                        <th scope="col" style="width: 50px;">#</th>
+                                        <th scope="col">{{ __('Adm No') }}</th>
+                                        <th scope="col">{{ __('Photo') }}</th>
+                                        <th scope="col">{{ __('Student Name') }}</th>
+                                        <th scope="col">{{ __('Status') }}</th>
+                                        <th scope="col">{{ __('Remarks / Reason') }}</th>
+                                        <th scope="col" class="text-center">{{ __('History') }}</th>
                                     </tr>
                                     </thead>
                                     <tbody>

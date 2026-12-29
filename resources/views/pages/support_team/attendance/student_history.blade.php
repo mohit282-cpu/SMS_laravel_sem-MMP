@@ -78,16 +78,16 @@
             <form method="get" action="{{ route('attendance.student_history', $sr->id) }}">
                 <div class="row">
                     <div class="col-md-3">
-                        <label class="font-weight-bold">{{ __('Start Date (BS)') }}:</label>
-                        <input type="text" name="start_date_bs" value="{{ $start_date_bs }}" class="form-control nepali-date" placeholder="YYYY-MM-DD (BS)">
+                        <label class="font-weight-bold" for="start_date_bs">{{ __('Start Date (BS)') }}:</label>
+                        <input type="text" name="start_date_bs" value="{{ old('start_date_bs', $start_date_bs) }}" class="form-control nepali-date" placeholder="YYYY-MM-DD (BS)" id="start_date_bs">
                     </div>
                     <div class="col-md-3">
-                        <label class="font-weight-bold">{{ __('End Date (BS)') }}:</label>
-                        <input type="text" name="end_date_bs" value="{{ $end_date_bs }}" class="form-control nepali-date" placeholder="YYYY-MM-DD (BS)">
+                        <label class="font-weight-bold" for="end_date_bs">{{ __('End Date (BS)') }}:</label>
+                        <input type="text" name="end_date_bs" value="{{ old('end_date_bs', $end_date_bs) }}" class="form-control nepali-date" placeholder="YYYY-MM-DD (BS)" id="end_date_bs">
                     </div>
                     <div class="col-md-3">
-                        <label class="font-weight-bold">{{ __('Status') }}:</label>
-                        <select name="status" class="form-control select">
+                        <label class="font-weight-bold" for="status">{{ __('Status') }}:</label>
+                        <select name="status" class="form-control select" id="status">
                             <option value="">{{ __('All Statuses') }}</option>
                             <option {{ $status_filter === 'present' ? 'selected' : '' }} value="present">{{ __('Present') }}</option>
                             <option {{ $status_filter === 'absent' ? 'selected' : '' }} value="absent">{{ __('Absent') }}</option>
@@ -115,12 +115,12 @@
                     <table class="table table-striped table-hover datatable-button-html5-columns">
                         <thead>
                         <tr>
-                            <th>#</th>
-                            <th>{{ __('Date (BS)') }}</th>
-                            <th>{{ __('Date (AD)') }}</th>
-                            <th>{{ __('Status') }}</th>
-                            <th>{{ __('Remarks') }}</th>
-                            <th>{{ __('Recorded At') }}</th>
+                            <th scope="col">#</th>
+                            <th scope="col">{{ __('Date (BS)') }}</th>
+                            <th scope="col">{{ __('Date (AD)') }}</th>
+                            <th scope="col">{{ __('Status') }}</th>
+                            <th scope="col">{{ __('Remarks') }}</th>
+                            <th scope="col">{{ __('Recorded At') }}</th>
                         </tr>
                         </thead>
                         <tbody>

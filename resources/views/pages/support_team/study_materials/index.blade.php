@@ -134,12 +134,12 @@
                     <form method="get" action="{{ route('study_materials.index') }}" class="mb-4 p-3 bg-light rounded border">
                         <div class="row align-items-end">
                             <div class="col-md-4 mb-2 mb-md-0">
-                                <label class="font-weight-semibold font-size-xs text-uppercase text-muted">{{ __('Search Title / Description') }}</label>
-                                <input type="text" name="q" value="{{ request('q') }}" class="form-control form-control-sm" placeholder="{{ __('Search materials...') }}">
+                                <label class="font-weight-semibold font-size-xs text-uppercase text-muted" for="q">{{ __('Search Title / Description') }}</label>
+                                <input type="text" name="q" value="{{ old('q', request('q')) }}" class="form-control form-control-sm" placeholder="{{ __('Search materials...') }}" id="q">
                             </div>
                             <div class="col-md-3 mb-2 mb-md-0">
-                                <label class="font-weight-semibold font-size-xs text-uppercase text-muted">{{ __('Class') }}</label>
-                                <select name="class_id" class="form-control form-control-sm select">
+                                <label class="font-weight-semibold font-size-xs text-uppercase text-muted" for="class_id">{{ __('Class') }}</label>
+                                <select name="class_id" class="form-control form-control-sm select" id="class_id">
                                     <option value="">{{ __('Filter by Class (All)') }}</option>
                                     @foreach($classes as $c)
                                         <option {{ request('class_id') == $c->id ? 'selected' : '' }} value="{{ $c->id }}">{{ $c->name }}</option>
@@ -148,8 +148,8 @@
                             </div>
                             @if(count($subjects) > 0)
                                 <div class="col-md-3 mb-2 mb-md-0">
-                                    <label class="font-weight-semibold font-size-xs text-uppercase text-muted">{{ __('Subject') }}</label>
-                                    <select name="subject_id" class="form-control form-control-sm select">
+                                    <label class="font-weight-semibold font-size-xs text-uppercase text-muted" for="subject_id">{{ __('Subject') }}</label>
+                                    <select name="subject_id" class="form-control form-control-sm select" id="subject_id">
                                         <option value="">{{ __('All Subjects') }}</option>
                                         @foreach($subjects as $sub)
                                             <option {{ request('subject_id') == $sub->id ? 'selected' : '' }} value="{{ $sub->id }}">{{ $sub->name }}</option>
@@ -172,14 +172,14 @@
                         <table class="table table-striped table-hover">
                             <thead class="bg-light">
                                 <tr>
-                                    <th style="width: 50px;">#</th>
-                                    <th>{{ __('Title & Attachments') }}</th>
-                                    <th>{{ __('Class / Section') }}</th>
-                                    <th>{{ __('Subject') }}</th>
-                                    <th>{{ __('Uploaded By') }}</th>
-                                    <th>{{ __('Format / Size') }}</th>
-                                    <th>{{ __('Date') }}</th>
-                                    <th class="text-center" style="min-width: 170px;">{{ __('Action') }}</th>
+                                    <th scope="col" style="width: 50px;">#</th>
+                                    <th scope="col">{{ __('Title & Attachments') }}</th>
+                                    <th scope="col">{{ __('Class / Section') }}</th>
+                                    <th scope="col">{{ __('Subject') }}</th>
+                                    <th scope="col">{{ __('Uploaded By') }}</th>
+                                    <th scope="col">{{ __('Format / Size') }}</th>
+                                    <th scope="col">{{ __('Date') }}</th>
+                                    <th scope="col" class="text-center" style="min-width: 170px;">{{ __('Action') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -389,14 +389,14 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group mb-3">
-                                        <label class="font-weight-semibold text-dark">{{ __('Material Title') }} <span class="text-danger">*</span></label>
-                                        <input type="text" name="title" class="form-control" required value="{{ old('title') }}" placeholder="{{ __('e.g. Chapter 4 Thermodynamics Notes') }}">
+                                        <label class="font-weight-semibold text-dark" for="title">{{ __('Material Title') }} <span class="text-danger">*</span></label>
+                                        <input type="text" name="title" class="form-control" required value="{{ old('title') }}" placeholder="{{ __('e.g. Chapter 4 Thermodynamics Notes') }}" id="title">
                                     </div>
 
                                     <div class="row">
                                         <div class="col-md-6 mb-3">
-                                            <label class="font-weight-semibold text-dark">{{ __('Class') }} <span class="text-danger">*</span></label>
-                                            <select name="my_class_id" class="form-control select" required>
+                                            <label class="font-weight-semibold text-dark" for="my_class_id">{{ __('Class') }} <span class="text-danger">*</span></label>
+                                            <select name="my_class_id" class="form-control select" required id="my_class_id">
                                                 <option value="">{{ __('Select Class') }}</option>
                                                 @foreach($classes as $c)
                                                     <option {{ old('my_class_id') == $c->id ? 'selected' : '' }} value="{{ $c->id }}">{{ $c->name }}</option>
@@ -405,8 +405,8 @@
                                         </div>
 
                                         <div class="col-md-6 mb-3">
-                                            <label class="font-weight-semibold text-dark">{{ __('Section (Optional)') }}</label>
-                                            <select name="section_id" class="form-control select">
+                                            <label class="font-weight-semibold text-dark" for="section_id">{{ __('Section (Optional)') }}</label>
+                                            <select name="section_id" class="form-control select" id="section_id">
                                                 <option value="">{{ __('All Sections') }}</option>
                                                 @if(isset($sections))
                                                     @foreach($sections as $sec)
@@ -432,7 +432,7 @@
 
                                 <div class="col-md-6">
                                     <div class="form-group mb-3">
-                                        <label class="font-weight-semibold text-dark">{{ __('Files Upload (Multiple Allowed)') }} <span class="text-danger">*</span></label>
+                                        <label class="font-weight-semibold text-dark" for="study_material_files">{{ __('Files Upload (Multiple Allowed)') }} <span class="text-danger">*</span></label>
                                         <input type="file"
                                                id="study_material_files"
                                                name="material_files[]"
@@ -444,7 +444,7 @@
                                     </div>
 
                                     <div class="form-group mb-3">
-                                        <label class="font-weight-semibold text-dark">{{ __('Photos Upload (Multiple Allowed)') }}</label>
+                                        <label class="font-weight-semibold text-dark" for="study_material_photos">{{ __('Photos Upload (Multiple Allowed)') }}</label>
                                         <input type="file"
                                                id="study_material_photos"
                                                name="photos[]"
@@ -456,8 +456,8 @@
                                     </div>
 
                                     <div class="form-group mb-3">
-                                        <label class="font-weight-semibold text-dark">{{ __('Description / Instructions') }}</label>
-                                        <textarea name="description" rows="4" class="form-control" placeholder="{{ __('Optional reading instructions or summary') }}">{{ old('description') }}</textarea>
+                                        <label class="font-weight-semibold text-dark" for="description">{{ __('Description / Instructions') }}</label>
+                                        <textarea name="description" rows="4" class="form-control" placeholder="{{ __('Optional reading instructions or summary') }}" id="description">{{ old('description') }}</textarea>
                                     </div>
 
                                     <div class="text-right border-top pt-3">

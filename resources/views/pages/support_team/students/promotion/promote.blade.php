@@ -17,13 +17,13 @@
     <table class="table table-striped">
         <thead>
         <tr>
-            <th>#</th>
-            <th>{{ __('Photo') }}</th>
-            <th>{{ __('Name') }}</th>
-            <th>{{ __('Current Session') }}</th>
-            <th>{{ __('Latest SGPA') }}</th>
-            <th>{{ __('Pending Backlogs') }}</th>
-            <th>{{ __('Action') }}</th>
+            <th scope="col">#</th>
+            <th scope="col">{{ __('Photo') }}</th>
+            <th scope="col">{{ __('Name') }}</th>
+            <th scope="col">{{ __('Current Session') }}</th>
+            <th scope="col">{{ __('Latest SGPA') }}</th>
+            <th scope="col">{{ __('Pending Backlogs') }}</th>
+            <th scope="col">{{ __('Action') }}</th>
         </tr>
         </thead>
         <tbody>
@@ -34,7 +34,7 @@
             @endphp
             <tr>
                 <td>{{ $loop->iteration }}</td>
-                <td><img class="rounded-circle" style="height: 30px; width: 30px;" src="{{ $sr->user->photo }}" alt="img"></td>
+                <td><img class="rounded-circle" style="height: 30px; width: 30px;" src="{{ $sr->user->photo }}" alt=""></td>
                 <td>
                     <div class="font-weight-semibold">{{ $sr->user->name }}</div>
                     <span class="sms-code-pill">{{ $sr->adm_no }}</span>

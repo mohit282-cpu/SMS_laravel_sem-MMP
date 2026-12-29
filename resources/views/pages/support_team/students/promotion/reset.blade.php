@@ -22,13 +22,13 @@
             <table id="promotions-list" class="table datatable-button-html5-columns">
                 <thead>
                 <tr>
-                    <th>S/N</th>
-                    <th>{{ __('Photo') }}</th>
-                    <th>{{ __('Name') }}</th>
-                    <th>{{ __('From Class') }}</th>
-                    <th>{{ __('To Class') }}</th>
-                    <th>{{ __('Status') }}</th>
-                    <th>{{ __('Action') }}</th>
+                    <th scope="col">S/N</th>
+                    <th scope="col">{{ __('Photo') }}</th>
+                    <th scope="col">{{ __('Name') }}</th>
+                    <th scope="col">{{ __('From Class') }}</th>
+                    <th scope="col">{{ __('To Class') }}</th>
+                    <th scope="col">{{ __('Status') }}</th>
+                    <th scope="col">{{ __('Action') }}</th>
                 </tr>
                 </thead>
                 <tbody>

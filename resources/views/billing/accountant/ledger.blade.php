@@ -89,14 +89,14 @@
             <table class="table table-hover mb-0">
                 <thead class="thead-light">
                     <tr>
-                        <th>{{ __('Ref') }}</th>
-                        <th>{{ __('Fee Item') }}</th>
-                        <th class="text-right">{{ __('Billed') }}</th>
-                        <th class="text-right">{{ __('Discount') }}</th>
-                        <th class="text-right">{{ __('Paid') }}</th>
-                        <th class="text-right">{{ __('Remaining Due') }}</th>
-                        <th>{{ __('Status') }}</th>
-                        <th class="text-right">{{ __('Actions') }}</th>
+                        <th scope="col">{{ __('Ref') }}</th>
+                        <th scope="col">{{ __('Fee Item') }}</th>
+                        <th scope="col" class="text-right">{{ __('Billed') }}</th>
+                        <th scope="col" class="text-right">{{ __('Discount') }}</th>
+                        <th scope="col" class="text-right">{{ __('Paid') }}</th>
+                        <th scope="col" class="text-right">{{ __('Remaining Due') }}</th>
+                        <th scope="col">{{ __('Status') }}</th>
+                        <th scope="col" class="text-right">{{ __('Actions') }}</th>
                     </tr>
                 </thead>
                 <tbody id="payable-items-body">
@@ -176,14 +176,14 @@
             <table class="table table-hover mb-0">
                 <thead class="thead-light">
                     <tr>
-                        <th>{{ __('Receipt No') }}</th>
-                        <th>{{ __('Date') }}</th>
-                        <th>{{ __('Fee Item') }}</th>
-                        <th>{{ __('Method') }}</th>
-                        <th>{{ __('Reference') }}</th>
-                        <th class="text-right">{{ __('Amount Paid') }}</th>
-                        <th class="text-right">{{ __('Balance After') }}</th>
-                        <th class="text-right">{{ __('Receipt') }}</th>
+                        <th scope="col">{{ __('Receipt No') }}</th>
+                        <th scope="col">{{ __('Date') }}</th>
+                        <th scope="col">{{ __('Fee Item') }}</th>
+                        <th scope="col">{{ __('Method') }}</th>
+                        <th scope="col">{{ __('Reference') }}</th>
+                        <th scope="col" class="text-right">{{ __('Amount Paid') }}</th>
+                        <th scope="col" class="text-right">{{ __('Balance After') }}</th>
+                        <th scope="col" class="text-right">{{ __('Receipt') }}</th>
                     </tr>
                 </thead>
                 <tbody id="paid-receipts-body">
@@ -227,12 +227,12 @@
             <table class="table table-hover mb-0">
                 <thead class="thead-light">
                     <tr>
-                        <th>{{ __('Ref') }}</th>
-                        <th>{{ __('Fee Item') }}</th>
-                        <th class="text-right">{{ __('Net Payable') }}</th>
-                        <th class="text-right">{{ __('Total Paid') }}</th>
-                        <th>{{ __('Status') }}</th>
-                        <th class="text-right">{{ __('Actions') }}</th>
+                        <th scope="col">{{ __('Ref') }}</th>
+                        <th scope="col">{{ __('Fee Item') }}</th>
+                        <th scope="col" class="text-right">{{ __('Net Payable') }}</th>
+                        <th scope="col" class="text-right">{{ __('Total Paid') }}</th>
+                        <th scope="col">{{ __('Status') }}</th>
+                        <th scope="col" class="text-right">{{ __('Actions') }}</th>
                     </tr>
                 </thead>
                 <tbody id="cleared-items-body">
@@ -270,28 +270,28 @@
                 </div>
                 <div class="modal-body">
                     <div class="form-group">
-                        <label class="font-weight-semibold">{{ __('Fee Structure') }}</label>
-                        <select name="payment_id" class="form-control" data-smart-search="fee_structure" data-class-id="{{ $sr->my_class_id }}" data-placeholder="{{ __('Search fee structure by title or code...') }}" required>
+                        <label class="font-weight-semibold" for="payment_id">{{ __('Fee Structure') }}</label>
+                        <select id="payment_id" name="payment_id" class="form-control" data-smart-search="fee_structure" data-class-id="{{ $sr->my_class_id }}" data-placeholder="{{ __('Search fee structure by title or code...') }}" required>
                             <option value="">{{ __('Select Fee Item') }}</option>
                         </select>
                     </div>
                     <div class="row">
                         <div class="col-md-6 form-group">
-                            <label class="font-weight-semibold">{{ __('Custom Amount Override (Optional)') }}</label>
-                            <input type="number" step="0.01" min="0" name="amount_override" class="form-control" placeholder="{{ __('Leave blank for default') }}">
+                            <label class="font-weight-semibold" for="amount_override">{{ __('Custom Amount Override (Optional)') }}</label>
+                            <input type="number" step="0.01" min="0" name="amount_override" class="form-control" placeholder="{{ __('Leave blank for default') }}" id="amount_override">
                         </div>
                         <div class="col-md-6 form-group">
-                            <label class="font-weight-semibold">{{ __('Discount / Concession') }}</label>
-                            <input type="number" step="0.01" min="0" name="discount_amt" class="form-control" value="0">
+                            <label class="font-weight-semibold" for="discount_amt">{{ __('Discount / Concession') }}</label>
+                            <input type="number" step="0.01" min="0" name="discount_amt" class="form-control" value="0" id="discount_amt">
                         </div>
                     </div>
                     <div class="form-group">
-                        <label class="font-weight-semibold">{{ __('Waiver / Adjustment Reason') }}</label>
-                        <input type="text" name="waiver_reason" class="form-control" maxlength="255">
+                        <label class="font-weight-semibold" for="waiver_reason">{{ __('Waiver / Adjustment Reason') }}</label>
+                        <input type="text" name="waiver_reason" class="form-control" maxlength="255" id="waiver_reason">
                     </div>
                     <div class="form-group mb-0">
-                        <label class="font-weight-semibold">{{ __('Remarks') }}</label>
-                        <textarea name="remarks" class="form-control" rows="2" maxlength="500"></textarea>
+                        <label class="font-weight-semibold" for="remarks">{{ __('Remarks') }}</label>
+                        <textarea name="remarks" class="form-control" rows="2" maxlength="500" id="remarks"></textarea>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -315,24 +315,24 @@
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-6 form-group">
-                            <label class="font-weight-semibold">{{ __('Billed Amount Override') }}</label>
+                            <label class="font-weight-semibold" for="edit-amount-override">{{ __('Billed Amount Override') }}</label>
                             <input type="number" step="0.01" min="0" name="amount_override" id="edit-amount-override" class="form-control">
                         </div>
                         <div class="col-md-6 form-group">
-                            <label class="font-weight-semibold">{{ __('Discount / Concession') }}</label>
+                            <label class="font-weight-semibold" for="edit-discount-amt">{{ __('Discount / Concession') }}</label>
                             <input type="number" step="0.01" min="0" name="discount_amt" id="edit-discount-amt" class="form-control" required>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label class="font-weight-semibold">{{ __('Waiver / Adjustment Reason') }}</label>
+                        <label class="font-weight-semibold" for="edit-waiver-reason">{{ __('Waiver / Adjustment Reason') }}</label>
                         <input type="text" name="waiver_reason" id="edit-waiver-reason" class="form-control" maxlength="255">
                     </div>
                     <div class="form-group">
-                        <label class="font-weight-semibold">{{ __('Due Date') }}</label>
+                        <label class="font-weight-semibold" for="edit-due-date">{{ __('Due Date') }}</label>
                         <input type="date" name="due_date" id="edit-due-date" class="form-control">
                     </div>
                     <div class="form-group mb-0">
-                        <label class="font-weight-semibold">{{ __('Remarks') }}</label>
+                        <label class="font-weight-semibold" for="edit-remarks">{{ __('Remarks') }}</label>
                         <textarea name="remarks" id="edit-remarks" class="form-control" rows="2" maxlength="500"></textarea>
                     </div>
                 </div>
@@ -358,12 +358,12 @@
                     <div class="alert alert-danger d-none" id="pay-modal-error"></div>
                     <div class="row">
                         <div class="col-md-6 form-group">
-                            <label class="font-weight-semibold">{{ __('Amount Paid (NPR)') }} <span class="text-danger">*</span></label>
+                            <label class="font-weight-semibold" for="pay-amt-input">{{ __('Amount Paid (NPR)') }} <span class="text-danger">*</span></label>
                             <input type="number" step="0.01" min="0.01" name="amt_paid" id="pay-amt-input" class="form-control" required>
                             <small class="text-muted">{{ __('Max remaining') }}: <strong id="pay-max-remaining">0.00</strong></small>
                         </div>
                         <div class="col-md-6 form-group">
-                            <label class="font-weight-semibold">{{ __('Payment Method') }}</label>
+                            <label class="font-weight-semibold" for="pay-method-select">{{ __('Payment Method') }}</label>
                             <select name="payment_method" id="pay-method-select" class="form-control">
                                 @foreach($paymentMethods as $method)
                                     <option value="{{ $method }}">{{ $method }}</option>
@@ -373,16 +373,16 @@
                     </div>
                     <div class="row">
                         <div class="col-md-6 form-group">
-                            <label class="font-weight-semibold">{{ __('Reference / Transaction No') }}</label>
+                            <label class="font-weight-semibold" for="pay-reference-no">{{ __('Reference / Transaction No') }}</label>
                             <input type="text" name="reference_no" id="pay-reference-no" class="form-control" maxlength="100">
                         </div>
                         <div class="col-md-6 form-group">
-                            <label class="font-weight-semibold">{{ __('Payment Date') }}</label>
-                            <input type="date" name="payment_date" id="pay-date-input" class="form-control" value="{{ date('Y-m-d') }}">
+                            <label class="font-weight-semibold" for="pay-date-input">{{ __('Payment Date') }}</label>
+                            <input type="date" name="payment_date" id="pay-date-input" class="form-control" value="{{ old('payment_date', date('Y-m-d')) }}">
                         </div>
                     </div>
                     <div class="form-group mb-0">
-                        <label class="font-weight-semibold">{{ __('Receipt Remarks') }}</label>
+                        <label class="font-weight-semibold" for="pay-remarks">{{ __('Receipt Remarks') }}</label>
                         <textarea name="remarks" id="pay-remarks" class="form-control" rows="2" maxlength="500"></textarea>
                     </div>
                 </div>
