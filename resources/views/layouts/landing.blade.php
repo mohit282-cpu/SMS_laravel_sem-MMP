@@ -102,7 +102,7 @@
             <div class="footer-grid">
                 <div>
                     <div class="footer-brand">
-                        <img src="{{ Qs::getSchoolLogo($settings['landing_logo'] ?? 'landing_assets/uploads/mmp_brand_logo.png') }}" alt="{{ $settings['system_name'] ?? 'Manmohan Memorial Polytechnic' }} Logo">
+                        <img src="{{ Qs::getSchoolLogo($settings['landing_logo'] ?? 'landing_assets/uploads/mmp_brand_logo.png') }}" alt="{{ $settings['system_name'] ?? 'Manmohan Memorial Polytechnic' }} Logo" loading="lazy" decoding="async">
                         <h2>{{ $settings['system_name'] ?? 'Manmohan Memorial Polytechnic' }}</h2>
                     </div>
                     <p class="footer-p prose-constrained-sm">{{ !empty($settings['landing_footer_bio']) ? $settings['landing_footer_bio'] : 'Manmohan Memorial Polytechnic (Budhiganga-4, Morang) — Best Technical College in Koshi Province, CTEVT-affiliated constituent college of Manmohan Technical University (MTU).' }}</p>
@@ -146,7 +146,7 @@
                     &copy; {{ date('Y') }} {{ $settings['system_name'] ?? 'Manmohan Memorial Polytechnic' }}. All Rights Reserved.
                     <span class="d-inline-flex align-items-center" style="display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; opacity: 0.9;">
                         <span>&bull; Powered by</span>
-                        <img src="{{ asset('assets/images/brand/sovryx-icon.png') }}" alt="Sovryx Tech" style="height: 18px; width: auto; background: #ffffff; border-radius: 4px; padding: 1px 2px;">
+                        <img src="{{ asset('assets/images/brand/sovryx-icon.png') }}" alt="Sovryx Tech" loading="lazy" decoding="async" width="18" height="18" style="height: 18px; width: 18px; object-fit: contain; background: #ffffff; border-radius: 4px; padding: 1px 2px;">
                         <strong>Sovryx Tech</strong>
                     </span>
                 </div>

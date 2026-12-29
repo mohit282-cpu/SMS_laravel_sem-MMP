@@ -28,7 +28,7 @@ class PwaController extends Controller
 
         return response()->json($manifest)
             ->header('Content-Type', 'application/manifest+json; charset=utf-8')
-            ->header('Cache-Control', 'public, max-age=3600');
+            ->header('Cache-Control', 'no-cache, no-store, must-revalidate');
     }
 
     /**
@@ -38,7 +38,7 @@ class PwaController extends Controller
     {
         return response()
             ->view('pages.pwa.offline', [
-                'systemName' => Qs::getSystemName() ?: config('app.name', 'School Management System Academy'),
+                'systemName' => Qs::getSystemName() ?: config('app.name', 'Manmohan Memorial Polytechnic'),
             ])
             ->header('Cache-Control', 'public, max-age=86400');
     }

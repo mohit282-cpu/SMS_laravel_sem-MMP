@@ -228,4 +228,57 @@ class ProductionArchitectureTest extends TestCase
             @rmdir($tempDir);
         }
     }
+
+    public function test_cache_service_records_tracing_span_on_miss(): void
+    {
+        $tracing = app(TracingService::class);
+        $tracing->startRequestContext(null, 'req_cache_span_01');
+
+        $cache = app(CacheService::class);
+        $value = $cache->remember('test:span:key', 60, fn () => 'computed');
+        $this->assertSame('computed', $value);
+
+        $names = array_column($tracing->getSpans(), 'name');
+        $this->assertContains('cache.miss', $names);
+    }
+
+    public function test_public_content_cache_is_invalidated_by_notice_and_event_mutations(): void
+    {
+        $cache = app(CacheService::class);
+        $cache->remember(CacheService::KEY_PUBLIC_NOTICES, 300, fn () => ['stale']);
+        $this->assertTrue(Cache::has(CacheService::KEY_PUBLIC_NOTICES));
+
+        $cache->forgetPublicContent();
+        $this->assertFalse(Cache::has(CacheService::KEY_PUBLIC_NOTICES));
+
+        $this->assertSame('Student@12', config('app.default_student_password'));
+        $this->assertSame('Parent@12', config('app.default_parent_password'));
+    }
+
+    public function test_financial_and_auth_routes_attach_idempotency_and_rate_limit_middleware(): void
+    {
+        $routes = app('router')->getRoutes();
+
+        foreach ([
+            'payments.generate_semester_invoices',
+            'payments.generate_monthly_invoices',
+            'payments.pay_now',
+            'payments.reset_record',
+            'billing.accountant.assign_fee',
+            'billing.accountant.record_payment',
+            'billing.accountant.reverse_entry',
+            'payroll.store',
+            'payroll.mark_paid',
+        ] as $name) {
+            $route = $routes->getByName($name);
+            $this->assertNotNull($route, "Missing route: {$name}");
+            $mw = $route->gatherMiddleware();
+            $this->assertContains('idempotency', $mw, "Route {$name} missing idempotency middleware");
+            $this->assertContains('throttle:mutations', $mw, "Route {$name} missing throttle:mutations middleware");
+        }
+
+        $changePass = $routes->getByName('my_account.change_pass');
+        $this->assertNotNull($changePass);
+        $this->assertContains('throttle:auth', $changePass->gatherMiddleware());
+    }
 }

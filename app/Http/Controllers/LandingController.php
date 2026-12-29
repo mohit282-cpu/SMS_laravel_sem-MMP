@@ -43,22 +43,28 @@ class LandingController extends Controller
     public function index()
     {
         $settings = $this->getCommonSettings();
+        $cache = app(\App\Services\CacheService::class);
+        $ttl = (int) config('cache.ttls.public', 300);
 
         // Fetch latest 3 campus events explicitly published and visible to guests
-        $recentEvents = Event::visibleTo(null)
-            ->orderBy('id', 'desc')
-            ->take(3)
-            ->get();
+        $recentEvents = $cache->remember(\App\Services\CacheService::KEY_PUBLIC_EVENTS, $ttl, function () {
+            return Event::visibleTo(null)
+                ->orderBy('id', 'desc')
+                ->take(3)
+                ->get();
+        });
 
         // Fetch latest 6 published public notices for the homepage Notice Board
-        $recentNotices = Notice::published()
-            ->where(function ($q) {
-                $q->where('role_visibility', 'all')
-                  ->orWhereNull('role_visibility');
-            })
-            ->orderBy('id', 'desc')
-            ->take(6)
-            ->get();
+        $recentNotices = $cache->remember(\App\Services\CacheService::KEY_PUBLIC_NOTICES, $ttl, function () {
+            return Notice::published()
+                ->where(function ($q) {
+                    $q->where('role_visibility', 'all')
+                      ->orWhereNull('role_visibility');
+                })
+                ->orderBy('id', 'desc')
+                ->take(6)
+                ->get();
+        });
 
         return view('landing.index', compact('settings', 'recentEvents', 'recentNotices'));
     }

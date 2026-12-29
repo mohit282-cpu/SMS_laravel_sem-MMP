@@ -196,16 +196,17 @@ php artisan db:seed --class=DormsTableSeeder --force
 php artisan college:seed --full
 php artisan db:seed --class=MmpWebsiteSeeder --force
 
-# 3. Link storage and warm config/view caches
+# 3. Link storage and warm config/route/view caches
 php artisan storage:link
 php artisan config:cache
+php artisan route:cache
 php artisan view:cache
 
 # 4. Run locally
 php artisan serve
 ```
 
-> **Note:** `routes/web.php` includes closure routes (`/sitemap.xml`, `/media/storage/{path}`), so use `config:cache` and `view:cache` rather than `route:cache`.
+> **Production Caches:** All closure routes have been moved to `UtilityController` and `TrustProxies` reads from `config()`, so `config:cache`, `route:cache`, and `view:cache` all succeed cleanly.
 >
 > **Production Web Push:** Generate VAPID keys and add `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, and `VAPID_SUBJECT` to `.env`:
 > ```bash

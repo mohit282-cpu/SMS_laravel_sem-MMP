@@ -161,8 +161,12 @@ class Qs
 
     public static function hash($id)
     {
-        $salt = hash_hmac('sha256', 'sms_hash_id', (string) config('app.key', 'sms_fallback_key'));
-        $hash = new Hashids($salt, 14);
+        $configuredSalt = (string) config('app.hashids.salt', '');
+        $salt = $configuredSalt !== ''
+            ? $configuredSalt
+            : hash_hmac('sha256', 'sms_hash_id', (string) config('app.key', 'sms_fallback_key'));
+        $length = max(8, (int) config('app.hashids.length', 14));
+        $hash = new Hashids($salt, $length);
         return $hash->encode($id);
     }
 
@@ -196,8 +200,12 @@ class Qs
 
     public static function decodeHash($str, $toString = true)
     {
-        $salt = hash_hmac('sha256', 'sms_hash_id', (string) config('app.key', 'sms_fallback_key'));
-        $hash = new Hashids($salt, 14);
+        $configuredSalt = (string) config('app.hashids.salt', '');
+        $salt = $configuredSalt !== ''
+            ? $configuredSalt
+            : hash_hmac('sha256', 'sms_hash_id', (string) config('app.key', 'sms_fallback_key'));
+        $length = max(8, (int) config('app.hashids.length', 14));
+        $hash = new Hashids($salt, $length);
         $decoded = $hash->decode((string) $str);
         if (empty($decoded)) {
             // Backward compatibility fallback for legacy daily-salted links opened before upgrade

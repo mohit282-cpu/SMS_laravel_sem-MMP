@@ -128,6 +128,16 @@ return [
         'mutations' => (int) env('RATE_LIMIT_MUTATIONS', 30),
     ],
 
+    'default_student_password' => env('DEFAULT_STUDENT_PASSWORD', 'Student@12'),
+    'default_parent_password' => env('DEFAULT_PARENT_PASSWORD', 'Parent@12'),
+
+    'trusted_proxies' => env('TRUSTED_PROXIES', ''),
+
+    'hashids' => [
+        'salt' => env('HASHIDS_SALT', ''),
+        'length' => (int) env('HASHIDS_LENGTH', 14),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Autoloaded Service Providers

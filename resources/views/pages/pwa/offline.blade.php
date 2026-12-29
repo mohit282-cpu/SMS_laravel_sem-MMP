@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="theme-color" content="#0A1931">
-    <title>{{ __('Offline Mode') }} | {{ Qs::getSystemName() ?: config('app.name', 'School Management System Academy') }}</title>
+    <title>{{ __('Offline Mode') }} | {{ Qs::getSystemName() ?: config('app.name', 'Manmohan Memorial Polytechnic') }}</title>
 
     <link rel="icon" type="image/png" href="{{ Qs::getSiteFavicon() }}">
     <link rel="icon" type="image/png" sizes="512x512" href="{{ Qs::versionedAsset('assets/images/icons/icon-maskable-512x512.png') }}">
@@ -130,7 +130,7 @@
             {{ __('Offline Mode / अफलाइन मोड') }}
         </span>
 
-        <h3 class="font-weight-bold mb-2">{{ Qs::getSystemName() ?: config('app.name', 'School Management System Academy') }}</h3>
+        <h3 class="font-weight-bold mb-2">{{ Qs::getSystemName() ?: config('app.name', 'Manmohan Memorial Polytechnic') }}</h3>
         <p class="text-muted">
             {{ __('You are currently disconnected from the internet. The portal has preserved your offline shell and cached resources.') }}
         </p>

@@ -17,6 +17,8 @@ class CacheService
 {
     public const KEY_SETTINGS_MAP = 'sms:v1:settings:map';
     public const KEY_SETTINGS_ALL = 'sms:v1:settings:all';
+    public const KEY_PUBLIC_EVENTS = 'sms:v1:public:recent_events';
+    public const KEY_PUBLIC_NOTICES = 'sms:v1:public:recent_notices';
 
     /**
      * Retrieve an item from cache or compute and store it with a bounded TTL.
@@ -31,7 +33,12 @@ class CacheService
         $ttl = max(1, $ttlSeconds);
 
         try {
-            return Cache::remember($key, $ttl, $callback);
+            return Cache::remember($key, $ttl, function () use ($key, $callback) {
+                if (app()->bound(TracingService::class)) {
+                    return app(TracingService::class)->span('cache.miss', $callback, ['cache.key' => $key]);
+                }
+                return $callback();
+            });
         } catch (Throwable $e) {
             Log::warning('CacheService read/write failed; falling back to origin', [
                 'cache_key' => $key,
@@ -91,6 +98,14 @@ class CacheService
     public function forgetSettings(): void
     {
         $this->forget(self::KEY_SETTINGS_MAP, self::KEY_SETTINGS_ALL);
+    }
+
+    /**
+     * Invalidate cached public landing portal lists (events & notices).
+     */
+    public function forgetPublicContent(): void
+    {
+        $this->forget(self::KEY_PUBLIC_EVENTS, self::KEY_PUBLIC_NOTICES);
     }
 
     /**

@@ -128,7 +128,7 @@ class StudentRecordController extends Controller
         while (User::where('code', $data['code'])->exists()) {
             $data['code'] = strtoupper(Str::random(10));
         }
-        $defaultStudentPassword = 'Student@12';
+        $defaultStudentPassword = (string) config('app.default_student_password', 'Student@12');
         $data['password'] = Hash::make($defaultStudentPassword);
         $data['photo'] = Qs::getDefaultUserImage();
         $adm_no = $req->filled('adm_no') ? strtoupper(trim((string) $req->adm_no)) : null;
@@ -176,7 +176,7 @@ class StudentRecordController extends Controller
             $parentAccountAction = 'none';
             $parentUser = null;
             $activationToken = null;
-            $defaultParentPassword = 'Parent@12';
+            $defaultParentPassword = (string) config('app.default_parent_password', 'Parent@12');
 
             // Priority A: Explicitly chosen existing parent from dropdown
             if (!empty($req->my_parent_id)) {

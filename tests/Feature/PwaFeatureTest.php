@@ -294,8 +294,8 @@ class PwaFeatureTest extends TestCase
     {
         $manifestRes = $this->get('/manifest.json');
         $manifestRes->assertStatus(200);
-        $this->assertStringContainsString('max-age=3600', $manifestRes->headers->get('Cache-Control'));
-        $this->assertStringContainsString('public', $manifestRes->headers->get('Cache-Control'));
+        $this->assertStringContainsString('no-cache', $manifestRes->headers->get('Cache-Control'));
+        $this->assertStringContainsString('must-revalidate', $manifestRes->headers->get('Cache-Control'));
 
         $offlineRes = $this->get('/offline');
         $offlineRes->assertStatus(200);

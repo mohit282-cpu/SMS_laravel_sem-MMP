@@ -14,8 +14,8 @@ class PwaService
      */
     public function getManifest(): array
     {
-        $systemName = Qs::getSystemName() ?: config('app.name', 'School Management System Academy');
-        $shortName = Qs::getSetting('system_title') ?: 'SMS Academy';
+        $systemName = Qs::getSystemName() ?: config('app.name', 'Manmohan Memorial Polytechnic');
+        $shortName = Qs::getSetting('system_title') ?: 'MMP Portal';
         $baseUrl = url('/');
         $basePath = parse_url($baseUrl, PHP_URL_PATH) ?: '';
         $startUrl = rtrim($baseUrl, '/') . '/dashboard?pwa=1';
@@ -24,7 +24,7 @@ class PwaService
         return [
             'name' => $systemName,
             'short_name' => $shortName,
-            'description' => 'Comprehensive localized School Management System for Nepal with offline readiness, attendance, and student tracking.',
+            'description' => 'Manmohan Memorial Polytechnic (CTEVT 6-Semester Diploma) Campus Portal with offline readiness, attendance, routines, and student tracking.',
             'start_url' => $startUrl,
             'scope' => $scope,
             'display' => 'standalone',

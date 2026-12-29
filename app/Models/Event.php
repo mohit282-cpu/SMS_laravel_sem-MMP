@@ -322,4 +322,14 @@ class Event extends Model
     {
         return app(\App\Services\EventNotificationService::class)->getEligibleUserIds($this);
     }
+
+    protected static function booted(): void
+    {
+        $flush = static function (): void {
+            app(\App\Services\CacheService::class)->forgetPublicContent();
+        };
+
+        static::saved($flush);
+        static::deleted($flush);
+    }
 }

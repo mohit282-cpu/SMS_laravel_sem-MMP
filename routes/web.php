@@ -7,26 +7,7 @@ Route::group(['middleware' => 'no_store'], function () {
 
 Route::get('/privacy-policy', 'HomeController@privacy_policy')->name('privacy_policy');
 Route::get('/terms-of-use', 'HomeController@terms_of_use')->name('terms_of_use');
-Route::get('/sitemap.xml', function () {
-    $urls = [
-        route('landing.home'),
-        route('landing.about'),
-        route('landing.events'),
-        route('landing.contact'),
-        route('admissions.results'),
-        route('privacy_policy'),
-        route('terms_of_use'),
-    ];
-
-    $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n"
-        . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
-    foreach ($urls as $loc) {
-        $xml .= '  <url><loc>' . htmlspecialchars($loc, ENT_XML1, 'UTF-8') . "</loc></url>\n";
-    }
-    $xml .= '</urlset>';
-
-    return response($xml, 200)->header('Content-Type', 'application/xml; charset=utf-8');
-})->name('sitemap');
+Route::get('/sitemap.xml', 'UtilityController@sitemap')->name('sitemap');
 Route::get('/locale/{lang}', 'HomeController@set_locale')->name('set_locale');
 Route::get('/health', 'HealthCheckController@check')->name('health');
 Route::get('/ready', 'HealthCheckController@readiness')->name('ready');
@@ -41,27 +22,14 @@ Route::get('/offline', 'PwaController@offline')->name('pwa.offline');
 Route::get('/sw.js', 'PwaController@serviceWorker')->name('pwa.sw');
 
 /* Custom Error Page URLs */
-Route::get('/errors/{code}', function ($code) {
-    $data = [];
-    if ($code === '503' && request()->filled('reason')) {
-        $data['reason'] = (string) request('reason');
-    }
-    return response()->view("errors.{$code}", $data, (int) $code);
-})->where('code', '400|401|403|404|405|419|422|429|500|502|503|504')->name('errors.show');
+Route::get('/errors/{code}', 'UtilityController@errorPage')
+    ->where('code', '400|401|403|404|405|419|422|429|500|502|503|504')
+    ->name('errors.show');
 
 /* Public Institutional School Website & Admissions Desk */
-Route::get('/media/storage/{path}', function ($path) {
-    $base = realpath(storage_path('app/public'));
-    if (!$base) {
-        abort(404);
-    }
-    $cleanPath = ltrim(str_replace(['\\', "\0"], ['/', ''], $path), '/');
-    $fullPath = realpath($base . DIRECTORY_SEPARATOR . $cleanPath);
-    if (!$fullPath || !str_starts_with($fullPath, $base . DIRECTORY_SEPARATOR) || !is_file($fullPath)) {
-        abort(404);
-    }
-    return response()->file($fullPath);
-})->where('path', '.*')->name('storage.public');
+Route::get('/media/storage/{path}', 'UtilityController@publicStorageMedia')
+    ->where('path', '.*')
+    ->name('storage.public');
 
 Route::get('/', 'LandingController@index')->name('landing.home');
 Route::get('/about', 'LandingController@about')->name('landing.about');
@@ -86,7 +54,7 @@ Route::group(['middleware' => ['auth', 'no_store']], function () {
     Route::group(['prefix' => 'my_account'], function() {
         Route::get('/', 'MyAccountController@edit_profile')->name('my_account');
         Route::put('/', 'MyAccountController@update_profile')->name('my_account.update');
-        Route::put('/change_password', 'MyAccountController@change_pass')->name('my_account.change_pass');
+        Route::put('/change_password', 'MyAccountController@change_pass')->name('my_account.change_pass')->middleware('throttle:auth');
     });
 
     /*************** Support Team *****************/
@@ -94,7 +62,7 @@ Route::group(['middleware' => ['auth', 'no_store']], function () {
 
         /*************** Students *****************/
         Route::group(['prefix' => 'students'], function(){
-            Route::post('reset_pass/{st_id}', 'StudentRecordController@reset_pass')->name('st.reset_pass')->middleware('teamSA');
+            Route::post('reset_pass/{st_id}', 'StudentRecordController@reset_pass')->name('st.reset_pass')->middleware(['teamSA', 'throttle:auth']);
             Route::get('graduated', 'StudentRecordController@graduated')->name('students.graduated')->middleware('teamSA');
             Route::put('not_graduated/{id}', 'StudentRecordController@not_graduated')->name('st.not_graduated')->middleware('teamSA');
             Route::get('list/{class_id}', 'StudentRecordController@listByClass')->name('students.list')->middleware('teamSAT');
@@ -171,9 +139,9 @@ Route::group(['middleware' => ['auth', 'no_store']], function () {
         /*************** Pre-Billing Fee Setup & Reports *****************/
         Route::group(['prefix' => 'payments'], function(){
             Route::get('semester_billing', 'PaymentController@semester_billing')->name('payments.semester_billing');
-            Route::post('generate_semester_invoices', 'PaymentController@generate_semester_invoices')->name('payments.generate_semester_invoices');
+            Route::post('generate_semester_invoices', 'PaymentController@generate_semester_invoices')->name('payments.generate_semester_invoices')->middleware(['idempotency', 'throttle:mutations']);
             Route::get('monthly_billing', 'PaymentController@monthly_billing')->name('payments.monthly_billing');
-            Route::post('generate_monthly_invoices', 'PaymentController@generate_monthly_invoices')->name('payments.generate_monthly_invoices');
+            Route::post('generate_monthly_invoices', 'PaymentController@generate_monthly_invoices')->name('payments.generate_monthly_invoices')->middleware(['idempotency', 'throttle:mutations']);
             Route::get('reports', 'PaymentController@reports')->name('payments.reports');
             Route::post('select_year', 'PaymentController@select_year')->name('payments.select_year');
 
@@ -183,8 +151,8 @@ Route::group(['middleware' => ['auth', 'no_store']], function () {
             Route::get('invoice/{id}/{year?}', '\App\Http\Controllers\Billing\AccountantBillingController@ledger')->name('payments.invoice')->where('year', '.*');
             Route::get('receipts/{id}', '\App\Http\Controllers\Billing\AccountantBillingController@legacyReceipts')->name('payments.receipts');
             Route::get('pdf_receipts/{id}', '\App\Http\Controllers\Billing\AccountantBillingController@legacyPdfReceipts')->name('payments.pdf_receipts');
-            Route::delete('reset_record/{id}', '\App\Http\Controllers\Billing\AccountantBillingController@reverseEntry')->name('payments.reset_record');
-            Route::post('pay_now/{id}', '\App\Http\Controllers\Billing\AccountantBillingController@recordPayment')->name('payments.pay_now');
+            Route::delete('reset_record/{id}', '\App\Http\Controllers\Billing\AccountantBillingController@reverseEntry')->name('payments.reset_record')->middleware(['idempotency', 'throttle:mutations']);
+            Route::post('pay_now/{id}', '\App\Http\Controllers\Billing\AccountantBillingController@recordPayment')->name('payments.pay_now')->middleware(['idempotency', 'throttle:mutations']);
         });
 
         /*************** Two-Sided Real-Time Billing Domain *****************/
@@ -199,10 +167,10 @@ Route::group(['middleware' => ['auth', 'no_store']], function () {
             Route::get('receipts/{receipt}', '\App\Http\Controllers\Billing\AccountantBillingController@receipt')->name('receipt.show');
 
             Route::group(['prefix' => 'accountant', 'as' => 'accountant.', 'middleware' => 'teamAccount'], function () {
-                Route::post('students/{student}/assign', '\App\Http\Controllers\Billing\AccountantBillingController@assignFee')->name('assign_fee');
-                Route::patch('entries/{record}', '\App\Http\Controllers\Billing\AccountantBillingController@updateEntry')->name('update_entry');
-                Route::post('entries/{record}/pay', '\App\Http\Controllers\Billing\AccountantBillingController@recordPayment')->name('record_payment');
-                Route::post('entries/{record}/reverse', '\App\Http\Controllers\Billing\AccountantBillingController@reverseEntry')->name('reverse_entry');
+                Route::post('students/{student}/assign', '\App\Http\Controllers\Billing\AccountantBillingController@assignFee')->name('assign_fee')->middleware(['idempotency', 'throttle:mutations']);
+                Route::patch('entries/{record}', '\App\Http\Controllers\Billing\AccountantBillingController@updateEntry')->name('update_entry')->middleware(['idempotency', 'throttle:mutations']);
+                Route::post('entries/{record}/pay', '\App\Http\Controllers\Billing\AccountantBillingController@recordPayment')->name('record_payment')->middleware(['idempotency', 'throttle:mutations']);
+                Route::post('entries/{record}/reverse', '\App\Http\Controllers\Billing\AccountantBillingController@reverseEntry')->name('reverse_entry')->middleware(['idempotency', 'throttle:mutations']);
             });
         });
 
@@ -415,8 +383,8 @@ Route::group(['middleware' => ['auth', 'no_store']], function () {
         Route::post('accounting/concessions', 'AccountingController@storeConcession')->name('accounting.concessions.store');
 
         Route::get('payroll', 'PayrollController@index')->name('payroll.index');
-        Route::post('payroll', 'PayrollController@store')->name('payroll.store');
-        Route::post('payroll/{id}/mark-paid', 'PayrollController@markPaid')->name('payroll.mark_paid');
+        Route::post('payroll', 'PayrollController@store')->name('payroll.store')->middleware(['idempotency', 'throttle:mutations']);
+        Route::post('payroll/{id}/mark-paid', 'PayrollController@markPaid')->name('payroll.mark_paid')->middleware(['idempotency', 'throttle:mutations']);
         Route::get('payroll/{id}/payslip', 'PayrollController@payslip')->name('payroll.payslip');
 
         Route::get('inventory', 'InventoryController@index')->name('inventory.index');

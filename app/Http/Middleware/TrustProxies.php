@@ -32,10 +32,10 @@ class TrustProxies extends Middleware
     {
         parent::__construct($config);
 
-        $trusted = env('TRUSTED_PROXIES');
+        $trusted = (string) $config->get('app.trusted_proxies', '');
         if ($trusted === '*' || $trusted === '**') {
             $this->proxies = $trusted;
-        } elseif (!empty($trusted)) {
+        } elseif ($trusted !== '') {
             $this->proxies = array_map('trim', explode(',', $trusted));
         } else {
             $this->proxies = null;

@@ -1,7 +1,7 @@
 {
-  "name": "School Management System Academy",
-  "short_name": "SMS Academy",
-  "description": "Comprehensive localized School Management System for Nepal with offline readiness, attendance, and student tracking.",
+  "name": "Manmohan Memorial Polytechnic",
+  "short_name": "MMP Portal",
+  "description": "Manmohan Memorial Polytechnic (CTEVT 6-Semester Diploma) Campus Portal with offline readiness, attendance, routines, and student tracking.",
   "start_url": "/dashboard?pwa=1",
   "scope": "/",
   "display": "standalone",
@@ -80,7 +80,7 @@
     {
       "name": "Dashboard",
       "short_name": "Dashboard",
-      "description": "Open school overview dashboard",
+      "description": "Open campus overview dashboard",
       "url": "dashboard",
       "icons": [
         {

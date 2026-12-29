@@ -122,4 +122,14 @@ class Notice extends Model
               ->orWhereNull('role_visibility');
         });
     }
+
+    protected static function booted(): void
+    {
+        $flush = static function (): void {
+            app(\App\Services\CacheService::class)->forgetPublicContent();
+        };
+
+        static::saved($flush);
+        static::deleted($flush);
+    }
 }

@@ -131,7 +131,7 @@
                             $principalImgPath = !empty($settings['principal_image']) ? $settings['principal_image'] : 'landing_assets/uploads/mmp_principal.jpg';
                             $principalImgSrc = str_starts_with($principalImgPath, 'http') ? $principalImgPath : (file_exists(public_path($principalImgPath)) ? asset($principalImgPath) : asset('landing_assets/uploads/mmp_principal.jpg'));
                         @endphp
-                        <img src="{{ $principalImgSrc }}" alt="{{ !empty($settings['principal_name']) ? $settings['principal_name'] : 'Er. Sudip Adhikary' }}" class="leader-avatar">
+                        <img src="{{ $principalImgSrc }}" alt="{{ !empty($settings['principal_name']) ? $settings['principal_name'] : 'Er. Sudip Adhikary' }}" class="leader-avatar" loading="lazy" decoding="async">
                         <div>
                             <h3>{{ !empty($settings['principal_name']) ? $settings['principal_name'] : 'Er. Sudip Adhikary' }}</h3>
                             <p>{{ !empty($settings['principal_title']) ? $settings['principal_title'] : 'Principal, Manmohan Memorial Polytechnic' }}</p>
@@ -148,7 +148,7 @@
                             $directorImgPath = !empty($settings['director_image']) ? $settings['director_image'] : 'landing_assets/uploads/mmp_president.jpg';
                             $directorImgSrc = str_starts_with($directorImgPath, 'http') ? $directorImgPath : (file_exists(public_path($directorImgPath)) ? asset($directorImgPath) : asset('landing_assets/uploads/mmp_president.jpg'));
                         @endphp
-                        <img src="{{ $directorImgSrc }}" alt="{{ !empty($settings['director_name']) ? $settings['director_name'] : 'Mr. Ishwor Pokharel' }}" class="leader-avatar">
+                        <img src="{{ $directorImgSrc }}" alt="{{ !empty($settings['director_name']) ? $settings['director_name'] : 'Mr. Ishwor Pokharel' }}" class="leader-avatar" loading="lazy" decoding="async">
                         <div>
                             <h3>{{ !empty($settings['director_name']) ? $settings['director_name'] : 'Mr. Ishwor Pokharel' }}</h3>
                             <p>{{ !empty($settings['director_title']) ? $settings['director_title'] : 'President, Manmohan Memorial Polytechnic' }}</p>
@@ -166,7 +166,7 @@
             <h3 id="pamphletModalTitle" style="font-size: 1.2rem; font-weight: 800; color: var(--primary-navy); margin: 0; text-align: left;">{{ $schoolName }} — Official Prospectus</h3>
             <button type="button" onclick="closePamphletModal()" aria-label="Close modal" style="background: none; border: none; font-size: 1.5rem; line-height: 1; cursor: pointer; color: var(--text-muted); padding: 0.25rem 0.5rem;">&times;</button>
         </div>
-        <img src="{{ $pamphletUrl }}" alt="Official Campus Prospectus" style="width: 100%; height: auto; border-radius: var(--radius-md); box-shadow: var(--shadow-lg);">
+        <img src="{{ $pamphletUrl }}" alt="Official Campus Prospectus" loading="lazy" decoding="async" style="width: 100%; height: auto; border-radius: var(--radius-md); box-shadow: var(--shadow-lg);">
     </div>
 @endsection
 

@@ -82,8 +82,8 @@ class SchoolBrandingTest extends TestCase
         $content = file_get_contents($manifestPath);
         $data = json_decode($content, true);
 
-        $this->assertEquals('School Management System Academy', $data['name']);
-        $this->assertEquals('SMS Academy', $data['short_name']);
+        $this->assertEquals('Manmohan Memorial Polytechnic', $data['name']);
+        $this->assertEquals('MMP Portal', $data['short_name']);
         $this->assertStringNotContainsString('CJ Inspired', $content);
     }
 
