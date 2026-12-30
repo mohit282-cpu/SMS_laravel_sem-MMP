@@ -15,30 +15,30 @@
 
 <div class="card">
     <div class="card-header bg-white py-3 border-bottom d-flex align-items-center justify-content-between">
-        <h3 class="h6 font-weight-semibold mb-0 text-dark">{{ __('Assigned Classes & Batches') }} ({{ $sections->count() }})</h3>
+        <h3 class="h6 font-weight-semibold mb-0 text-dark">{{ __('Assigned Classes & Semesters') }} ({{ $classes->count() }})</h3>
         <a href="{{ route('tt.index') }}" class="btn btn-outline-primary btn-sm">{{ __('Class Timetable') }}</a>
     </div>
     <div class="card-body p-0">
-        @if($sections->isNotEmpty())
+        @if($classes->isNotEmpty())
             <div class="table-responsive">
                 <table class="table table-hover mb-0">
                     <thead>
                         <tr>
                             <th>#</th>
                             <th>{{ __('Semester / Class') }}</th>
-                            <th>{{ __('Section / Batch') }}</th>
                             <th>{{ __('Program') }}</th>
                             <th>{{ __('Faculty / School') }}</th>
+                            <th>{{ __('Sections / Batches') }}</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach($sections as $sec)
+                        @foreach($classes as $cls)
                             <tr>
                                 <td class="text-muted">{{ $loop->iteration }}</td>
-                                <td class="font-weight-semibold text-dark">{{ optional($sec->my_class)->name ?? 'N/A' }}</td>
-                                <td class="text-muted">{{ $sec->name }}</td>
-                                <td class="text-muted">{{ optional(optional($sec->my_class)->program)->name ?? 'N/A' }}</td>
-                                <td class="text-muted">{{ optional(optional($sec->my_class)->class_type)->name ?? 'N/A' }}</td>
+                                <td class="font-weight-semibold text-dark">{{ $cls->name }}</td>
+                                <td class="text-muted">{{ optional($cls->program)->name ?? 'N/A' }}</td>
+                                <td class="text-muted">{{ optional($cls->class_type)->name ?? 'N/A' }}</td>
+                                <td class="text-muted">{{ $cls->section->pluck('name')->implode(', ') ?: 'N/A' }}</td>
                             </tr>
                         @endforeach
                     </tbody>

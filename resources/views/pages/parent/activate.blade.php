@@ -5,17 +5,14 @@
             <div class="content d-flex justify-content-center align-items-center">
                 <form class="login-form" method="POST" action="{{ route('parent.activate.submit', $token) }}" style="width: 100%; max-width: 480px;">
                     @csrf
-                    <div class="card mb-0" style="border-radius: 12px; border: 1px solid #D8E2EB;">
+                    <div class="card mb-0" style="border-radius: 6px; border: 1px solid #D8E2EB;">
                         <div class="card-body p-4">
                             <div class="text-center mb-3">
-                                <div class="d-inline-flex align-items-center justify-content-center mb-2" style="width: 56px; height: 56px; border-radius: 12px; background: #EAF0F5; color: #1A3D63;">
-                                    <i class="icon-shield-check icon-2x"></i>
-                                </div>
-                                <h3 class="font-weight-bold mb-1" style="color: #0A1931;">{{ __('Parent Account Activation') }}</h3>
-                                <span class="d-block text-muted">{{ __('Welcome to SMS Academy Parent Portal') }}</span>
+                                <h1 class="h4 font-weight-bold mb-1" style="color: #0A1931;">{{ __('Parent Account Activation') }}</h1>
+                                <span class="d-block text-muted">{{ __('Manmohan Memorial Polytechnic Guardian Portal') }}</span>
                             </div>
 
-                            <div class="alert alert-info py-2 px-3 mb-3" style="background: #EAF2F8; border: 1px solid #B3CFE5; border-radius: 10px;">
+                            <div class="pb-3 mb-3 border-bottom">
                                 <div class="font-weight-semibold text-dark">{{ $parent->name }}</div>
                                 <div class="font-size-sm text-muted">
                                     @if($parent->phone) <span><i class="icon-phone mr-1"></i>{{ $parent->phone }}</span> @endif
@@ -47,7 +44,7 @@
                                 </div>
                             @endif
 
-                            <div class="form-group form-group-feedback form-group-feedback-left position-relative">
+                            <div class="form-group position-relative">
                                 <label class="font-weight-semibold" for="password">{{ __('Create New Password') }}: <span class="text-danger">*</span></label>
                                 <input type="password" class="form-control" name="password" required placeholder="{{ __('Minimum 8 characters') }}" minlength="8" autocomplete="new-password" data-toggle-password id="password">
                                 <button type="button" class="sms-password-toggle" aria-label="{{ __('Show password') }}" title="{{ __('Show password') }}">
@@ -58,7 +55,7 @@
                                 </div>
                             </div>
 
-                            <div class="form-group form-group-feedback form-group-feedback-left position-relative">
+                            <div class="form-group position-relative">
                                 <label class="font-weight-semibold" for="password_confirmation">{{ __('Confirm New Password') }}: <span class="text-danger">*</span></label>
                                 <input type="password" class="form-control" name="password_confirmation" required placeholder="{{ __('Confirm password') }}" minlength="8" autocomplete="new-password" data-toggle-password id="password_confirmation">
                                 <button type="button" class="sms-password-toggle" aria-label="{{ __('Show password') }}" title="{{ __('Show password') }}">

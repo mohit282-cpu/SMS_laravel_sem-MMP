@@ -30,13 +30,18 @@ class MyClassController extends Controller
 
     public function myClasses()
     {
-        $sections = \App\Models\Section::with(['my_class.program', 'my_class.class_type'])
-            ->where('teacher_id', \Illuminate\Support\Facades\Auth::id())
-            ->orderBy('my_class_id')
+        $teacherId = \Illuminate\Support\Facades\Auth::id();
+
+        $directClassIds = \App\Models\Section::where('teacher_id', $teacherId)->pluck('my_class_id');
+        $subjectClassIds = \App\Models\Subject::where('teacher_id', $teacherId)->pluck('my_class_id');
+        $allClassIds = $directClassIds->merge($subjectClassIds)->filter()->unique();
+
+        $classes = MyClass::with(['program', 'class_type', 'section'])
+            ->whereIn('id', $allClassIds)
             ->orderBy('name')
             ->get();
 
-        return view('pages.support_team.classes.my', compact('sections'));
+        return view('pages.support_team.classes.my', compact('classes'));
     }
 
     public function index()

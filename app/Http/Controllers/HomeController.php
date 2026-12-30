@@ -53,8 +53,11 @@ class HomeController extends Controller
             $d['pending_backlogs_count'] = \App\Models\StudentBacklog::whereIn('status', ['pending', 'registered'])->count();
             $d['programs_summary'] = \App\Models\Program::withCount(['semesters', 'studentRecords'])->where('is_active', true)->orderBy('name')->take(6)->get();
         } elseif (Qs::userIsTeacher()) {
-            $d['my_sections'] = \App\Models\Section::where('teacher_id', $user->id)->with('my_class')->get();
-            $d['my_subjects'] = \App\Models\Subject::where('teacher_id', $user->id)->with('my_class')->get();
+            $mySubjects = \App\Models\Subject::where('teacher_id', $user->id)->with('my_class')->get();
+            $directClassIds = \App\Models\Section::where('teacher_id', $user->id)->pluck('my_class_id');
+            $allClassIds = $mySubjects->pluck('my_class_id')->merge($directClassIds)->filter()->unique();
+            $d['my_sections'] = \App\Models\MyClass::whereIn('id', $allClassIds)->get();
+            $d['my_subjects'] = $mySubjects;
             $d['my_materials_count'] = \App\Models\StudyMaterial::where('teacher_id', $user->id)->count();
         } elseif (Qs::userIsAccountant()) {
             $session = Qs::getCurrentSession();
