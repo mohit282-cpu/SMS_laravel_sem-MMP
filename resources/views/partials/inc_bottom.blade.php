@@ -79,7 +79,6 @@
 
 <!-- /theme JS files -->
 
-<script defer src="{{ asset('assets/js/liquid_glass.js') }}?v={{ @filemtime(public_path('assets/js/liquid_glass.js')) }}"></script>
 <script defer src="{{ asset('assets/js/custom.js') }}?v={{ @filemtime(public_path('assets/js/custom.js')) }}"></script>
 <script defer src="{{ asset('assets/js/ux-helpers.js') }}?v={{ @filemtime(public_path('assets/js/ux-helpers.js')) }}"></script>
 <script defer src="{{ asset('assets/js/smart-search.js') }}?v={{ @filemtime(public_path('assets/js/smart-search.js')) }}"></script>

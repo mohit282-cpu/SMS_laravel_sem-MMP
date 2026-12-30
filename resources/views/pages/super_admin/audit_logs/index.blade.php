@@ -347,7 +347,7 @@
 {{-- AUDIT EVENT DETAIL MODAL / DRAWER --}}
 <div class="modal fade" id="auditLogDetailModal" tabindex="-1" role="dialog" aria-labelledby="auditDetailTitle" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
-        <div class="modal-content glass-panel border-0 shadow-lg">
+        <div class="modal-content border">
             <div class="modal-header bg-light border-bottom py-2">
                 <h6 class="modal-title font-weight-bold" id="auditDetailTitle">
                     <i class="icon-shield-check text-primary mr-1"></i> {{ __('Audit Event Inspection') }} #<span id="modalLogId"></span>

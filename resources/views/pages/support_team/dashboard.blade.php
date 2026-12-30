@@ -131,14 +131,12 @@
             </div>
         </div>
 
-        {{-- Task-First Quick Actions (6 Everyday Tasks + Collapsible More Tools) --}}
-        <div class="card shadow-sm mb-4">
+        {{-- Quick Actions --}}
+        <div class="card mb-4">
             <div class="card-header bg-white py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between" style="gap: 0.5rem;">
                 <div>
-                    <h2 class="h5 font-weight-bold mb-0 text-dark">
-                        <i class="icon-rocket mr-2 text-primary" aria-hidden="true"></i>{{ __('What would you like to do?') }}
-                    </h2>
-                    <small class="text-muted">{{ __('Jump straight to common daily tasks.') }}</small>
+                    <h2 class="h6 font-weight-semibold mb-0 text-dark">{{ __('Quick Actions') }}</h2>
+                    <small class="text-muted">{{ __('Common daily tasks.') }}</small>
                 </div>
             </div>
             <div class="card-body p-3">

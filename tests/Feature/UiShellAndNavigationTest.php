@@ -119,7 +119,8 @@ class UiShellAndNavigationTest extends TestCase
         $this->assertStringContainsString('.dataTables_wrapper', $designCss);
         $this->assertStringContainsString('min-height: 44px;', $designCss);
         $this->assertStringContainsString('backdrop-filter:', $designCss);
-        $this->assertStringContainsString('url(#sms-liquid-glass-lens)', $designCss);
+        $this->assertStringContainsString('.sms-mobile-dock', $designCss);
+        $this->assertStringNotContainsString('url(#sms-liquid-glass-lens)', $designCss);
         $this->assertStringContainsString('@media (prefers-reduced-motion: reduce)', $designCss);
 
         $this->assertStringNotContainsString('#FF5700', $designCss);

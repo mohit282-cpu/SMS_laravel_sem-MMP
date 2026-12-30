@@ -34,7 +34,7 @@
     <link rel="apple-touch-icon" href="{{ Qs::versionedAsset('assets/images/icons/apple-touch-icon.png') }}">
     <link rel="manifest" href="{{ route('pwa.manifest') }}">
 
-    <!-- Official Lucide Icon Pack & Original School-Demo Stylesheet -->
+    <!-- Institutional Stylesheet & Lucide Icons -->
     <link rel="stylesheet" href="{{ asset('assets/vendor/lucide/font/lucide.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/lucide-icons.css') }}?v={{ @filemtime(public_path('assets/css/lucide-icons.css')) }}">
     <link rel="stylesheet" href="{{ asset('landing_assets/css/style.css') }}?v={{ @filemtime(public_path('landing_assets/css/style.css')) }}">
@@ -43,9 +43,9 @@
 </head>
 <body>
 
-    <!-- Floating Pill Navigation Header (Exact School-Demo UI) -->
+    <!-- Institutional Navigation Header -->
     <header class="site-header">
-        <div class="header-inner">
+        <div class="container header-inner">
             <a href="{{ route('landing.home') }}" class="brand-block">
                 <img src="{{ Qs::getSchoolLogo($settings['landing_logo'] ?? 'landing_assets/uploads/mmp_brand_logo.png') }}" alt="{{ $settings['system_name'] ?? 'Manmohan Memorial Polytechnic' }} Crest" class="brand-crest">
                 <div class="brand-text-block">
@@ -96,7 +96,7 @@
     <!-- Main Dynamic Page Content -->
     @yield('content')
 
-    <!-- Footer (Exact School-Demo UI) -->
+    <!-- Institutional Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
@@ -167,23 +167,7 @@
         </div>
     </footer>
 
-    <!-- Optical Toroidal Lens Filters for Mobile-Only Liquid Glass Dock -->
-    <svg width="0" height="0" style="position:absolute;pointer-events:none;opacity:0;" aria-hidden="true">
-        <defs>
-            <filter id="sms-liquid-glass-lens" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
-                <feImage id="sms-glass-refraction-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="lensMap" />
-                <feGaussianBlur in="SourceGraphic" stdDeviation="0.4" result="blurred" />
-                <feDisplacementMap in="blurred" in2="lensMap" scale="24" xChannelSelector="R" yChannelSelector="G" result="refracted" />
-            </filter>
-            <filter id="sms-liquid-glass-pill-lens" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
-                <feImage id="sms-glass-pill-refraction-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="pillMap" />
-                <feGaussianBlur in="SourceGraphic" stdDeviation="0.25" result="pillBlur" />
-                <feDisplacementMap in="pillBlur" in2="pillMap" scale="32" xChannelSelector="R" yChannelSelector="G" result="pillRefracted" />
-            </filter>
-        </defs>
-    </svg>
-
-    <!-- Mobile-Only Liquid Glass Bottom Navigation Dock -->
+    <!-- Mobile Bottom Navigation Bar -->
     <nav class="mobile-bottom-dock" aria-label="Mobile navigation">
         <ul class="dock-items">
             <li class="dock-item"><a href="{{ route('landing.home') }}" class="{{ request()->routeIs('landing.home') ? 'active' : '' }}">
@@ -218,7 +202,6 @@
     </div>
 
     <script src="{{ asset('assets/js/ux-helpers.js') }}?v={{ @filemtime(public_path('assets/js/ux-helpers.js')) }}" defer></script>
-    <script src="{{ asset('assets/js/liquid_glass.js') }}?v={{ @filemtime(public_path('assets/js/liquid_glass.js')) }}"></script>
     <script src="{{ asset('landing_assets/js/main.js') }}"></script>
     @stack('scripts')
 </body>

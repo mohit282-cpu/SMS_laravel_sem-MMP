@@ -4,10 +4,11 @@
 <div class="sms-auth-page">
     <div class="sms-auth-card">
         <div class="text-center mb-4">
-            <div class="sms-auth-icon" aria-hidden="true" style="background: #ffffff; border: 1px solid #e2e8f0; overflow: hidden;">
+            <div class="mb-3">
                 <img src="{{ Qs::getSchoolLogo() }}"
                      alt="{{ Qs::getSystemName() ?: 'Manmohan Memorial Polytechnic Logo' }}"
-                     style="width: 42px; height: 42px; object-fit: contain;">
+                     width="52" height="52"
+                     style="width: 52px; height: 52px; object-fit: contain; display: inline-block;">
             </div>
             <div class="font-weight-semibold text-muted mb-1" style="font-size: 0.78rem; letter-spacing: 0.01em;">
                 {{ Qs::getSystemName() ?: 'Manmohan Memorial Polytechnic' }}
@@ -99,7 +100,7 @@
         </form>
 
         <div class="text-center mt-4 pt-3 border-top text-muted" style="font-size: 0.76rem;">
-            <div><i class="icon-lock2 mr-1" aria-hidden="true"></i> {{ __('Encrypted school portal session') }}</div>
+            <div><i class="icon-lock2 mr-1" aria-hidden="true"></i> {{ __('Encrypted portal session') }}</div>
             <div class="mt-2 d-inline-flex align-items-center justify-content-center" style="gap: 0.45rem;">
                 <img src="{{ asset('assets/images/brand/sovryx-logo.png') }}"
                      alt="Sovryx Tech"

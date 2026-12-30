@@ -28,8 +28,8 @@
                 @endif
 
                 @php
-                    $heroTitle = !empty($settings['hero_title']) ? $settings['hero_title'] : 'Inspiring Academic Excellence, Research & Leadership.';
-                    $heroSubtitle = !empty($settings['hero_subtitle']) ? $settings['hero_subtitle'] : 'Empowering undergraduate and graduate scholars across BCA, BBA, and B.Sc. CSIT semester programs with modern computing labs, applied research, and career mentorship.';
+                    $heroTitle = !empty($settings['hero_title']) ? $settings['hero_title'] : 'Manmohan Memorial Polytechnic, Technical Education in Nepal';
+                    $heroSubtitle = !empty($settings['hero_subtitle']) ? $settings['hero_subtitle'] : 'Constituent technical college of Manmohan Technical University (MTU) in Budhiganga-4, Morang. Offering 3-year / 6-semester CTEVT Diploma programs in IT, Civil, Electrical, Mechanical, and Electronics Engineering.';
                 @endphp
 
                 <h1 class="hero-h1">
@@ -57,7 +57,7 @@
         </div>
     </section>
 
-    <!-- Rolling Metrics Counter Strip (Exact School-Demo) -->
+    <!-- Key Institutional Facts Bar -->
     @if(($settings['show_metrics_section'] ?? '1') === '1')
     @php
         $parseMetric = function (?string $raw, string $fallbackNum, string $fallbackSuffix) {
@@ -80,24 +80,26 @@
         $passLabel = !empty($settings['stat_pass_rate_label']) ? $settings['stat_pass_rate_label'] : 'CTEVT Diploma Programs';
         $teachersLabel = !empty($settings['stat_teachers_label']) ? $settings['stat_teachers_label'] : 'Faculty & Technical Staff';
     @endphp
-    <div class="container">
-        <div class="metrics-strip scroll-anim" data-anim="up">
-            <div class="metrics-grid">
-                <div class="metric-item">
-                    <div class="metric-number"><span class="counter-val" data-target="{{ $heritageNum }}">{{ $heritageNum }}</span><span>{{ $heritageSuffix }}</span></div>
-                    <div class="metric-label">{{ $heritageLabel }}</div>
-                </div>
-                <div class="metric-item">
-                    <div class="metric-number"><span class="counter-val" data-target="{{ $studentsNum }}">{{ $studentsNum }}</span><span>{{ $studentsSuffix }}</span></div>
-                    <div class="metric-label">{{ $studentsLabel }}</div>
-                </div>
-                <div class="metric-item">
-                    <div class="metric-number"><span class="counter-val" data-target="{{ $passNum }}">{{ $passNum }}</span><span>{{ $passSuffix }}</span></div>
-                    <div class="metric-label">{{ $passLabel }}</div>
-                </div>
-                <div class="metric-item">
-                    <div class="metric-number"><span class="counter-val" data-target="{{ $teachersNum }}">{{ $teachersNum }}</span><span>{{ $teachersSuffix }}</span></div>
-                    <div class="metric-label">{{ $teachersLabel }}</div>
+    <div class="metrics-bar">
+        <div class="container">
+            <div class="metrics-strip scroll-anim" data-anim="up">
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <div class="metric-number"><span class="counter-val" data-target="{{ $heritageNum }}">{{ $heritageNum }}</span><span>{{ $heritageSuffix }}</span></div>
+                        <div class="metric-label">{{ $heritageLabel }}</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-number"><span class="counter-val" data-target="{{ $studentsNum }}">{{ $studentsNum }}</span><span>{{ $studentsSuffix }}</span></div>
+                        <div class="metric-label">{{ $studentsLabel }}</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-number"><span class="counter-val" data-target="{{ $passNum }}">{{ $passNum }}</span><span>{{ $passSuffix }}</span></div>
+                        <div class="metric-label">{{ $passLabel }}</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-number"><span class="counter-val" data-target="{{ $teachersNum }}">{{ $teachersNum }}</span><span>{{ $teachersSuffix }}</span></div>
+                        <div class="metric-label">{{ $teachersLabel }}</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -135,7 +137,7 @@
                         <div class="stream-card-body">
                             <h3>{{ $pTitle }}</h3>
                             <p>{{ $pDesc }}</p>
-                            <span style="font-size: 0.8rem; font-weight: 700; color: var(--navy-800, #1A3D63);">{{ $pGrade }}</span>
+                            <span class="program-duration">{{ $pGrade }}</span>
                         </div>
                     </div>
                 @endforeach
@@ -144,7 +146,7 @@
     </section>
     @endif
 
-    <!-- Facilities Showcase Section (Exact School-Demo) -->
+    <!-- Campus Facilities Section -->
     @if(($settings['show_facilities_section'] ?? '1') === '1')
     @php
         $facilityDefaults = [
@@ -186,7 +188,7 @@
     </section>
     @endif
 
-    <!-- School Leadership Vision Section (Exact School-Demo) -->
+    <!-- Institutional Leadership Section -->
     @if(($settings['show_leadership_section'] ?? '1') === '1')
     @php
         $principalImgPath = !empty($settings['principal_image']) ? $settings['principal_image'] : 'landing_assets/uploads/mmp_principal.jpg';
@@ -206,9 +208,9 @@
                     <div class="leader-header-block">
                         <img src="{{ $principalImgSrc }}" alt="{{ !empty($settings['principal_name']) ? $settings['principal_name'] : 'Er. Sudip Adhikary' }}" class="leader-avatar-lg" loading="lazy" decoding="async" width="84" height="84">
                         <div>
-                            <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--primary-navy);">{{ !empty($settings['principal_name']) ? $settings['principal_name'] : 'Er. Sudip Adhikary' }}</h3>
-                            <p style="font-size: 0.85rem; color: var(--accent-gold); font-weight: 700; margin-top: 0.2rem;">{{ !empty($settings['principal_title']) ? $settings['principal_title'] : 'Principal, Manmohan Memorial Polytechnic' }}</p>
-                            <span style="font-size: 0.75rem; background-color: #dbeafe; color: #1e40af; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 4px; display: inline-block; margin-top: 0.4rem;">{{ !empty($settings['principal_badge']) ? $settings['principal_badge'] : 'Principal (2077 B.S. - Present)' }}</span>
+                            <h3 class="leader-name">{{ !empty($settings['principal_name']) ? $settings['principal_name'] : 'Er. Sudip Adhikary' }}</h3>
+                            <p class="leader-role">{{ !empty($settings['principal_title']) ? $settings['principal_title'] : 'Principal, Manmohan Memorial Polytechnic' }}</p>
+                            <span class="leader-tenure">{{ !empty($settings['principal_badge']) ? $settings['principal_badge'] : 'Principal (2077 B.S. - Present)' }}</span>
                         </div>
                     </div>
                     <div class="leader-quote">
@@ -220,9 +222,9 @@
                     <div class="leader-header-block">
                         <img src="{{ $directorImgSrc }}" alt="{{ !empty($settings['director_name']) ? $settings['director_name'] : 'Mr. Ishwor Pokharel' }}" class="leader-avatar-lg" loading="lazy" decoding="async" width="84" height="84">
                         <div>
-                            <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--primary-navy);">{{ !empty($settings['director_name']) ? $settings['director_name'] : 'Mr. Ishwor Pokharel' }}</h3>
-                            <p style="font-size: 0.85rem; color: var(--accent-gold); font-weight: 700; margin-top: 0.2rem;">{{ !empty($settings['director_title']) ? $settings['director_title'] : 'President, Manmohan Memorial Polytechnic' }}</p>
-                            <span style="font-size: 0.75rem; background-color: #dcfce7; color: #166534; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 4px; display: inline-block; margin-top: 0.4rem;">{{ !empty($settings['director_badge']) ? $settings['director_badge'] : 'President (2076 B.S. - Present)' }}</span>
+                            <h3 class="leader-name">{{ !empty($settings['director_name']) ? $settings['director_name'] : 'Mr. Ishwor Pokharel' }}</h3>
+                            <p class="leader-role">{{ !empty($settings['director_title']) ? $settings['director_title'] : 'President, Manmohan Memorial Polytechnic' }}</p>
+                            <span class="leader-tenure">{{ !empty($settings['director_badge']) ? $settings['director_badge'] : 'President (2076 B.S. - Present)' }}</span>
                         </div>
                     </div>
                     <div class="leader-quote">
@@ -238,38 +240,38 @@
     @if(($settings['show_notices_section'] ?? '1') === '1' && isset($recentNotices) && $recentNotices->isNotEmpty())
     <section class="section">
         <div class="container">
-            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+            <div class="section-bar">
                 <div>
                     <h2 class="section-h2" style="margin-bottom: 0;">{{ !empty($settings['notices_title']) ? $settings['notices_title'] : 'Recent Official Notices' }}</h2>
                 </div>
                 <a href="{{ route('login') }}" class="btn btn-outline btn-sm">View All in Portal</a>
             </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
+            <div class="notice-grid">
                 @foreach($recentNotices as $notice)
-                    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); display: flex; flex-direction: column; gap: 0.5rem;">
-                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
-                            <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary-navy); background: #e0e7ff; padding: 0.2rem 0.6rem; border-radius: 999px;">Notice</span>
+                    <article class="notice-card">
+                        <div class="notice-meta">
+                            <span class="notice-badge">Notice</span>
                             @if(!empty($notice->notice_date_bs))
-                                <span style="font-size: 0.8rem; color: #64748b; font-weight: 600;">{{ $notice->notice_date_bs }} B.S.</span>
+                                <span class="notice-date">{{ $notice->notice_date_bs }} B.S.</span>
                             @endif
                         </div>
-                        <h3 style="font-size: 1rem; font-weight: 700; color: var(--primary-navy); margin: 0.25rem 0 0; line-height: 1.4; text-wrap: balance;">{{ $notice->title }}</h3>
+                        <h3 class="notice-title">{{ $notice->title }}</h3>
                         @if(!empty($notice->content))
-                            <p style="font-size: 0.875rem; color: #475569; margin: 0; line-height: 1.5; text-wrap: pretty;">{{ \Illuminate\Support\Str::limit(strip_tags($notice->content), 140, '...') }}</p>
+                            <p class="notice-excerpt">{{ \Illuminate\Support\Str::limit(strip_tags($notice->content), 140, '...') }}</p>
                         @endif
-                    </div>
+                    </article>
                 @endforeach
             </div>
         </div>
     </section>
     @endif
 
-    <!-- Recent School Life & Events Strip (Exact School-Demo) -->
+    <!-- Recent Happenings & Events -->
     @if(($settings['show_events_section'] ?? '1') === '1')
     <section class="section section-alt">
         <div class="container">
-            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem;">
+            <div class="section-bar">
                 <div>
                     <h2 class="section-h2" style="margin-bottom: 0;">{{ !empty($settings['events_title']) ? $settings['events_title'] : 'Recent Happenings & Events' }}</h2>
                 </div>

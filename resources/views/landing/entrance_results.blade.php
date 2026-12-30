@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#091b33">
     <link rel="icon" type="image/png" href="{{ Qs::getSiteFavicon() }}">
 
-    <!-- Tailwind CSS CDN (Exact School-Demo Results Engine) -->
+    <!-- Tailwind CSS CDN (Results Portal) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -30,14 +30,14 @@
     </script>
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-            color: #1e293b;
+            font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #f6fafd;
+            color: #0a1931;
         }
         h1, h2, h3, .font-heading {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         }
         
         /* Print styling for A4 Marksheet */
@@ -72,7 +72,7 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between">
 
-    <!-- Top Navigation Header (Exact School-Demo) -->
+    <!-- Top Navigation Header -->
     <header class="bg-navy-800 text-white shadow-md no-print">
         <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-3">

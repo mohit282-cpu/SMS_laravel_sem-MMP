@@ -64,17 +64,17 @@
 @endsection
 
 @section('content')
-    <!-- Page Header Banner (Exact School-Demo) -->
-    <section class="section section-alt" style="padding: 6.5rem 0 2rem 0;">
+    <!-- Page Header Banner -->
+    <section class="section section-alt" style="padding: 3.5rem 0 2.5rem 0; border-bottom: 1px solid var(--border-subtle);">
         <div class="container">
-            <div style="text-align: center;">
-                <h1 class="section-h2" style="margin-top: 0.25rem;">Contact & Admissions Desk</h1>
-                <p class="section-desc prose-constrained">Reach out to our administration desk for inquiries regarding admissions, campus visits, or academic programs.</p>
+            <div>
+                <h1 class="section-h2" style="margin-top: 0;">Contact &amp; Admissions Desk</h1>
+                <p class="section-desc prose-constrained" style="margin-left: 0; margin-right: 0;">Reach out to our administration desk for inquiries regarding admissions, campus visits, or academic programs.</p>
             </div>
         </div>
     </section>
 
-    <!-- Main Content (Exact School-Demo) -->
+    <!-- Main Content -->
     <main class="section">
         <div class="container">
             <div class="contact-grid-layout">

@@ -49,10 +49,10 @@
 @endsection
 
 @section('content')
-    <!-- Page Header Hero Banner with Campus Event Background Image (Exact School-Demo) -->
+    <!-- Page Header Banner -->
     <section class="hero-section">
-        <div class="hero-video-bg" style="background-image: url('{{ asset('landing_assets/images/events/science_fair.jpg') }}'); background-size: cover; background-position: center; opacity: 0.65;"></div>
-        <div class="hero-overlay" style="background: linear-gradient(180deg, rgba(11, 30, 56, 0.85) 0%, rgba(11, 30, 56, 0.7) 50%, rgba(11, 30, 56, 0.9) 100%);"></div>
+        <div class="hero-video-bg" style="background-image: url('{{ asset('landing_assets/images/events/science_fair.jpg') }}'); background-size: cover; background-position: center; opacity: 0.45;"></div>
+        <div class="hero-overlay"></div>
         <div class="container">
             <div class="hero-content">
                 <div class="hero-badge-pill">
@@ -68,7 +68,7 @@
         </div>
     </section>
 
-    <!-- Events Grid Section (Exact School-Demo) -->
+    <!-- Events Grid Section -->
     <main class="section">
         <div class="container">
 

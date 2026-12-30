@@ -15,8 +15,8 @@
 @section('content')
     <!-- Page Banner Hero with School Pamphlet Background Image -->
     <section class="hero-section">
-        <div class="hero-video-bg" style="background-image: url('{{ $pamphletUrl }}'); background-size: cover; background-position: center; opacity: 0.65;"></div>
-        <div class="hero-overlay" style="background: linear-gradient(180deg, rgba(11, 30, 56, 0.82) 0%, rgba(11, 30, 56, 0.65) 50%, rgba(11, 30, 56, 0.9) 100%);"></div>
+        <div class="hero-video-bg" style="background-image: url('{{ $pamphletUrl }}'); background-size: cover; background-position: center; opacity: 0.45;"></div>
+        <div class="hero-overlay"></div>
         <div class="container">
             <div class="hero-content">
                 <div class="hero-badge-pill">
@@ -67,7 +67,7 @@
                 </div>
 
                 <div class="scroll-anim" data-anim="right">
-                    <img src="{{ asset('landing_assets/uploads/mmp_dept_civil.jpg') }}" alt="{{ $schoolName }} Engineering Workshops &amp; Labs" loading="lazy" decoding="async" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); border: 1px solid var(--border-subtle); width: 100%; aspect-ratio: 16 / 10; object-fit: cover;">
+                    <img src="{{ asset('landing_assets/uploads/mmp_dept_civil.jpg') }}" alt="{{ $schoolName }} Engineering Workshops &amp; Labs" loading="lazy" decoding="async" style="border-radius: var(--radius-md); border: 1px solid var(--border-subtle); width: 100%; aspect-ratio: 16 / 10; object-fit: cover;">
                 </div>
             </div>
         </div>

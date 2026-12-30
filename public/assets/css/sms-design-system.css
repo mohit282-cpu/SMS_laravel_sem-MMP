@@ -1,6 +1,6 @@
 /**
- * SCOLYVEN / School Management System — Unified Operational Design System
- * Foundation Palette:
+ * Manmohan Memorial Polytechnic — Institutional ERP Design System
+ * Palette:
  *   Ink 950:   #0A1931
  *   Navy 800:  #1A3D63
  *   Steel 500: #4A7FA7
@@ -72,10 +72,10 @@
   --sms-font-sans: 'IBM Plex Sans', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --sms-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Radii (Consistent & Restrained) */
-  --sms-radius-sm: 8px;
-  --sms-radius-md: 10px;
-  --sms-radius-lg: 12px;
+  /* Radii (Consistent, sharp institutional geometry) */
+  --sms-radius-sm: 4px;
+  --sms-radius-md: 6px;
+  --sms-radius-lg: 6px;
   --sms-radius-pill: 9999px;
 
   /* Shadows (Rare, reserved for floating layers) */
@@ -744,11 +744,14 @@ a:hover {
    5. Cards, Tabs & Operational Panels (Quiet Surfaces, No Stagger Animations)
    ========================================================================== */
 .card,
+.card.shadow-sm,
+.card.shadow,
+.card.shadow-lg,
 .sms-card {
   background-color: var(--color-white);
   border: 1px solid var(--color-slate-200);
   border-radius: var(--sms-radius-lg);
-  box-shadow: none;
+  box-shadow: none !important;
   margin-bottom: 1.25rem;
 }
 
@@ -816,24 +819,12 @@ a:hover {
 .stat-icon-navy,
 .stat-icon-blue,
 .stat-icon-indigo,
-.stat-icon-orange {
+.stat-icon-orange,
+.stat-icon-emerald,
+.stat-icon-amber,
+.stat-icon-rose {
   background-color: var(--color-slate-100);
   color: var(--color-navy-800);
-}
-
-.stat-icon-emerald {
-  background-color: var(--color-success-soft);
-  color: var(--color-success);
-}
-
-.stat-icon-amber {
-  background-color: var(--color-warning-soft);
-  color: var(--color-warning);
-}
-
-.stat-icon-rose {
-  background-color: var(--color-danger-soft);
-  color: var(--color-danger);
 }
 
 /* Clean Segmented Tabs */
@@ -1540,55 +1531,21 @@ p.text-muted.font-size-sm {
    ========================================================================== */
 .sms-mobile-dock {
   position: fixed;
-  bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px));
-  left: 0.65rem;
-  right: 0.65rem;
+  bottom: 0;
+  left: 0;
+  right: 0;
   z-index: 1030;
-  border-radius: 26px;
-  border: 1px solid var(--color-mist-300);
-  background-color: rgba(246, 250, 253, 0.96);
-  box-shadow: 0 10px 28px rgba(10, 25, 49, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  overflow: hidden;
-  --lg-gx: 50%;
-  --lg-gy: 20%;
+  border-radius: 0;
+  border-top: 1px solid rgba(179, 207, 229, 0.16);
+  background-color: var(--color-ink-950);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-shadow: 0 -1px 4px rgba(10, 25, 49, 0.16);
 }
 
 @media (max-width: 767.98px) {
   body.sms-mobile-scrolled .sms-navbar {
-    background: linear-gradient(180deg, rgba(10, 25, 49, 0.88) 0%, rgba(10, 25, 49, 0.78) 100%) !important;
-    -webkit-backdrop-filter: saturate(185%) blur(18px);
-    backdrop-filter: saturate(185%) blur(18px);
-    border-bottom: 1px solid rgba(179, 207, 229, 0.28);
-    box-shadow: 0 6px 22px rgba(10, 25, 49, 0.18), inset 0 -1px 0 rgba(255, 255, 255, 0.12);
-  }
-
-  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .sms-mobile-dock {
-      background: linear-gradient(180deg,
-          rgba(255, 255, 255, 0.56) 0%,
-          rgba(246, 250, 253, 0.44) 55%,
-          rgba(179, 207, 229, 0.34) 100%);
-      -webkit-backdrop-filter: saturate(200%) contrast(1.06) brightness(1.05) blur(14px);
-      backdrop-filter: saturate(200%) contrast(1.06) brightness(1.05) blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.78);
-      box-shadow:
-        0 14px 36px rgba(10, 25, 49, 0.20),
-        0 2px 8px rgba(74, 127, 167, 0.14),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
-        inset 0 -1.5px 2px rgba(10, 25, 49, 0.10);
-    }
-
-    .sms-mobile-dock::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(circle 120px at var(--lg-gx) var(--lg-gy), rgba(255, 255, 255, 0.72), rgba(179, 207, 229, 0.14) 55%, transparent 80%),
-        linear-gradient(125deg, rgba(255, 255, 255, 0.32) 0%, rgba(179, 207, 229, 0.12) 48%, rgba(74, 127, 167, 0.16) 100%);
-      filter: url(#sms-liquid-glass-lens);
-    }
+    background-color: var(--color-ink-950) !important;
+    border-bottom: 1px solid rgba(179, 207, 229, 0.18);
   }
 }
 
@@ -1598,49 +1555,14 @@ p.text-muted.font-size-sm {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: center;
-  min-height: 60px;
-  padding: 0.26rem 0.32rem;
-  gap: 0.15rem;
+  min-height: 58px;
+  padding: 0.2rem 0.25rem;
+  gap: 0.1rem;
 }
 
-/* Interactive Sliding Liquid Glass Magnification Lens Capsule */
-.sms-glass-lens-cursor {
-  position: absolute;
-  top: 0;
-  left: 0;
-  border-radius: 19px;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0;
-  background:
-    radial-gradient(circle at var(--lg-gx, 50%) var(--lg-gy, 22%), rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.32) 48%, rgba(179, 207, 229, 0.28) 100%);
-  -webkit-backdrop-filter: saturate(225%) brightness(1.14) contrast(1.08);
-  backdrop-filter: saturate(225%) brightness(1.14) contrast(1.08);
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  box-shadow:
-    0 4px 16px rgba(26, 61, 99, 0.16),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
-    inset 0 -1px 1px rgba(74, 127, 167, 0.22);
-  transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1), width 95ms ease-out, box-shadow 95ms ease-out;
-  will-change: transform;
-}
-
+.sms-glass-lens-cursor,
 .sms-glass-lens-cursor::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.65) 0%, transparent 45%, rgba(74, 127, 167, 0.22) 100%);
-  filter: url(#sms-liquid-glass-pill-lens);
-  pointer-events: none;
-}
-
-.sms-mobile-dock.is-glass-interacting .sms-glass-lens-cursor {
-  box-shadow:
-    0 8px 24px rgba(10, 25, 49, 0.24),
-    0 0 0 1px rgba(179, 207, 229, 0.55),
-    inset 0 2px 2px rgba(255, 255, 255, 1),
-    inset 0 -2px 4px rgba(74, 127, 167, 0.3);
+  display: none !important;
 }
 
 .sms-dock-item {
@@ -1648,47 +1570,34 @@ p.text-muted.font-size-sm {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 50px;
+  min-height: 48px;
   min-width: 44px;
-  padding: 0.34rem 0.2rem;
-  color: var(--color-slate-600);
+  padding: 0.3rem 0.2rem;
+  color: #B6C7D6;
   background: transparent;
   border: 0;
-  border-radius: 19px;
+  border-radius: 4px;
   text-decoration: none !important;
   font-size: 0.72rem;
   font-weight: 500;
   position: relative;
-  z-index: 2;
   touch-action: manipulation;
-  transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1), color 90ms ease-out;
+  transition: color 120ms ease;
 }
 
 .sms-dock-item i,
 .sms-dock-item svg {
-  font-size: 1.18rem;
-  margin-bottom: 0.14rem;
-  transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1), color 90ms ease-out;
+  font-size: 1.15rem;
+  margin-bottom: 0.12rem;
 }
 
 .sms-dock-item.active {
-  color: var(--color-ink-950);
+  color: var(--color-white);
   font-weight: 600;
 }
 
-.sms-dock-item.active i,
-.sms-dock-item.is-glass-magnified i {
-  color: var(--color-navy-800);
-}
-
-.sms-dock-item.is-glass-magnified {
-  color: var(--color-ink-950);
-  font-weight: 700;
-  transform: translateY(-2px) scale(1.16);
-}
-
-.sms-dock-item:active {
-  transform: scale(0.96);
+.sms-dock-item.active i {
+  color: var(--color-mist-300);
 }
 
 .dock-badge-dot,
@@ -2108,8 +2017,9 @@ p.text-muted.font-size-sm {
   max-width: 420px;
   background-color: var(--color-white);
   border: 1px solid var(--color-slate-200);
-  border-radius: var(--sms-radius-lg);
-  box-shadow: var(--sms-shadow-md);
+  border-top: 3px solid var(--color-navy-800);
+  border-radius: var(--sms-radius-md);
+  box-shadow: var(--sms-shadow-sm);
   padding: 2rem;
 }
 

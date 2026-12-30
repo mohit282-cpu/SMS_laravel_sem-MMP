@@ -18,8 +18,7 @@
 
     <style>
         body {
-            background: radial-gradient(circle at top right, rgba(74, 127, 167, 0.28), transparent 55%),
-                        linear-gradient(145deg, rgba(10, 25, 49, 0.94) 0%, rgba(26, 61, 99, 0.92) 100%);
+            background-color: #F6FAFD;
             min-height: 100dvh;
             display: flex;
             align-items: center;
@@ -27,74 +26,65 @@
             font-family: 'IBM Plex Sans', 'Noto Sans Devanagari', sans-serif;
             margin: 0;
             padding: 16px;
-            color: #F6FAFD;
+            color: #0A1931;
         }
         .offline-card {
-            background: linear-gradient(155deg, rgba(10, 25, 49, 0.9), rgba(26, 61, 99, 0.84));
-            border: 1px solid rgba(179, 207, 229, 0.34);
-            border-radius: 20px;
-            box-shadow:
-                inset 0 1px 0 rgba(255, 255, 255, 0.24),
-                0 24px 60px rgba(4, 12, 26, 0.52);
-            -webkit-backdrop-filter: saturate(185%) blur(20px);
-            backdrop-filter: saturate(185%) blur(20px);
+            background-color: #FFFFFF;
+            border: 1px solid #D8E2EB;
+            border-top: 3px solid #1A3D63;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(10, 25, 49, 0.06);
             max-width: 440px;
             width: 100%;
             padding: 28px 24px;
             text-align: center;
-            animation: fadeIn 0.28s ease-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px) scale(0.98); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
         }
         .icon-wrapper {
             width: 68px;
             height: 68px;
             margin: 0 auto 16px;
-            background: rgba(74, 127, 167, 0.22);
-            border: 1px solid rgba(179, 207, 229, 0.36);
-            border-radius: 18px;
+            background: #EAF0F5;
+            border: 1px solid #D8E2EB;
+            border-radius: 6px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #F6FAFD;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+            color: #1A3D63;
         }
         .offline-badge {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: rgba(245, 158, 11, 0.16);
-            border: 1px solid rgba(251, 191, 36, 0.38);
-            color: #FDE68A;
+            background: #FEF3C7;
+            border: 1px solid #F59E0B;
+            color: #92400E;
             font-weight: 600;
-            padding: 5px 12px;
-            border-radius: 999px;
+            padding: 4px 10px;
+            border-radius: 4px;
             font-size: 12px;
             margin-bottom: 12px;
-            letter-spacing: 0.3px;
         }
-        .offline-card h2 {
-            color: #ffffff;
-            font-size: 1.3rem;
+        .offline-card h2,
+        .offline-card h3 {
+            color: #0A1931;
+            font-size: 1.25rem;
         }
         .offline-card .text-muted {
-            color: #B3CFE5 !important;
+            color: #4A5B6E !important;
             font-size: 0.9rem;
         }
         .feature-box {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(179, 207, 229, 0.25);
+            background: #F6FAFD;
+            border: 1px solid #D8E2EB;
             padding: 13px 14px;
-            border-radius: 12px;
+            border-radius: 6px;
             text-align: left;
             margin: 18px 0;
             font-size: 13px;
-            color: #D7E6F5;
+            color: #26394F;
         }
         .feature-box strong {
-            color: #ffffff;
+            color: #0A1931;
         }
         .feature-box ul {
             margin: 6px 0 0;

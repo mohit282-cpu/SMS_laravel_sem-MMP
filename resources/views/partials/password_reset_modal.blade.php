@@ -2,7 +2,7 @@
     @php $resetData = session('password_reset_modal'); @endphp
     <div class="modal fade" id="passwordResetSuccessModal" tabindex="-1" role="dialog" aria-labelledby="passwordResetSuccessTitle" aria-hidden="true" data-backdrop="static">
         <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content border-0 shadow-lg" style="border-radius: 12px; overflow: hidden;">
+            <div class="modal-content border" style="border-radius: 6px; overflow: hidden;">
                 <div class="modal-header bg-success text-white py-3">
                     <h5 class="modal-title font-weight-bold mb-0" id="passwordResetSuccessTitle">
                         <i class="icon-checkmark-circle mr-2"></i>{{ __('Password Reset Successful') }}

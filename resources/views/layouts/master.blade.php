@@ -106,22 +106,6 @@
     </div>
 </div>
 
-{{-- Optical Toroidal Lens Refraction Filters for Mobile-Only Liquid Glass Controls --}}
-<svg width="0" height="0" style="position:absolute;pointer-events:none;opacity:0;" aria-hidden="true">
-    <defs>
-        <filter id="sms-liquid-glass-lens" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
-            <feImage id="sms-glass-refraction-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="lensMap" />
-            <feGaussianBlur in="SourceGraphic" stdDeviation="0.4" result="blurred" />
-            <feDisplacementMap in="blurred" in2="lensMap" scale="24" xChannelSelector="R" yChannelSelector="G" result="refracted" />
-        </filter>
-        <filter id="sms-liquid-glass-pill-lens" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
-            <feImage id="sms-glass-pill-refraction-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="pillMap" />
-            <feGaussianBlur in="SourceGraphic" stdDeviation="0.25" result="pillBlur" />
-            <feDisplacementMap in="pillBlur" in2="pillMap" scale="32" xChannelSelector="R" yChannelSelector="G" result="pillRefracted" />
-        </filter>
-    </defs>
-</svg>
-
 @include('partials.mobile_dock')
 @include('partials.inc_bottom')
 <script>
