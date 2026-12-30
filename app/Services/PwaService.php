@@ -15,7 +15,7 @@ class PwaService
     public function getManifest(): array
     {
         $systemName = Qs::getSystemName() ?: config('app.name', 'Manmohan Memorial Polytechnic');
-        $shortName = Qs::getSetting('system_title') ?: 'MMP Portal';
+        $shortName = $systemName;
         $baseUrl = url('/');
         $basePath = parse_url($baseUrl, PHP_URL_PATH) ?: '';
         $startUrl = rtrim($baseUrl, '/') . '/dashboard?pwa=1';

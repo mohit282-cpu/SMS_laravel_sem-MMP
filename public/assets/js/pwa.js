@@ -262,7 +262,7 @@
             banner = document.createElement('div');
             banner.id = 'pwa-install-banner';
             var iconSrc = window.PWA_ICON_PATH || './assets/images/icons/icon-192x192.png';
-            var appName = window.PWA_APP_NAME || 'School Management System';
+            var appName = window.PWA_APP_NAME || 'Manmohan Memorial Polytechnic';
 
             banner.innerHTML =
                 '<img src="' + iconSrc + '" alt="App Icon" class="pwa-banner-icon">' +

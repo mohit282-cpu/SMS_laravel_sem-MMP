@@ -35,7 +35,6 @@ class SchoolBrandingTest extends TestCase
         $response->assertStatus(200);
 
         $response->assertSee('Apex Model Secondary School');
-        $response->assertSee('Apex School');
         $response->assertDontSee('CJ INSPIRED ACADEMY');
         $response->assertDontSee('CJ Inspired');
     }
@@ -65,7 +64,7 @@ class SchoolBrandingTest extends TestCase
 
         $data = $response->json();
         $this->assertEquals('Apex Model Secondary School', $data['name']);
-        $this->assertEquals('Apex School', $data['short_name']);
+        $this->assertEquals('Apex Model Secondary School', $data['short_name']);
 
         $this->assertNotEquals('CJ Inspired Academy', $data['name']);
         $this->assertNotEquals('SMS Nepal', $data['short_name']);
@@ -83,7 +82,7 @@ class SchoolBrandingTest extends TestCase
         $data = json_decode($content, true);
 
         $this->assertEquals('Manmohan Memorial Polytechnic', $data['name']);
-        $this->assertEquals('MMP Portal', $data['short_name']);
+        $this->assertEquals('Manmohan Memorial Polytechnic', $data['short_name']);
         $this->assertStringNotContainsString('CJ Inspired', $content);
     }
 
@@ -112,7 +111,6 @@ class SchoolBrandingTest extends TestCase
         $response->assertStatus(200);
 
         $response->assertSee('Apex Model Secondary School');
-        $response->assertSee('Apex School');
         $response->assertDontSee('CJ INSPIRED ACADEMY');
     }
 

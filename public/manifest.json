@@ -1,6 +1,6 @@
 {
   "name": "Manmohan Memorial Polytechnic",
-  "short_name": "MMP Portal",
+  "short_name": "Manmohan Memorial Polytechnic",
   "description": "Manmohan Memorial Polytechnic (CTEVT 6-Semester Diploma) Campus Portal with offline readiness, attendance, routines, and student tracking.",
   "start_url": "/dashboard?pwa=1",
   "scope": "/",

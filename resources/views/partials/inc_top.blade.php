@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="{{ Qs::getSystemTitle() ?: config('app.name', 'MMP Portal') }}">
+<meta name="apple-mobile-web-app-title" content="{{ Qs::getSystemName() ?: config('app.name', 'Manmohan Memorial Polytechnic') }}">
 <link rel="apple-touch-icon" href="{{ Qs::versionedAsset('assets/images/icons/apple-touch-icon.png') }}">
 
 {{-- Critical Above-The-Fold Shell CSS (zero render-blocking, zero CLS) --}}
