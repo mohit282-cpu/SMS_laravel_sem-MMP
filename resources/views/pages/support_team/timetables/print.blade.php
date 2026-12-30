@@ -127,7 +127,7 @@
         <table width="100%">
             <tr>
                 <td>
-                    <strong><span style="color: #1b0c80; font-size: 25px;">{{ strtoupper(Qs::getSetting('system_name') ?: config('app.name', 'School Management System Academy')) }}</span></strong><br/>
+                    <strong><span style="color: #1b0c80; font-size: 25px;">{{ strtoupper(Qs::getSetting('system_name') ?: config('app.name', 'Manmohan Memorial Polytechnic')) }}</span></strong><br/>
                     <strong><span style="color: #000; font-size: 15px;"><i>{{ ucwords($s['address'] ?? '') }}</i></span></strong><br/>
                     <strong><span style="color: #000; text-decoration: underline; font-size: 15px;"><i>{{ config('app.url') }}</i></span></strong>
                     <br /><br />

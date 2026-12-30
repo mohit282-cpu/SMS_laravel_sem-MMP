@@ -399,7 +399,7 @@ class CertificateDocumentController extends Controller
 
     protected function buildIdCardPayload(StudentRecord $sr, ?SchoolProfile $school, ?AcademicYear $academicYear, bool $forPdf = true): array
     {
-        $schoolName = $school?->name ?? (Qs::getSystemName() ?: 'SMS Academy');
+        $schoolName = $school?->name ?? (Qs::getSystemName() ?: 'Manmohan Memorial Polytechnic');
         $tagline = Qs::getSetting('school_tagline') ?: __('Excellence in Education');
         $logoPath = Qs::getSetting('logo') ?: 'global_assets/images/logo.png';
         $photoPath = $sr->user?->photo ?: asset('global_assets/images/user.png');

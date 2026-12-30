@@ -9,7 +9,7 @@
             </div>
             <h1 class="h4 font-weight-bold text-dark mb-1">{{ __('Create Account') }}</h1>
             <p class="text-muted mb-0" style="font-size: 0.84rem;">
-                {{ __('Register for SMS Academy portal access') }}
+                {{ __('Register for Manmohan Memorial Polytechnic portal access') }}
             </p>
         </div>
 

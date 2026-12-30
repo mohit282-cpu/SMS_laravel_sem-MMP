@@ -129,7 +129,7 @@ class DatabaseBackupCommand extends Command
 
             // Write header and safety directives
             $write("-- --------------------------------------------------------\n");
-            $write("-- SMS Academy MySQL Database Backup\n");
+            $write("-- Manmohan Memorial Polytechnic MySQL Database Backup\n");
             $write("-- Database: `{$database}`\n");
             $write("-- Generated: " . date('Y-m-d H:i:s T') . "\n");
             $write("-- --------------------------------------------------------\n\n");

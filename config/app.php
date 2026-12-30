@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'School Management System Academy'),
+    'name' => env('APP_NAME', 'Manmohan Memorial Polytechnic'),
 
     /*
     |--------------------------------------------------------------------------

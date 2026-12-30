@@ -503,12 +503,12 @@ class Qs
 
     public static function getSystemName()
     {
-        return self::getSetting('system_name') ?: 'School Management System Academy';
+        return self::getSetting('system_name') ?: 'Manmohan Memorial Polytechnic';
     }
 
     public static function getSystemTitle()
     {
-        return self::getSetting('system_title') ?: 'SMS Academy';
+        return self::getSetting('system_title') ?: 'Manmohan Memorial Polytechnic';
     }
 
     public static function findMyChildren($parent_id)

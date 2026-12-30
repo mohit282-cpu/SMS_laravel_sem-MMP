@@ -326,7 +326,7 @@ class SmsInstallCommand extends Command
 
         $schoolName = $this->option('school-name');
         if (empty($schoolName)) {
-            $schoolName = $canPrompt ? $this->ask('Enter Official School Name', 'Apex Model Secondary School') : 'Apex Model Secondary School';
+            $schoolName = $canPrompt ? $this->ask('Enter Official Institution Name', 'Manmohan Memorial Polytechnic') : 'Manmohan Memorial Polytechnic';
         }
 
         $schoolShort = $this->option('school-short');

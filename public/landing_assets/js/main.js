@@ -1,5 +1,5 @@
 /**
- * Apex Model Secondary School (Estd. 2052 B.S.)
+ * Manmohan Memorial Polytechnic (Estd. 2065 B.S.)
  * Client Application Logic & UI Interactions
  */
 

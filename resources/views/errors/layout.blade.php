@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>@yield('code') — @yield('title') | {{ config('app.name', 'SMS Academy') }}</title>
+    <title>@yield('code') - @yield('title') | {{ config('app.name', 'Manmohan Memorial Polytechnic') }}</title>
     @php
         $errorFaviconUrl = asset('global_assets/images/favicon.png');
         try {
@@ -31,7 +31,7 @@
 @endphp
 <main class="sms-error-page">
     <div class="sms-error-card">
-        <img src="{{ $brandLogoUrl }}" alt="{{ config('app.name', 'SMS Academy') }}" class="sms-error-logo">
+        <img src="{{ $brandLogoUrl }}" alt="{{ config('app.name', 'Manmohan Memorial Polytechnic') }}" class="sms-error-logo">
         <div>
             <span class="sms-error-code">{{ __('Error') }} @yield('code')</span>
         </div>
@@ -63,7 +63,7 @@
             @endif
         </div>
         <div class="mt-4 pt-3 border-top text-muted" style="font-size: 0.76rem;">
-            {{ __(config('app.name', 'SMS Academy')) }} &bull; {{ __('School Management Portal') }} &bull; {{ __('Powered by') }} Sovryx Tech Pvt. Ltd.
+            {{ __(config('app.name', 'Manmohan Memorial Polytechnic')) }} &bull; {{ __('CTEVT Campus Portal') }} &bull; {{ __('Powered by') }} Sovryx Tech Pvt. Ltd.
         </div>
     </div>
 </main>

@@ -1,5 +1,5 @@
 /**
- * SCOLYVEN Mobile-Only Optical Liquid Glass & Touch Selector Engine
+ * Manmohan Memorial Polytechnic — Legacy Touch Selector Helper
  * - Desktop (>= 992px / >= 768px for controls): Zero blur, zero refraction, zero overhead.
  * - Mobile: Toroidal optical lens displacement map, interactive sliding magnify capsule,
  *   pointer glare tracking, chromatic edge bloom, and Liquid Glass bottom option picker sheet.

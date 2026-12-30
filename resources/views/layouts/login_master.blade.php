@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ Qs::getSystemName() ?: config('app.name', 'School Management System Academy') }}</title>
+    <title>{{ Qs::getSystemName() ?: config('app.name', 'Manmohan Memorial Polytechnic') }}</title>
 
     @include('partials.login.inc_top')
 </head>

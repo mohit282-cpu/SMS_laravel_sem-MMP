@@ -166,7 +166,7 @@
 </div>
 
 @php
-    $schoolName = strtoupper($s['system_name'] ?? Qs::getSetting('system_name') ?: config('app.name', 'SMS Academy'));
+    $schoolName = strtoupper($s['system_name'] ?? Qs::getSetting('system_name') ?: config('app.name', 'Manmohan Memorial Polytechnic'));
     $schoolAddress = ucwords($s['address'] ?? '');
     $schoolPhone = $s['phone'] ?? '';
     $schoolLogo = Qs::getSchoolLogo($s['logo'] ?? null);
