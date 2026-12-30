@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\Auth;
 
 class Qs
 {
+    private const HEAD_SA_USER_ID = 1;
+    private const BS_YEAR_OFFSET = 57;
     public static function displayError($errors)
     {
         foreach ($errors as $err) {
@@ -305,7 +307,7 @@ class Qs
     // Check if User is Head of Super Admins (Untouchable)
     public static function headSA(int $user_id)
     {
-        return $user_id === 1;
+        return $user_id === self::HEAD_SA_USER_ID;
     }
 
     public static function userIsPTA()
@@ -328,11 +330,6 @@ class Qs
     {
         return ['super_admin', 'admin', 'teacher', 'parent'];
     }
-
-    /*public static function filesToUpload($programme)
-    {
-        return ['birth_cert', 'passport',  'neco_cert', 'waec_cert', 'ref1', 'ref2'];
-    }*/
 
     public static function getPublicUploadPath()
     {
@@ -425,7 +422,7 @@ class Qs
             // fallback below
         }
 
-        return (string) ((int) date('Y') + 57);
+        return (string) ((int) date('Y') + self::BS_YEAR_OFFSET);
     }
 
     public static function getNextSession($session = null)

@@ -3,6 +3,7 @@
 /public/storage
 /public/hot
 /build
+/public/mix-manifest.json
 /storage/*.key
 .env
 .env.backup
@@ -23,3 +24,4 @@ _ide_helper.php
 _ide_helper_models.php
 .phpstorm.meta.php
 /.agents/
+skills/

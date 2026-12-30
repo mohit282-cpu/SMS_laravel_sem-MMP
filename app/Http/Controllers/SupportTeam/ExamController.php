@@ -328,6 +328,6 @@ class ExamController extends Controller
             return (string) $activeYear->name;
         }
 
-        return (string) ((int) date('Y') + 57);
+        return (string) ((int) date('Y') + Qs::BS_YEAR_OFFSET);
     }
 }

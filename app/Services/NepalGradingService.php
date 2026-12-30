@@ -86,7 +86,7 @@ class NepalGradingService
         if ($gpa >= 2.4) return 'B';
         if ($gpa >= 2.0) return 'C+';
         if ($gpa >= 1.6) return 'C';
-        if ($gpa >= 1.6) return 'D';
+        if ($gpa >= 1.0) return 'D';
         return 'NG';
     }
 

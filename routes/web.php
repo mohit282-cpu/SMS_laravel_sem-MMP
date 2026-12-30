@@ -297,7 +297,6 @@ Route::group(['middleware' => ['auth', 'no_store']], function () {
         Route::delete('books/categories/{id}', 'BookController@destroyCategory')->name('books.categories.destroy');
 
         Route::get('books/circulations', 'BookController@circulations')->name('books.circulations');
-        Route::post('books/issue', 'BookController@issue')->name('books.issue');
         Route::post('books/circulations/issue', 'BookController@issue')->name('books.issue_book');
         Route::match(['post', 'put'], 'books/return/{id}', 'BookController@returnBook')->name('books.return');
         Route::match(['post', 'put'], 'books/circulations/{id}/return', 'BookController@returnBook')->name('books.return_book');
@@ -311,8 +310,6 @@ Route::group(['middleware' => ['auth', 'no_store']], function () {
         Route::match(['post', 'put'], 'book_requests/{id}/reject', 'BookRequestController@reject')->name('book_requests.reject');
         Route::match(['post', 'put'], 'book_requests/{id}/cancel', 'BookRequestController@cancel')->name('book_requests.cancel');
         Route::match(['post', 'put'], 'book_requests/{id}/issue', 'BookRequestController@issueFromRequest')->name('book_requests.issue_from_request');
-        Route::match(['post', 'put'], 'book_requests/{id}/issue_from_request', 'BookRequestController@issueFromRequest');
-        Route::match(['post', 'put'], 'book_requests/{id}/issue_request', 'BookRequestController@issueFromRequest')->name('book_requests.issue');
 
         /*************** Digital Nepal & Veda ERP Extension Modules *****************/
         /* Homework, Daily Diary & Lesson Plans */

@@ -18,6 +18,8 @@ use PDF;
 
 class PaymentController extends Controller
 {
+    private const DEFAULT_FEE_AMOUNT = 2500.00;
+
     protected $my_class, $pay, $student, $year;
 
     public function __construct(MyClassRepo $my_class, PaymentRepo $pay, StudentRepo $student)
@@ -362,7 +364,7 @@ class PaymentController extends Controller
                         $clsType = $cls->class_type ? strtolower($cls->class_type->code) : 'c';
                         $settingKey = 'next_term_fees_' . $clsType;
                         $defaultFee = \App\Models\Setting::where('type', $settingKey)->value('description');
-                        $feeAmount = $defaultFee ? (float)$defaultFee : 2500.00;
+                        $feeAmount = $defaultFee ? (float)$defaultFee : self::DEFAULT_FEE_AMOUNT;
                     }
 
                     // Find or create recurring Payment fee structure for this class, period, and category
