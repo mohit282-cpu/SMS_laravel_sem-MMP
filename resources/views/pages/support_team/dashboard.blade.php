@@ -31,8 +31,8 @@
     @if(Qs::userIsTeamSA())
         {{-- Primary Metric Cards (People & Roles) --}}
         <div class="row">
-            <div class="col-sm-6 col-xl-3">
-                <div class="sms-stat-card">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <a href="{{ route('students.create') }}" class="sms-stat-card" aria-label="{{ __('Total Students') }}: {{ Qs::formatNumber($total_students ?? (isset($users) ? $users->where('user_type', 'student')->count() : 0)) }}">
                     <div>
                         <div class="stat-number">{{ Qs::formatNumber($total_students ?? (isset($users) ? $users->where('user_type', 'student')->count() : 0)) }}</div>
                         <div class="stat-label">{{ __('Total Students') }}</div>
@@ -40,11 +40,11 @@
                     <div class="stat-icon-wrapper stat-icon-orange">
                         <i class="icon-users4" aria-hidden="true"></i>
                     </div>
-                </div>
+                </a>
             </div>
 
-            <div class="col-sm-6 col-xl-3">
-                <div class="sms-stat-card">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <a href="{{ route('users.index') }}" class="sms-stat-card" aria-label="{{ __('Total Teachers') }}: {{ Qs::formatNumber(isset($users) ? $users->where('user_type', 'teacher')->count() : 0) }}">
                     <div>
                         <div class="stat-number">{{ Qs::formatNumber(isset($users) ? $users->where('user_type', 'teacher')->count() : 0) }}</div>
                         <div class="stat-label">{{ __('Total Teachers') }}</div>
@@ -52,11 +52,11 @@
                     <div class="stat-icon-wrapper stat-icon-navy">
                         <i class="icon-user" aria-hidden="true"></i>
                     </div>
-                </div>
+                </a>
             </div>
 
-            <div class="col-sm-6 col-xl-3">
-                <div class="sms-stat-card">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <a href="{{ route('users.index') }}" class="sms-stat-card" aria-label="{{ __('Administrators') }}: {{ Qs::formatNumber(isset($users) ? ($users->where('user_type', 'admin')->count() + $users->where('user_type', 'super_admin')->count()) : 0) }}">
                     <div>
                         <div class="stat-number">{{ Qs::formatNumber(isset($users) ? ($users->where('user_type', 'admin')->count() + $users->where('user_type', 'super_admin')->count()) : 0) }}</div>
                         <div class="stat-label">{{ __('Administrators') }}</div>
@@ -64,11 +64,11 @@
                     <div class="stat-icon-wrapper stat-icon-blue">
                         <i class="icon-user-tie" aria-hidden="true"></i>
                     </div>
-                </div>
+                </a>
             </div>
 
-            <div class="col-sm-6 col-xl-3">
-                <div class="sms-stat-card">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <a href="{{ route('parents.index') }}" class="sms-stat-card" aria-label="{{ __('Total Guardians') }}: {{ Qs::formatNumber(isset($users) ? $users->where('user_type', 'parent')->count() : 0) }}">
                     <div>
                         <div class="stat-number">{{ Qs::formatNumber(isset($users) ? $users->where('user_type', 'parent')->count() : 0) }}</div>
                         <div class="stat-label">{{ __('Total Guardians') }}</div>
@@ -76,14 +76,14 @@
                     <div class="stat-icon-wrapper stat-icon-indigo">
                         <i class="icon-users" aria-hidden="true"></i>
                     </div>
-                </div>
+                </a>
             </div>
         </div>
 
         {{-- Secondary Metric Cards (Academic & Infrastructure) --}}
         <div class="row mt-1">
-            <div class="col-sm-6 col-xl-3">
-                <div class="sms-stat-card">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <a href="{{ route('classes.index') }}" class="sms-stat-card" aria-label="{{ __('Classes') }}: {{ Qs::formatNumber($total_classes ?? 0) }}">
                     <div>
                         <div class="stat-number">{{ Qs::formatNumber($total_classes ?? 0) }}</div>
                         <div class="stat-label">{{ __('Classes') }}</div>
@@ -91,11 +91,11 @@
                     <div class="stat-icon-wrapper stat-icon-emerald">
                         <i class="icon-windows2" aria-hidden="true"></i>
                     </div>
-                </div>
+                </a>
             </div>
 
-            <div class="col-sm-6 col-xl-3">
-                <div class="sms-stat-card">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <a href="{{ route('sections.index') }}" class="sms-stat-card" aria-label="{{ __('Sections') }}: {{ Qs::formatNumber($total_sections ?? 0) }}">
                     <div>
                         <div class="stat-number">{{ Qs::formatNumber($total_sections ?? 0) }}</div>
                         <div class="stat-label">{{ __('Sections') }}</div>
@@ -103,11 +103,11 @@
                     <div class="stat-icon-wrapper stat-icon-blue">
                         <i class="icon-grid5" aria-hidden="true"></i>
                     </div>
-                </div>
+                </a>
             </div>
 
-            <div class="col-sm-6 col-xl-3">
-                <div class="sms-stat-card">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <a href="{{ route('books.index') }}" class="sms-stat-card" aria-label="{{ __('Library Books') }}: {{ Qs::formatNumber($total_books ?? 0) }}">
                     <div>
                         <div class="stat-number">{{ Qs::formatNumber($total_books ?? 0) }}</div>
                         <div class="stat-label">{{ __('Library Books') }}</div>
@@ -115,11 +115,11 @@
                     <div class="stat-icon-wrapper stat-icon-orange">
                         <i class="icon-books" aria-hidden="true"></i>
                     </div>
-                </div>
+                </a>
             </div>
 
-            <div class="col-sm-6 col-xl-3">
-                <div class="sms-stat-card">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <a href="{{ route('exams.index') }}" class="sms-stat-card" aria-label="{{ __('Examinations') }}: {{ Qs::formatNumber($total_exams ?? 0) }}">
                     <div>
                         <div class="stat-number">{{ Qs::formatNumber($total_exams ?? 0) }}</div>
                         <div class="stat-label">{{ __('Examinations') }}</div>
@@ -127,7 +127,7 @@
                     <div class="stat-icon-wrapper stat-icon-rose">
                         <i class="icon-file-text" aria-hidden="true"></i>
                     </div>
-                </div>
+                </a>
             </div>
         </div>
 
@@ -221,91 +221,63 @@
                     </a>
 
                     <div class="collapse mt-3" id="sms-more-tools">
-                        <div class="row text-center">
-                            <div class="col-6 col-sm-3 col-lg mb-2">
-                                <a href="{{ route('programs.index') }}" class="btn btn-light border w-100 py-2 d-flex flex-column align-items-center justify-content-center h-100">
-                                    <i class="icon-graduation2 text-primary mb-1" aria-hidden="true"></i>
-                                    <span class="font-size-xs font-weight-semibold text-dark">{{ __('Programs') }} ({{ $total_programs ?? 0 }})</span>
-                                </a>
-                            </div>
-                            <div class="col-6 col-sm-3 col-lg mb-2">
-                                <a href="{{ route('backlogs.index') }}" class="btn btn-light border w-100 py-2 d-flex flex-column align-items-center justify-content-center h-100">
-                                    <i class="icon-history text-danger mb-1" aria-hidden="true"></i>
-                                    <span class="font-size-xs font-weight-semibold text-dark">{{ __('Backlogs') }} ({{ $pending_backlogs_count ?? 0 }})</span>
-                                </a>
-                            </div>
-                            <div class="col-6 col-sm-3 col-lg mb-2">
-                                <a href="{{ route('payments.semester_billing') }}" class="btn btn-light border w-100 py-2 d-flex flex-column align-items-center justify-content-center h-100">
-                                    <i class="icon-cash3 text-success mb-1" aria-hidden="true"></i>
-                                    <span class="font-size-xs font-weight-semibold text-dark">{{ __('Semester Billing') }}</span>
-                                </a>
-                            </div>
-                            <div class="col-6 col-sm-3 col-lg mb-2">
-                                <a href="{{ route('enrollments.index') }}" class="btn btn-light border w-100 py-2 d-flex flex-column align-items-center justify-content-center h-100">
-                                    <i class="icon-list-numbered text-info mb-1" aria-hidden="true"></i>
-                                    <span class="font-size-xs font-weight-semibold text-dark">{{ __('Electives') }}</span>
-                                </a>
-                            </div>
-                            <div class="col-6 col-sm-3 col-lg mb-2">
-                                <a href="{{ route('classes.index') }}" class="btn btn-light border w-100 py-2 d-flex flex-column align-items-center justify-content-center h-100">
-                                    <i class="icon-windows2 text-success mb-1" aria-hidden="true"></i>
-                                    <span class="font-size-xs font-weight-semibold text-dark">{{ __('Semesters') }}</span>
-                                </a>
-                            </div>
-                            <div class="col-6 col-sm-3 col-lg mb-2">
-                                <a href="{{ route('payments.index') }}" class="btn btn-light border w-100 py-2 d-flex flex-column align-items-center justify-content-center h-100">
-                                    <i class="icon-coins text-emerald mb-1" aria-hidden="true"></i>
-                                    <span class="font-size-xs font-weight-semibold text-dark">{{ __('Fee Structures') }}</span>
-                                </a>
-                            </div>
-                            <div class="col-6 col-sm-3 col-lg mb-2">
-                                <a href="{{ route('exams.index') }}" class="btn btn-light border w-100 py-2 d-flex flex-column align-items-center justify-content-center h-100">
-                                    <i class="icon-file-text text-danger mb-1" aria-hidden="true"></i>
-                                    <span class="font-size-xs font-weight-semibold text-dark">{{ __('Exam List') }}</span>
-                                </a>
-                            </div>
-                            <div class="col-6 col-sm-3 col-lg mb-2">
-                                <a href="{{ route('homework.index') }}" class="btn btn-light border w-100 py-2 d-flex flex-column align-items-center justify-content-center h-100">
-                                    <i class="icon-notebook text-orange mb-1" aria-hidden="true"></i>
-                                    <span class="font-size-xs font-weight-semibold text-dark">{{ __('Assignments & Labs') }}</span>
-                                </a>
-                            </div>
-                            <div class="col-6 col-sm-3 col-lg mb-2">
-                                <a href="{{ route('leaves.index') }}" class="btn btn-light border w-100 py-2 d-flex flex-column align-items-center justify-content-center h-100">
-                                    <i class="icon-calendar5 text-info mb-1" aria-hidden="true"></i>
-                                    <span class="font-size-xs font-weight-semibold text-dark">{{ __('Leaves') }} ({{ $pending_leaves_count ?? 0 }})</span>
-                                </a>
-                            </div>
-                            <div class="col-6 col-sm-3 col-lg mb-2">
-                                <a href="{{ route('certificates.index') }}" class="btn btn-light border w-100 py-2 d-flex flex-column align-items-center justify-content-center h-100">
-                                    <i class="icon-certificate text-success mb-1" aria-hidden="true"></i>
-                                    <span class="font-size-xs font-weight-semibold text-dark">{{ __('Certificates') }}</span>
-                                </a>
-                            </div>
-                            <div class="col-6 col-sm-3 col-lg mb-2">
-                                <a href="{{ route('accounting.index') }}" class="btn btn-light border w-100 py-2 d-flex flex-column align-items-center justify-content-center h-100">
-                                    <i class="icon-coins text-primary mb-1" aria-hidden="true"></i>
-                                    <span class="font-size-xs font-weight-semibold text-dark">{{ __('Accounting') }}</span>
-                                </a>
-                            </div>
-                            <div class="col-6 col-sm-3 col-lg mb-2">
-                                <a href="{{ route('payroll.index') }}" class="btn btn-light border w-100 py-2 d-flex flex-column align-items-center justify-content-center h-100">
-                                    <i class="icon-cash3 text-primary mb-1" aria-hidden="true"></i>
-                                    <span class="font-size-xs font-weight-semibold text-dark">{{ __('Payroll') }}</span>
-                                </a>
-                            </div>
-                            <div class="col-6 col-sm-3 col-lg mb-2">
-                                <a href="{{ route('transport.index') }}" class="btn btn-light border w-100 py-2 d-flex flex-column align-items-center justify-content-center h-100">
-                                    <i class="icon-bus text-warning mb-1" aria-hidden="true"></i>
-                                    <span class="font-size-xs font-weight-semibold text-dark">{{ __('Transport') }}</span>
-                                </a>
-                            </div>
-                            <div class="col-6 col-sm-3 col-lg mb-2">
-                                <a href="{{ route('messages.index') }}" class="btn btn-light border w-100 py-2 d-flex flex-column align-items-center justify-content-center h-100">
-                                    <i class="icon-bubbles4 text-info mb-1" aria-hidden="true"></i>
-                                    <span class="font-size-xs font-weight-semibold text-dark">{{ __('Messages') }} ({{ $unread_messages_count ?? 0 }})</span>
-                                </a>
-                            </div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.65rem;">
+                            <a href="{{ route('programs.index') }}" class="btn btn-light border text-left px-3 py-2 d-flex align-items-center" style="gap: 0.55rem; min-height: 42px;">
+                                <i class="icon-graduation2 text-primary flex-shrink-0" aria-hidden="true"></i>
+                                <span class="font-size-xs font-weight-semibold text-dark">{{ __('Programs') }} ({{ $total_programs ?? 0 }})</span>
+                            </a>
+                            <a href="{{ route('backlogs.index') }}" class="btn btn-light border text-left px-3 py-2 d-flex align-items-center" style="gap: 0.55rem; min-height: 42px;">
+                                <i class="icon-history text-primary flex-shrink-0" aria-hidden="true"></i>
+                                <span class="font-size-xs font-weight-semibold text-dark">{{ __('Backlogs') }} ({{ $pending_backlogs_count ?? 0 }})</span>
+                            </a>
+                            <a href="{{ route('payments.semester_billing') }}" class="btn btn-light border text-left px-3 py-2 d-flex align-items-center" style="gap: 0.55rem; min-height: 42px;">
+                                <i class="icon-cash3 text-primary flex-shrink-0" aria-hidden="true"></i>
+                                <span class="font-size-xs font-weight-semibold text-dark">{{ __('Semester Billing') }}</span>
+                            </a>
+                            <a href="{{ route('enrollments.index') }}" class="btn btn-light border text-left px-3 py-2 d-flex align-items-center" style="gap: 0.55rem; min-height: 42px;">
+                                <i class="icon-books text-primary flex-shrink-0" aria-hidden="true"></i>
+                                <span class="font-size-xs font-weight-semibold text-dark">{{ __('Electives') }}</span>
+                            </a>
+                            <a href="{{ route('classes.index') }}" class="btn btn-light border text-left px-3 py-2 d-flex align-items-center" style="gap: 0.55rem; min-height: 42px;">
+                                <i class="icon-windows2 text-primary flex-shrink-0" aria-hidden="true"></i>
+                                <span class="font-size-xs font-weight-semibold text-dark">{{ __('Semesters') }}</span>
+                            </a>
+                            <a href="{{ route('payments.index') }}" class="btn btn-light border text-left px-3 py-2 d-flex align-items-center" style="gap: 0.55rem; min-height: 42px;">
+                                <i class="icon-coins text-primary flex-shrink-0" aria-hidden="true"></i>
+                                <span class="font-size-xs font-weight-semibold text-dark">{{ __('Fee Structures') }}</span>
+                            </a>
+                            <a href="{{ route('exams.index') }}" class="btn btn-light border text-left px-3 py-2 d-flex align-items-center" style="gap: 0.55rem; min-height: 42px;">
+                                <i class="icon-file-text text-primary flex-shrink-0" aria-hidden="true"></i>
+                                <span class="font-size-xs font-weight-semibold text-dark">{{ __('Exam List') }}</span>
+                            </a>
+                            <a href="{{ route('homework.index') }}" class="btn btn-light border text-left px-3 py-2 d-flex align-items-center" style="gap: 0.55rem; min-height: 42px;">
+                                <i class="icon-notebook text-primary flex-shrink-0" aria-hidden="true"></i>
+                                <span class="font-size-xs font-weight-semibold text-dark">{{ __('Assignments & Labs') }}</span>
+                            </a>
+                            <a href="{{ route('leaves.index') }}" class="btn btn-light border text-left px-3 py-2 d-flex align-items-center" style="gap: 0.55rem; min-height: 42px;">
+                                <i class="icon-calendar5 text-primary flex-shrink-0" aria-hidden="true"></i>
+                                <span class="font-size-xs font-weight-semibold text-dark">{{ __('Leaves') }} ({{ $pending_leaves_count ?? 0 }})</span>
+                            </a>
+                            <a href="{{ route('certificates.index') }}" class="btn btn-light border text-left px-3 py-2 d-flex align-items-center" style="gap: 0.55rem; min-height: 42px;">
+                                <i class="icon-certificate text-primary flex-shrink-0" aria-hidden="true"></i>
+                                <span class="font-size-xs font-weight-semibold text-dark">{{ __('Certificates') }}</span>
+                            </a>
+                            <a href="{{ route('accounting.index') }}" class="btn btn-light border text-left px-3 py-2 d-flex align-items-center" style="gap: 0.55rem; min-height: 42px;">
+                                <i class="icon-coins text-primary flex-shrink-0" aria-hidden="true"></i>
+                                <span class="font-size-xs font-weight-semibold text-dark">{{ __('Accounting') }}</span>
+                            </a>
+                            <a href="{{ route('payroll.index') }}" class="btn btn-light border text-left px-3 py-2 d-flex align-items-center" style="gap: 0.55rem; min-height: 42px;">
+                                <i class="icon-cash3 text-primary flex-shrink-0" aria-hidden="true"></i>
+                                <span class="font-size-xs font-weight-semibold text-dark">{{ __('Payroll') }}</span>
+                            </a>
+                            <a href="{{ route('transport.index') }}" class="btn btn-light border text-left px-3 py-2 d-flex align-items-center" style="gap: 0.55rem; min-height: 42px;">
+                                <i class="icon-bus text-primary flex-shrink-0" aria-hidden="true"></i>
+                                <span class="font-size-xs font-weight-semibold text-dark">{{ __('Transport') }}</span>
+                            </a>
+                            <a href="{{ route('messages.index') }}" class="btn btn-light border text-left px-3 py-2 d-flex align-items-center" style="gap: 0.55rem; min-height: 42px;">
+                                <i class="icon-bubbles4 text-primary flex-shrink-0" aria-hidden="true"></i>
+                                <span class="font-size-xs font-weight-semibold text-dark">{{ __('Messages') }} ({{ $unread_messages_count ?? 0 }})</span>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -362,8 +334,8 @@
          ========================================================================= --}}
     @if(Qs::userIsTeacher())
         <div class="row">
-            <div class="col-sm-6 col-xl-4">
-                <div class="sms-stat-card">
+            <div class="col-12 col-sm-6 col-xl-4">
+                <a href="{{ route('classes.my') }}" class="sms-stat-card" aria-label="{{ __('Assigned Classes') }}: {{ count($my_sections ?? []) }}">
                     <div>
                         <div class="stat-number">{{ count($my_sections ?? []) }}</div>
                         <div class="stat-label">{{ __('Assigned Classes') }}</div>
@@ -371,10 +343,10 @@
                     <div class="stat-icon-wrapper stat-icon-orange">
                         <i class="icon-windows2" aria-hidden="true"></i>
                     </div>
-                </div>
+                </a>
             </div>
-            <div class="col-sm-6 col-xl-4">
-                <div class="sms-stat-card">
+            <div class="col-12 col-sm-6 col-xl-4">
+                <a href="{{ route('subjects.my') }}" class="sms-stat-card" aria-label="{{ __('Assigned Subjects') }}: {{ count($my_subjects ?? []) }}">
                     <div>
                         <div class="stat-number">{{ count($my_subjects ?? []) }}</div>
                         <div class="stat-label">{{ __('Assigned Subjects') }}</div>
@@ -382,10 +354,10 @@
                     <div class="stat-icon-wrapper stat-icon-navy">
                         <i class="icon-books" aria-hidden="true"></i>
                     </div>
-                </div>
+                </a>
             </div>
-            <div class="col-sm-6 col-xl-4">
-                <div class="sms-stat-card">
+            <div class="col-12 col-sm-6 col-xl-4">
+                <a href="{{ route('study_materials.index') }}" class="sms-stat-card" aria-label="{{ __('Study Materials') }}: {{ $my_materials_count ?? 0 }}">
                     <div>
                         <div class="stat-number">{{ $my_materials_count ?? 0 }}</div>
                         <div class="stat-label">{{ __('Study Materials') }}</div>
@@ -393,7 +365,7 @@
                     <div class="stat-icon-wrapper stat-icon-indigo">
                         <i class="icon-file-text2" aria-hidden="true"></i>
                     </div>
-                </div>
+                </a>
             </div>
         </div>
 
@@ -434,8 +406,8 @@
          ========================================================================= --}}
     @if(Qs::userIsAccountant())
         <div class="row">
-            <div class="col-sm-6 col-xl-3">
-                <div class="sms-stat-card">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <a href="{{ route('payments.reports') }}" class="sms-stat-card" aria-label="{{ __('Total Revenue') }}: {{ Qs::formatMoney($total_receipts_amount ?? 0) }}">
                     <div>
                         <div class="stat-number" style="font-size: 1.6rem;">{{ Qs::formatMoney($total_receipts_amount ?? 0) }}</div>
                         <div class="stat-label">{{ __('Total Revenue') }}</div>
@@ -443,10 +415,10 @@
                     <div class="stat-icon-wrapper stat-icon-emerald">
                         <i class="icon-cash3" aria-hidden="true"></i>
                     </div>
-                </div>
+                </a>
             </div>
-            <div class="col-sm-6 col-xl-3">
-                <div class="sms-stat-card">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <a href="{{ route('payments.index') }}" class="sms-stat-card" aria-label="{{ __('Fee Structures') }}: {{ $total_payments ?? 0 }}">
                     <div>
                         <div class="stat-number">{{ $total_payments ?? 0 }}</div>
                         <div class="stat-label">{{ __('Fee Structures') }}</div>
@@ -454,10 +426,10 @@
                     <div class="stat-icon-wrapper stat-icon-orange">
                         <i class="icon-coins" aria-hidden="true"></i>
                     </div>
-                </div>
+                </a>
             </div>
-            <div class="col-sm-6 col-xl-3">
-                <div class="sms-stat-card">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <a href="{{ route('payments.manage') }}" class="sms-stat-card" aria-label="{{ __('Cleared Invoices') }}: {{ $cleared_records ?? 0 }}">
                     <div>
                         <div class="stat-number">{{ $cleared_records ?? 0 }}</div>
                         <div class="stat-label">{{ __('Cleared Invoices') }}</div>
@@ -465,10 +437,10 @@
                     <div class="stat-icon-wrapper stat-icon-navy">
                         <i class="icon-checkmark4" aria-hidden="true"></i>
                     </div>
-                </div>
+                </a>
             </div>
-            <div class="col-sm-6 col-xl-3">
-                <div class="sms-stat-card">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <a href="{{ route('payments.manage') }}" class="sms-stat-card" aria-label="{{ __('Pending Invoices') }}: {{ $uncleared_records ?? 0 }}">
                     <div>
                         <div class="stat-number">{{ $uncleared_records ?? 0 }}</div>
                         <div class="stat-label">{{ __('Pending Invoices') }}</div>
@@ -476,7 +448,7 @@
                     <div class="stat-icon-wrapper stat-icon-rose">
                         <i class="icon-hour-glass2" aria-hidden="true"></i>
                     </div>
-                </div>
+                </a>
             </div>
         </div>
 
@@ -505,8 +477,8 @@
          ========================================================================= --}}
     @if(Qs::userIsLibrarian())
         <div class="row">
-            <div class="col-sm-6 col-xl-3">
-                <div class="sms-stat-card">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <a href="{{ route('books.index') }}" class="sms-stat-card" aria-label="{{ __('Books Catalog') }}: {{ $total_books ?? 0 }}">
                     <div>
                         <div class="stat-number">{{ $total_books ?? 0 }}</div>
                         <div class="stat-label">{{ __('Books Catalog') }}</div>
@@ -514,10 +486,10 @@
                     <div class="stat-icon-wrapper stat-icon-orange">
                         <i class="icon-books" aria-hidden="true"></i>
                     </div>
-                </div>
+                </a>
             </div>
-            <div class="col-sm-6 col-xl-3">
-                <div class="sms-stat-card">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <a href="{{ route('books.circulations') }}" class="sms-stat-card" aria-label="{{ __('Active Loans') }}: {{ $issued_books ?? 0 }}">
                     <div>
                         <div class="stat-number">{{ $issued_books ?? 0 }}</div>
                         <div class="stat-label">{{ __('Active Loans') }}</div>
@@ -525,10 +497,10 @@
                     <div class="stat-icon-wrapper stat-icon-navy">
                         <i class="icon-book2" aria-hidden="true"></i>
                     </div>
-                </div>
+                </a>
             </div>
-            <div class="col-sm-6 col-xl-3">
-                <div class="sms-stat-card">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <a href="{{ route('books.circulations') }}" class="sms-stat-card" aria-label="{{ __('Pending Requests') }}: {{ $pending_requests ?? 0 }}">
                     <div>
                         <div class="stat-number">{{ $pending_requests ?? 0 }}</div>
                         <div class="stat-label">{{ __('Pending Requests') }}</div>
@@ -536,10 +508,10 @@
                     <div class="stat-icon-wrapper stat-icon-rose">
                         <i class="icon-notification2" aria-hidden="true"></i>
                     </div>
-                </div>
+                </a>
             </div>
-            <div class="col-sm-6 col-xl-3">
-                <div class="sms-stat-card">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <a href="{{ route('books.categories') }}" class="sms-stat-card" aria-label="{{ __('Book Categories') }}: {{ $total_categories ?? 0 }}">
                     <div>
                         <div class="stat-number">{{ $total_categories ?? 0 }}</div>
                         <div class="stat-label">{{ __('Book Categories') }}</div>
@@ -547,7 +519,7 @@
                     <div class="stat-icon-wrapper stat-icon-emerald">
                         <i class="icon-folder-open" aria-hidden="true"></i>
                     </div>
-                </div>
+                </a>
             </div>
         </div>
 
@@ -570,8 +542,8 @@
          ========================================================================= --}}
     @if(Qs::userIsStudent())
         <div class="row">
-            <div class="col-sm-6 col-xl-3">
-                <div class="sms-stat-card">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <a href="{{ route('tt.index') }}" class="sms-stat-card" aria-label="{{ __('My Class & Section') }}: {{ $student_record->my_class->name ?? '-' }} ({{ $student_record->section->name ?? '-' }})">
                     <div>
                         <div class="stat-number" style="font-size: 1.35rem;">{{ $student_record->my_class->name ?? '-' }} ({{ $student_record->section->name ?? '-' }})</div>
                         <div class="stat-label">{{ __('My Class & Section') }}</div>
@@ -579,10 +551,10 @@
                     <div class="stat-icon-wrapper stat-icon-orange">
                         <i class="icon-graduation2" aria-hidden="true"></i>
                     </div>
-                </div>
+                </a>
             </div>
-            <div class="col-sm-6 col-xl-3">
-                <div class="sms-stat-card">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <a href="{{ route('books.catalogue') }}" class="sms-stat-card" aria-label="{{ __('Active Book Loans') }}: {{ count($my_books ?? []) }}">
                     <div>
                         <div class="stat-number">{{ count($my_books ?? []) }}</div>
                         <div class="stat-label">{{ __('Active Book Loans') }}</div>
@@ -590,10 +562,10 @@
                     <div class="stat-icon-wrapper stat-icon-navy">
                         <i class="icon-books" aria-hidden="true"></i>
                     </div>
-                </div>
+                </a>
             </div>
-            <div class="col-sm-6 col-xl-3">
-                <div class="sms-stat-card">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <a href="{{ route('study_materials.index') }}" class="sms-stat-card" aria-label="{{ __('Study Materials') }}: {{ $my_materials_count ?? 0 }}">
                     <div>
                         <div class="stat-number">{{ $my_materials_count ?? 0 }}</div>
                         <div class="stat-label">{{ __('Study Materials') }}</div>
@@ -601,10 +573,10 @@
                     <div class="stat-icon-wrapper stat-icon-indigo">
                         <i class="icon-file-text2" aria-hidden="true"></i>
                     </div>
-                </div>
+                </a>
             </div>
-            <div class="col-sm-6 col-xl-3">
-                <div class="sms-stat-card">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <a href="{{ route('billing.student.portal') }}" class="sms-stat-card" aria-label="{{ __('Invoices / Fees') }}: {{ count($my_payments ?? []) }}">
                     <div>
                         <div class="stat-number">{{ count($my_payments ?? []) }}</div>
                         <div class="stat-label">{{ __('Invoices / Fees') }}</div>
@@ -612,7 +584,7 @@
                     <div class="stat-icon-wrapper stat-icon-emerald">
                         <i class="icon-cash" aria-hidden="true"></i>
                     </div>
-                </div>
+                </a>
             </div>
         </div>
 

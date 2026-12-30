@@ -15,11 +15,23 @@ class SubjectController extends Controller
 
     public function __construct(MyClassRepo $my_class, UserRepo $user)
     {
-        $this->middleware('teamSA', ['except' => ['destroy',] ]);
+        $this->middleware('teamSA', ['except' => ['destroy', 'mySubjects'] ]);
+        $this->middleware('teamSAT', ['only' => ['mySubjects'] ]);
         $this->middleware('super_admin', ['only' => ['destroy',] ]);
 
         $this->my_class = $my_class;
         $this->user = $user;
+    }
+
+    public function mySubjects()
+    {
+        $subjects = \App\Models\Subject::with(['my_class', 'department'])
+            ->where('teacher_id', \Illuminate\Support\Facades\Auth::id())
+            ->orderBy('my_class_id')
+            ->orderBy('name')
+            ->get();
+
+        return view('pages.support_team.subjects.my', compact('subjects'));
     }
 
     public function index()

@@ -20,11 +20,23 @@ class MyClassController extends Controller
 
     public function __construct(MyClassRepo $my_class, UserRepo $user)
     {
-        $this->middleware('teamSA', ['except' => ['destroy',] ]);
+        $this->middleware('teamSA', ['except' => ['destroy', 'myClasses'] ]);
+        $this->middleware('teamSAT', ['only' => ['myClasses'] ]);
         $this->middleware('super_admin', ['only' => ['destroy',] ]);
 
         $this->my_class = $my_class;
         $this->user = $user;
+    }
+
+    public function myClasses()
+    {
+        $sections = \App\Models\Section::with(['my_class.program', 'my_class.class_type'])
+            ->where('teacher_id', \Illuminate\Support\Facades\Auth::id())
+            ->orderBy('my_class_id')
+            ->orderBy('name')
+            ->get();
+
+        return view('pages.support_team.classes.my', compact('sections'));
     }
 
     public function index()

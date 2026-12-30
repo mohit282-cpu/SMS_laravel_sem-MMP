@@ -805,6 +805,16 @@ textarea::placeholder,
   padding: 1.1rem 1.25rem;
   margin-bottom: 1rem;
   box-shadow: none;
+  text-decoration: none !important;
+  color: inherit;
+  transition: border-color var(--sms-transition), background-color var(--sms-transition);
+}
+
+a.sms-stat-card:hover,
+a.sms-stat-card:focus-visible {
+  border-color: var(--color-steel-500);
+  background-color: rgba(179, 207, 229, 0.12);
+  color: inherit;
 }
 
 .sms-stat-card .stat-number {

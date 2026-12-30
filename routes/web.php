@@ -231,11 +231,13 @@ Route::group(['middleware' => ['auth', 'no_store']], function () {
         Route::post('backlogs/{id}/record-result', 'BacklogController@recordResult')->name('backlogs.record_result');
         Route::post('backlogs/sync', 'BacklogController@syncFromExams')->name('backlogs.sync');
         Route::resource('classes', 'MyClassController', ['except' => ['create', 'show']]);
+        Route::get('my-classes', 'MyClassController@myClasses')->name('classes.my');
         Route::post('class-types', 'MyClassController@storeType')->name('class_types.store');
         Route::put('class-types/{id}', 'MyClassController@updateType')->name('class_types.update');
         Route::delete('class-types/{id}', 'MyClassController@destroyType')->name('class_types.destroy');
         Route::resource('sections', 'SectionController', ['except' => ['create', 'show']]);
         Route::resource('subjects', 'SubjectController', ['except' => ['create', 'show']]);
+        Route::get('my-subjects', 'SubjectController@mySubjects')->name('subjects.my');
         Route::match(['put', 'patch'], 'subjects/{id}/scheme', 'SubjectController@updateScheme')->name('subjects.update_scheme');
         Route::resource('grades', 'GradeController', ['except' => ['create', 'show']]);
         Route::resource('exams', 'ExamController', ['except' => ['create', 'show']]);
