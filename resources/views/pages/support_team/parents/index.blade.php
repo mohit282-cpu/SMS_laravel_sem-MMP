@@ -11,9 +11,9 @@
                         <i class="icon-users4 icon-2x" style="color: #1A3D63;"></i>
                     </div>
                     <div>
-                        <h3 class="font-weight-bold mb-1 text-dark" style="font-size: 1.35rem; letter-spacing: -0.01em;">
+                        <h2 class="font-weight-bold mb-1 text-dark" style="font-size: 1.35rem; letter-spacing: -0.01em;">
                             {{ __('Parent Account Management') }}
-                        </h3>
+                        </h2>
                         <p class="text-muted mb-0 font-size-sm">
                             {{ __('Guardian directory, student linkage, account activation & SMS credentials') }}
                         </p>
@@ -59,7 +59,7 @@
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
                             <span class="text-muted font-size-xs text-uppercase font-weight-bold tracking-wider">{{ __('Total Parents') }}</span>
-                            <h3 class="font-weight-bold text-dark mb-0 mt-1">{{ number_format($total_parents ?? $parents->total()) }}</h3>
+                            <h2 class="h3 font-weight-bold text-dark mb-0 mt-1">{{ number_format($total_parents ?? $parents->total()) }}</h2>
                             <span class="font-size-xs text-muted">{{ __('Registered guardians') }}</span>
                         </div>
                         <div class="d-inline-flex align-items-center justify-content-center" style="width: 48px; height: 48px; border-radius: 12px; background: #EAF0F5;">
@@ -76,7 +76,7 @@
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
                             <span class="text-muted font-size-xs text-uppercase font-weight-bold tracking-wider">{{ __('Active Accounts') }}</span>
-                            <h3 class="font-weight-bold text-success mb-0 mt-1">{{ number_format($active_parents ?? 0) }}</h3>
+                            <h2 class="h3 font-weight-bold text-success mb-0 mt-1">{{ number_format($active_parents ?? 0) }}</h2>
                             <span class="font-size-xs text-muted">{{ __('Portal access enabled') }}</span>
                         </div>
                         <div class="d-inline-flex align-items-center justify-content-center" style="width: 48px; height: 48px; border-radius: 12px; background: rgba(16, 185, 129, 0.1);">
@@ -93,7 +93,7 @@
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
                             <span class="text-muted font-size-xs text-uppercase font-weight-bold tracking-wider">{{ __('Pending Activation') }}</span>
-                            <h3 class="font-weight-bold text-warning mb-0 mt-1">{{ number_format($pending_activation ?? 0) }}</h3>
+                            <h2 class="h3 font-weight-bold text-warning mb-0 mt-1">{{ number_format($pending_activation ?? 0) }}</h2>
                             <span class="font-size-xs text-muted">{{ __('Awaiting password setup') }}</span>
                         </div>
                         <div class="d-inline-flex align-items-center justify-content-center" style="width: 48px; height: 48px; border-radius: 12px; background: rgba(245, 158, 11, 0.1);">
@@ -110,7 +110,7 @@
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
                             <span class="text-muted font-size-xs text-uppercase font-weight-bold tracking-wider">{{ __('Unlinked Students') }}</span>
-                            <h3 class="font-weight-bold text-danger mb-0 mt-1">{{ number_format($total_unlinked ?? 0) }}</h3>
+                            <h2 class="h3 font-weight-bold text-danger mb-0 mt-1">{{ number_format($total_unlinked ?? 0) }}</h2>
                             <span class="font-size-xs text-muted">{{ __('Missing guardian record') }}</span>
                         </div>
                         <div class="d-inline-flex align-items-center justify-content-center" style="width: 48px; height: 48px; border-radius: 12px; background: rgba(239, 68, 68, 0.1);">
@@ -207,7 +207,7 @@
                                     <td>
                                         <div>
                                             <a href="tel:{{ $p->phone }}" class="text-dark font-weight-semibold">
-                                                <i class="icon-phone mr-1 text-primary"></i>{{ $p->phone ?: '—' }}
+                                                <i class="icon-phone mr-1 text-primary"></i>{{ $p->phone ?: 'N/A' }}
                                             </a>
                                         </div>
                                         @if($p->email)
@@ -326,11 +326,11 @@
 
                 {{-- TAB 2: Unlinked Students Queue --}}
                 <div class="tab-pane fade" id="tab-unlinked-students">
-                    <div class="alert alert-warning border-0 shadow-sm mb-4" style="border-radius: 12px;">
+                    <div class="pb-2 mb-3 border-bottom">
                         <div class="d-flex align-items-center">
                             <i class="icon-info22 icon-2x text-warning mr-3"></i>
                             <div>
-                                <h6 class="font-weight-bold mb-1 text-dark">{{ __('Unlinked Enrolled Students Queue') }}</h6>
+                                <h3 class="h6 font-weight-bold mb-1 text-dark">{{ __('Unlinked Enrolled Students Queue') }}</h3>
                                 <p class="mb-0 font-size-sm text-dark">
                                     {{ __('These enrolled students do not currently have an assigned parent or guardian account. Link them to an existing parent or create a fresh parent account.') }}
                                 </p>
@@ -367,14 +367,14 @@
                                     </td>
                                     <td>
                                         <span class="badge badge-light border font-weight-semibold">
-                                            {{ $st->my_class->name ?? '—' }} {{ $st->section->name ?? '' }}
+                                            {{ $st->my_class->name ?? 'N/A' }} {{ $st->section->name ?? '' }}
                                         </span>
                                     </td>
                                     <td>
                                         <span class="badge badge-light border">{{ $st->adm_no }}</span>
                                     </td>
                                     <td>
-                                        <span class="badge badge-secondary">{{ $st->user->gender ?? '—' }}</span>
+                                        <span class="badge badge-secondary">{{ $st->user->gender ?? 'N/A' }}</span>
                                         <span class="text-muted font-size-xs ml-1">{{ $st->session }}</span>
                                     </td>
                                     <td class="text-center">
@@ -401,14 +401,14 @@
                 <div class="tab-pane fade" id="tab-create-parent">
                     <div class="row justify-content-center">
                         <div class="col-lg-8">
-                            <div class="card border shadow-none" style="border-radius: 12px;">
-                                <div class="card-header bg-light py-3">
-                                    <h5 class="font-weight-bold mb-0 text-dark">
+                            <div>
+                                <div class="pb-2 mb-3 border-bottom">
+                                    <h3 class="h5 font-weight-bold mb-0 text-dark">
                                         <i class="icon-user-plus mr-2" style="color: #1A3D63;"></i>{{ __('Register New Parent / Guardian') }}
-                                    </h5>
+                                    </h3>
                                     <span class="text-muted font-size-xs">{{ __('Creates user record with role "parent", auto-normalizes phone number, and issues activation token.') }}</span>
                                 </div>
-                                <div class="card-body p-4">
+                                <div class="pt-1">
                                     <form method="POST" action="{{ route('parents.store') }}">
                                         @csrf
                                         <div class="row">

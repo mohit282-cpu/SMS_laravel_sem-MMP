@@ -28,9 +28,9 @@
 
     <div class="card sms-card">
         <div class="card-header d-flex justify-content-between align-items-center">
-            <h5 class="card-title font-weight-bold mb-0">
+            <h4 class="card-title font-weight-bold mb-0">
                 <i class="icon-users4 mr-2" style="color: #1A3D63;"></i>{{ __('Manage System Users') }}
-            </h5>
+            </h4>
             {!! Qs::getPanelOptions() !!}
         </div>
 

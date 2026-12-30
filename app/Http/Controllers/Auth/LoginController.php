@@ -135,6 +135,14 @@ class LoginController extends Controller
             ]);
         }
 
+        // Transparently rehash legacy bcrypt passwords to the configured Argon2id driver
+        $plainPassword = (string) $request->input('password', '');
+        if ($plainPassword !== '' && \Illuminate\Support\Facades\Hash::needsRehash((string) $user->password)) {
+            $user->forceFill([
+                'password' => \Illuminate\Support\Facades\Hash::make($plainPassword),
+            ])->save();
+        }
+
         return redirect()->intended($this->redirectPath());
     }
 

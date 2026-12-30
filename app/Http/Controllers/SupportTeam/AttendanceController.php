@@ -425,13 +425,23 @@ class AttendanceController extends Controller
             try {
                 $startAd = $this->bsService->bsToAd($request->start_date_bs)['ad_date'];
                 $query->where('attendance_date', '>=', $startAd);
-            } catch (\Exception $e) {}
+            } catch (\Exception $e) {
+                Log::warning('Invalid start_date_bs filter ignored in student attendance history', [
+                    'start_date_bs' => (string) $request->start_date_bs,
+                    'error' => $e->getMessage(),
+                ]);
+            }
         }
         if ($request->filled('end_date_bs')) {
             try {
                 $endAd = $this->bsService->bsToAd($request->end_date_bs)['ad_date'];
                 $query->where('attendance_date', '<=', $endAd);
-            } catch (\Exception $e) {}
+            } catch (\Exception $e) {
+                Log::warning('Invalid end_date_bs filter ignored in student attendance history', [
+                    'end_date_bs' => (string) $request->end_date_bs,
+                    'error' => $e->getMessage(),
+                ]);
+            }
         }
 
         $records = $query->orderBy('attendance_date', 'desc')->get();

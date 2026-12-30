@@ -59,9 +59,9 @@
     <div class="card sms-card shadow-sm border-0">
         <div class="card-header bg-white py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between">
             <div>
-                <h5 class="font-weight-bold mb-0 text-dark">
+                <h3 class="h5 font-weight-bold mb-0 text-dark">
                     <i class="icon-user-plus mr-2 text-primary" aria-hidden="true"></i>{{ __('Student Enrollment & Registration Form') }}
-                </h5>
+                </h3>
                 <span class="text-muted font-size-xs">{{ __('Complete the 4 enrollment sections below. Required fields are marked with (*).') }}</span>
             </div>
             {!! Qs::getPanelOptions() !!}
@@ -114,10 +114,10 @@
                          STEP 1: PERSONAL DATA
                          ========================================================= --}}
                     <div class="tab-pane fade show active" id="step-personal" role="tabpanel">
-                        <div class="p-3 mb-3 rounded" style="background-color: var(--sms-surface-subtle, #f8fafc); border: 1px solid var(--sms-border-strong, #e2e8f0);">
-                            <h6 class="font-weight-bold text-dark mb-0">
+                        <div class="pb-2 mb-3 border-bottom">
+                            <h4 class="h6 font-weight-bold text-dark mb-0">
                                 <i class="icon-user mr-2 text-primary" aria-hidden="true"></i>{{ __('Student Identity & Biodata') }}
-                            </h6>
+                            </h4>
                             <span class="text-muted font-size-xs">{{ __('Basic identification credentials for student record.') }}</span>
                         </div>
 
@@ -221,10 +221,10 @@
                          STEP 2: ACADEMIC & CLASS DETAILS
                          ========================================================= --}}
                     <div class="tab-pane fade" id="step-academic" role="tabpanel">
-                        <div class="p-3 mb-3 rounded" style="background-color: var(--sms-surface-subtle, #f8fafc); border: 1px solid var(--sms-border-strong, #e2e8f0);">
-                            <h6 class="font-weight-bold text-dark mb-0">
+                        <div class="pb-2 mb-3 border-bottom">
+                            <h4 class="h6 font-weight-bold text-dark mb-0">
                                 <i class="icon-graduation2 mr-2 text-success" aria-hidden="true"></i>{{ __('Class Enrollment & Academic Placement') }}
-                            </h6>
+                            </h4>
                             <span class="text-muted font-size-xs">{{ __('Assign grade, section, admission year, and institutional identifiers.') }}</span>
                         </div>
 
@@ -350,10 +350,10 @@
                          STEP 3: NEPAL LOCATION & ADDRESS
                          ========================================================= --}}
                     <div class="tab-pane fade" id="step-address" role="tabpanel">
-                        <div class="p-3 mb-3 rounded" style="background-color: var(--sms-surface-subtle, #f8fafc); border: 1px solid var(--sms-border-strong, #e2e8f0);">
-                            <h6 class="font-weight-bold text-dark mb-0">
+                        <div class="pb-2 mb-3 border-bottom">
+                            <h4 class="h6 font-weight-bold text-dark mb-0">
                                 <i class="icon-location4 mr-2 text-warning" aria-hidden="true"></i>{{ __('Nepal Federal Location & Address') }}
-                            </h6>
+                            </h4>
                             <span class="text-muted font-size-xs">{{ __('Province, District, Local Government, Ward, and Tole.') }}</span>
                         </div>
 
@@ -380,10 +380,10 @@
                          STEP 4: PARENT / GUARDIAN LINKING
                          ========================================================= --}}
                     <div class="tab-pane fade" id="step-parent" role="tabpanel">
-                        <div class="p-3 mb-3 rounded" style="background-color: var(--sms-surface-subtle, #f8fafc); border: 1px solid var(--sms-border-strong, #e2e8f0);">
-                            <h6 class="font-weight-bold text-dark mb-0">
+                        <div class="pb-2 mb-3 border-bottom">
+                            <h4 class="h6 font-weight-bold text-dark mb-0">
                                 <i class="icon-users4 mr-2 text-info" aria-hidden="true"></i>{{ __('Parent / Guardian Account Linking') }}
-                            </h6>
+                            </h4>
                             <span class="text-muted font-size-xs">{{ __('Connect this student to an existing parent account or automatically provision a new Parent Portal profile.') }}</span>
                         </div>
 

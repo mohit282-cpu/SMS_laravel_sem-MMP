@@ -1,8 +1,8 @@
 <!-- Main navbar -->
-<div class="navbar navbar-expand-md navbar-dark shadow-sm">
+<div class="navbar navbar-expand-md navbar-dark py-2 px-3" style="background: #0A1931; border-bottom: 1px solid rgba(179, 207, 229, 0.16);">
     <div class="mr-auto mr-md-4">
         <a href="{{ route('dashboard') }}" class="d-inline-flex align-items-center text-decoration-none">
-            <h4 class="text-bold text-white mb-0 app-brand-title">{{ Qs::getSystemName() }}</h4>
+            <span class="font-weight-semibold text-white mb-0 app-brand-title">{{ Qs::getSystemName() }}</span>
         </a>
     </div>
 

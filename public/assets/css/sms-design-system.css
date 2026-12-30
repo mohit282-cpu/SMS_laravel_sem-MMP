@@ -577,7 +577,6 @@ a:hover {
   background-color: var(--color-navy-800);
   color: var(--color-white);
   font-weight: 600;
-  box-shadow: inset 3px 0 0 var(--color-mist-300);
 }
 
 .sidebar-dark .nav-sidebar .nav-group-sub {
@@ -600,8 +599,28 @@ a:hover {
 .sidebar-dark .nav-sidebar .nav-group-sub .nav-link.active {
   color: var(--color-white);
   font-weight: 600;
-  background-color: rgba(74, 127, 167, 0.24);
-  border-left: 3px solid var(--color-mist-300);
+  background-color: rgba(74, 127, 167, 0.28);
+}
+
+/* Accessible Placeholder Contrast (WCAG AA >= 4.5:1 on white) */
+.form-control::placeholder,
+input::placeholder,
+textarea::placeholder,
+.select2-container--default .select2-selection--single .select2-selection__placeholder,
+.select2-selection__placeholder {
+  color: #596575 !important;
+  opacity: 1;
+}
+
+/* Dark sidebar filter input placeholder */
+.sms-sidebar-filter-input::placeholder {
+  color: #B6C7D6 !important;
+  opacity: 1;
+}
+
+/* Accessible inactive nav-tab contrast */
+.nav-tabs .nav-link {
+  color: var(--color-slate-600);
 }
 
 /* Desktop Hover Submenu & Minimized Sidebar Flyout */
@@ -829,39 +848,54 @@ a:hover {
 
 /* Clean Segmented Tabs */
 .nav-tabs-highlight {
-  display: inline-flex;
+  display: flex;
   flex-wrap: wrap;
   gap: 0.25rem;
-  background-color: var(--color-slate-100);
-  border: 1px solid var(--color-slate-200);
-  border-radius: var(--sms-radius-md);
-  padding: 0.25rem;
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-slate-200);
+  border-radius: 0;
+  padding: 0;
 }
 
 .nav-tabs-highlight .nav-item {
-  margin-bottom: 0;
+  margin-bottom: -1px;
 }
 
 .nav-tabs-highlight .nav-link {
   border: 0 !important;
-  border-radius: 7px !important;
-  padding: 0.45rem 0.9rem;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  padding: 0.55rem 0.9rem;
   color: var(--color-slate-600);
   font-weight: 500;
   background: transparent;
-  transition: background-color var(--sms-transition), color var(--sms-transition);
+  transition: color var(--sms-transition), border-color var(--sms-transition);
 }
 
 .nav-tabs-highlight .nav-link:hover {
   color: var(--color-ink-950);
-  background-color: rgba(255, 255, 255, 0.65);
+  background-color: transparent;
 }
 
 .nav-tabs-highlight .nav-link.active {
-  background-color: var(--color-white) !important;
-  color: var(--color-ink-950) !important;
+  background-color: transparent !important;
+  color: var(--color-navy-800) !important;
   font-weight: 600;
-  box-shadow: var(--sms-shadow-sm);
+  border-bottom-color: var(--color-navy-800) !important;
+  box-shadow: none;
+}
+
+/* High-Contrast Semantic Badges (WCAG AA >= 4.5:1) */
+.badge-warning {
+  background-color: #F7F0E2 !important;
+  color: #7A4F0B !important;
+  border: 1px solid #E2CBA0;
+}
+
+.badge-secondary {
+  background-color: #596575 !important;
+  color: #FFFFFF !important;
 }
 
 .nav-tabs-highlight .nav-link.active:before {
@@ -2017,7 +2051,6 @@ p.text-muted.font-size-sm {
   max-width: 420px;
   background-color: var(--color-white);
   border: 1px solid var(--color-slate-200);
-  border-top: 3px solid var(--color-navy-800);
   border-radius: var(--sms-radius-md);
   box-shadow: var(--sms-shadow-sm);
   padding: 2rem;

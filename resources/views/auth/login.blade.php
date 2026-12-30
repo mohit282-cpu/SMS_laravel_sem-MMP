@@ -13,7 +13,7 @@
             <div class="font-weight-semibold text-muted mb-1" style="font-size: 0.78rem; letter-spacing: 0.01em;">
                 {{ Qs::getSystemName() ?: 'Manmohan Memorial Polytechnic' }}
             </div>
-            <h1 class="h4 font-weight-bold text-dark mb-1">{{ __('Login to your account') }}</h1>
+            <h1 class="font-weight-bold text-dark mb-1" style="font-size: 1.5rem; line-height: 1.25;">{{ __('Login to your account') }}</h1>
             <p class="text-muted mb-0" style="font-size: 0.875rem;">
                 {{ __('CTEVT Diploma Semester Portal') }}
             </p>

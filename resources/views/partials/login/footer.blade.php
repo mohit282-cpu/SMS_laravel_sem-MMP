@@ -1,4 +1,4 @@
-<div class="navbar navbar-expand-lg navbar-dark" style="background: #0A1931; border-top: 1px solid rgba(179, 207, 229, 0.16);">
+<div class="navbar navbar-expand-lg navbar-dark py-2 px-3" style="background: #0A1931; border-top: 1px solid rgba(179, 207, 229, 0.16);">
     <div class="text-center d-lg-none w-100">
         <button type="button" class="navbar-toggler dropdown-toggle" data-toggle="collapse" data-target="#navbar-footer">
             <i class="icon-unfold mr-2"></i>
@@ -8,17 +8,17 @@
 
     <div class="navbar-collapse collapse" id="navbar-footer">
         <span class="navbar-text font-size-xs" style="color: #B3CFE5;">
-            &copy; {{ date('Y') }} <strong class="text-white">{{ Qs::getSystemName() }}</strong> &bull; {{ __('Engineered by') }} <strong class="text-white">SMS Academy</strong>
+            &copy; {{ date('Y') }} <strong class="text-white">{{ Qs::getSystemName() }}</strong> &bull; {{ __('Powered by') }} <strong class="text-white">Sovryx Tech Pvt. Ltd.</strong>
         </span>
 
         <ul class="navbar-nav ml-lg-auto">
             <li class="nav-item">
-                <a href="{{ route('privacy_policy') }}" class="navbar-nav-link text-muted font-size-xs" target="_blank">
+                <a href="{{ route('privacy_policy') }}" class="navbar-nav-link font-size-xs" style="color: #D6E3EE;" target="_blank">
                     <i class="icon-lifebuoy mr-1"></i> {{ __('Privacy Policy') }}
                 </a>
             </li>
             <li class="nav-item">
-                <a href="{{ route('terms_of_use') }}" class="navbar-nav-link text-muted font-size-xs" target="_blank">
+                <a href="{{ route('terms_of_use') }}" class="navbar-nav-link font-size-xs" style="color: #D6E3EE;" target="_blank">
                     <i class="icon-file-text2 mr-1"></i> {{ __('Terms of Use') }}
                 </a>
             </li>

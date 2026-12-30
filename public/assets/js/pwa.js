@@ -1142,7 +1142,9 @@
                 if (reg && reg.active) {
                     reg.active.postMessage(payload);
                 }
-            }).catch(function () {});
+            }).catch(function (err) {
+                console.warn('[PWA] Failed to post session message to service worker:', err);
+            });
         }
     }
 
@@ -1240,7 +1242,7 @@
                     if ('serviceWorker' in navigator && 'SyncManager' in window) {
                         navigator.serviceWorker.ready.then(function (reg) {
                             if (reg && reg.sync) {
-                                reg.sync.register('sms-offline-sync').catch(function () {});
+                                reg.sync.register('sms-offline-sync').catch(function (err) { console.warn('[PWA] Background sync registration skipped:', err); });
                             }
                         });
                     }
@@ -1629,7 +1631,9 @@
                 } else {
                     navigator.serviceWorker.ready.then(function () {
                         setTimeout(scheduleIdleWarm, 1800);
-                    }).catch(function () {});
+                    }).catch(function (err) {
+                        console.warn('[PWA] Idle prewarm skipped; service worker unavailable:', err);
+                    });
                 }
             }
         }
@@ -1660,7 +1664,7 @@
             if ('serviceWorker' in navigator && 'SyncManager' in window) {
                 navigator.serviceWorker.ready.then(function (reg) {
                     if (reg && reg.sync) {
-                        reg.sync.register('sms-offline-sync').catch(function () {});
+                        reg.sync.register('sms-offline-sync').catch(function (err) { console.warn('[PWA] Background sync registration skipped:', err); });
                     }
                 });
             }
