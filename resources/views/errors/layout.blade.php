@@ -63,7 +63,7 @@
             @endif
         </div>
         <div class="mt-4 pt-3 border-top text-muted" style="font-size: 0.76rem;">
-            {{ __(config('app.name', 'Manmohan Memorial Polytechnic')) }} &bull; {{ __('CTEVT Campus Portal') }} &bull; {{ __('Powered by') }} Sovryx Tech Pvt. Ltd.
+            {{ __(config('app.name', 'Manmohan Memorial Polytechnic')) }} &bull; {{ __('CTEVT Campus Portal') }} &bull; {{ __('Powered by') }} <a href="https://www.sovryxtech.com.np/" target="_blank" rel="noopener noreferrer" class="text-dark font-weight-semibold">Sovryx Tech Pvt. Ltd.</a>
         </div>
     </div>
 </main>

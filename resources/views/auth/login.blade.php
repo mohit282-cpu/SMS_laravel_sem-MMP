@@ -105,7 +105,7 @@
                 <img src="{{ asset('assets/images/brand/sovryx-logo.png') }}"
                      alt="Sovryx Tech"
                      style="height: 28px; width: auto; object-fit: contain;">
-                <span>{{ __('Powered by') }} <strong>Sovryx Tech Pvt. Ltd.</strong></span>
+                <span>{{ __('Powered by') }} <a href="https://www.sovryxtech.com.np/" target="_blank" rel="noopener noreferrer" class="font-weight-semibold text-dark">Sovryx Tech Pvt. Ltd.</a></span>
             </div>
         </div>
     </div>

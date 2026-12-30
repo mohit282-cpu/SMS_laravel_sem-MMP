@@ -17,7 +17,7 @@
  *    confirms that no active form submissions or transactions are in-flight.
  */
 
-const CACHE_VERSION = 'lav-sms-v1.2.7';
+const CACHE_VERSION = 'lav-sms-v1.3.0';
 const CACHE_PREFIX = 'lav-sms-';
 const PRECACHE_NAME = `${CACHE_PREFIX}precache-${CACHE_VERSION}`;
 const RUNTIME_STATIC_CACHE = `${CACHE_PREFIX}static-${CACHE_VERSION}`;
@@ -78,6 +78,8 @@ function getRolePageCacheName(sess) {
 const ROLE_OFFLINE_PATH_PREFIXES = [
     '/dashboard',
     '/home',
+    '/my-classes',
+    '/my-subjects',
     '/notices',
     '/timetables',
     '/tt/',
@@ -110,13 +112,16 @@ const PRECACHE_URLS = [
     './assets/css/app.bundle.min.css',
     './assets/css/pwa.css',
     './assets/css/sms-design-system.css',
+    './assets/css/ux-polish.css',
+    './assets/css/lucide-icons.css',
+    './assets/vendor/lucide/font/lucide.css',
     './assets/vendor/lucide/font/lucide.woff2',
     './assets/js/core-head.bundle.min.js',
     './assets/js/app.js',
     './assets/js/custom.js',
+    './assets/js/ux-helpers.js',
     './assets/js/nepali_datepicker.js',
     './assets/js/nepali_bs_calendar.js',
-    './assets/js/liquid_glass.js',
     './assets/js/pwa.js',
     './global_assets/images/logo.png',
     './global_assets/images/user.png',
@@ -285,9 +290,10 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // Rule 2.5: Bypass PWA Service Worker completely for Public Landing Pages & Landing Assets
+    // Rule 2.5: Bypass PWA Service Worker for Public Landing Pages & Landing Assets
+    // (unless explicitly launched with ?pwa=1, in which case let offline fallback apply)
     const isPublicLanding = url.origin === self.location.origin && (
-        url.pathname === '/' ||
+        (url.pathname === '/' && !url.search.includes('pwa=1')) ||
         url.pathname === '/about' ||
         url.pathname === '/events' ||
         url.pathname === '/contact' ||
@@ -308,7 +314,11 @@ self.addEventListener('fetch', (event) => {
             if (isSessionOfflineEligible(sess)) {
                 const roleCacheName = getRolePageCacheName(sess);
                 const cache = await caches.open(roleCacheName);
-                const cachedResponse = await cache.match(request, { ignoreVary: true });
+                const isCleanOrPwaLaunch = url.search === '' || url.search === '?pwa=1';
+                let cachedResponse = await cache.match(request, { ignoreVary: true });
+                if (!cachedResponse && isCleanOrPwaLaunch) {
+                    cachedResponse = await cache.match(url.pathname, { ignoreVary: true, ignoreSearch: true });
+                }
 
                 const fetchAndCache = fetch(request).then(async (networkResponse) => {
                     if (networkResponse.redirected && networkResponse.url.includes('/login')) {
@@ -318,6 +328,9 @@ self.addEventListener('fetch', (event) => {
                     }
                     if (isSafeRoleHtmlToCache(networkResponse)) {
                         await cache.put(request, networkResponse.clone());
+                        if (isCleanOrPwaLaunch && url.search === '?pwa=1') {
+                            await cache.put(url.origin + url.pathname, networkResponse.clone());
+                        }
                     }
                     return networkResponse;
                 });
@@ -346,7 +359,7 @@ self.addEventListener('fetch', (event) => {
                         return offlineFallback;
                     }
                     return new Response(
-                        '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Offline - School Portal</title></head><body style="font-family:sans-serif;text-align:center;padding:50px;"><h2>Offline Mode</h2><p>This page has not been cached yet for offline use.</p><button onclick="window.location.reload()">Retry</button></body></html>',
+                        '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Offline - Manmohan Memorial Polytechnic</title></head><body style="font-family:sans-serif;text-align:center;padding:50px;"><h2>Offline Mode</h2><p>This page has not been cached yet for offline use.</p><button onclick="window.location.reload()">Retry</button></body></html>',
                         { headers: { 'Content-Type': 'text/html; charset=utf-8' } }
                     );
                 }
@@ -378,7 +391,7 @@ self.addEventListener('fetch', (event) => {
                         return offlineFallback;
                     }
                     return new Response(
-                        '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Offline - School Portal</title></head><body style="font-family:sans-serif;text-align:center;padding:50px;"><h2>Offline Mode</h2><p>You are currently offline. School records and live actions require an active connection.</p><button onclick="window.location.reload()">Retry Connection</button></body></html>',
+                        '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Offline - Manmohan Memorial Polytechnic</title></head><body style="font-family:sans-serif;text-align:center;padding:50px;"><h2>Offline Mode</h2><p>You are currently offline. College records and live actions require an active connection.</p><button onclick="window.location.reload()">Retry Connection</button></body></html>',
                         { headers: { 'Content-Type': 'text/html; charset=utf-8' } }
                     );
                 })
@@ -408,7 +421,7 @@ self.addEventListener('fetch', (event) => {
                     return offlineFallback;
                 }
                 return new Response(
-                    '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Offline - School Portal</title></head><body style="font-family:sans-serif;text-align:center;padding:50px;"><h2>Offline Mode</h2><p>You are currently offline. Please check your internet connection.</p><button onclick="window.location.reload()">Retry Connection</button></body></html>',
+                    '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Offline - Manmohan Memorial Polytechnic</title></head><body style="font-family:sans-serif;text-align:center;padding:50px;"><h2>Offline Mode</h2><p>You are currently offline. Please check your internet connection.</p><button onclick="window.location.reload()">Retry Connection</button></body></html>',
                     { headers: { 'Content-Type': 'text/html; charset=utf-8' } }
                 );
             })
@@ -569,8 +582,8 @@ self.addEventListener('sync', (event) => {
  */
 self.addEventListener('push', (event) => {
     let data = {
-        title: 'School Notice',
-        body: 'You have a new update in the School Portal.',
+        title: 'MMP Notice',
+        body: 'You have a new update in the Manmohan Memorial Polytechnic Portal.',
         icon: './assets/images/icons/icon-192x192.png',
         badge: './assets/images/icons/icon-72x72.png',
         url: './dashboard'

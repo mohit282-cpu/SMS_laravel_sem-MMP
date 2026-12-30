@@ -8,7 +8,7 @@
 
     <div class="navbar-collapse collapse" id="navbar-footer">
         <span class="navbar-text font-size-xs" style="color: #B3CFE5;">
-            &copy; {{ date('Y') }} <strong class="text-white">{{ Qs::getSystemName() }}</strong> &bull; {{ __('Powered by') }} <strong class="text-white">Sovryx Tech Pvt. Ltd.</strong>
+            &copy; {{ date('Y') }} <strong class="text-white">{{ Qs::getSystemName() }}</strong> &bull; {{ __('Powered by') }} <a href="https://www.sovryxtech.com.np/" target="_blank" rel="noopener noreferrer" class="text-white font-weight-semibold">Sovryx Tech Pvt. Ltd.</a>
         </span>
 
         <ul class="navbar-nav ml-lg-auto">

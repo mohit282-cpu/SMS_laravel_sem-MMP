@@ -8,7 +8,7 @@
         <img src="{{ asset('assets/images/brand/sovryx-icon.png') }}"
              alt="Sovryx Tech"
              style="height: 20px; width: auto; object-fit: contain; background: #ffffff; border-radius: 4px; padding: 1px 2px;">
-        <span>&copy; {{ date('Y') }} {{ __('Powered by') }} <strong>Sovryx Tech Pvt. Ltd.</strong></span>
+        <span>&copy; {{ date('Y') }} {{ __('Powered by') }} <a href="https://www.sovryxtech.com.np/" target="_blank" rel="noopener noreferrer" class="font-weight-semibold text-dark">Sovryx Tech Pvt. Ltd.</a></span>
     </div>
 </footer>
 

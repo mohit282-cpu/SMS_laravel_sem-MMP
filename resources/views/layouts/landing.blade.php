@@ -148,7 +148,7 @@
                     <span class="d-inline-flex align-items-center" style="display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; opacity: 0.9;">
                         <span>&bull; Powered by</span>
                         <img src="{{ asset('assets/images/brand/sovryx-icon.png') }}" alt="Sovryx Tech" loading="lazy" decoding="async" width="18" height="18" style="height: 18px; width: 18px; object-fit: contain; background: #ffffff; border-radius: 4px; padding: 1px 2px;">
-                        <strong>Sovryx Tech</strong>
+                        <a href="https://www.sovryxtech.com.np/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;"><strong>Sovryx Tech</strong></a>
                     </span>
                 </div>
                 <div>

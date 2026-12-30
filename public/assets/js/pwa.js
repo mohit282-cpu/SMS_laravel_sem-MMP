@@ -1577,7 +1577,7 @@
         var role = String(window.PWA_USER_ROLE || '');
 
         if (role === 'teacher') {
-            return ['/dashboard', '/timetables/my_timetable', '/attendance', '/homework', '/notices', '/study_materials'];
+            return ['/dashboard', '/my-classes', '/my-subjects', '/timetables/my_timetable', '/attendance', '/homework', '/notices', '/study_materials'];
         }
         if (role === 'student') {
             return ['/dashboard', '/timetables/my_timetable', '/homework', '/study_materials', '/notices'];
