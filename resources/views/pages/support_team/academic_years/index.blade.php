@@ -69,7 +69,7 @@
                         <div>
                             <span class="text-muted font-size-xs text-uppercase font-weight-bold tracking-wider">{{ __('Total Sessions') }}</span>
                             <h3 class="font-weight-bold text-dark mb-0 mt-1">{{ number_format($total_sessions ?? $academic_years->count()) }}</h3>
-                            <span class="font-size-xs text-muted">{{ __('Registered school years') }}</span>
+                            <span class="font-size-xs text-muted">{{ __('Registered academic sessions') }}</span>
                         </div>
                         <div class="d-inline-flex align-items-center justify-content-center" style="width: 48px; height: 48px; border-radius: 12px; background: #EAF0F5;">
                             <i class="icon-calendar52 icon-2x" style="color: #1A3D63;"></i>

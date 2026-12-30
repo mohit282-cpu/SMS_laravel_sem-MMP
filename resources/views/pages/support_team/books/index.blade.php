@@ -334,7 +334,7 @@
                             <div class="row">
                                 <div class="col-md-6 mb-3">
                                     <label class="font-weight-semibold text-dark" for="name">{{ __('Book Title / Name') }} <span class="text-danger">*</span></label>
-                                    <input name="name" value="{{ old('name') }}" required type="text" class="form-control" placeholder="{{ __('e.g. Compulsory English Grade 10') }}" id="name">
+                                    <input name="name" value="{{ old('name') }}" required type="text" class="form-control" placeholder="{{ __('e.g. Engineering Mathematics I (EG1103SH)') }}" id="name">
                                     @error('name')<span class="text-danger font-size-xs">{{ $message }}</span>@enderror
                                 </div>
 

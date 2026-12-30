@@ -75,7 +75,7 @@
                         <div>
                             <span class="text-muted font-size-xs text-uppercase font-weight-bold tracking-wider">{{ __('Enrolled Students') }}</span>
                             <h3 class="font-weight-bold text-dark mb-0 mt-1">{{ number_format($total_students ?? 0) }}</h3>
-                            <span class="font-size-xs text-muted">{{ __('Across all grades') }}</span>
+                            <span class="font-size-xs text-muted">{{ __('Across all semesters') }}</span>
                         </div>
                         <div class="d-inline-flex align-items-center justify-content-center" style="width: 48px; height: 48px; border-radius: 12px; background: #EAF0F5;">
                             <i class="icon-users4 icon-2x" style="color: #06b6d4;"></i>
@@ -92,7 +92,7 @@
                         <div>
                             <span class="text-muted font-size-xs text-uppercase font-weight-bold tracking-wider">{{ __('Class Levels') }}</span>
                             <h3 id="kpi-class-types-count" class="font-weight-bold text-warning mb-0 mt-1">{{ number_format($total_class_types ?? count($class_types)) }}</h3>
-                            <span class="font-size-xs text-muted">{{ __('Education tiers') }}</span>
+                            <span class="font-size-xs text-muted">{{ __('Diploma streams / faculties') }}</span>
                         </div>
                         <div class="d-inline-flex align-items-center justify-content-center" style="width: 48px; height: 48px; border-radius: 12px; background: rgba(245, 158, 11, 0.1);">
                             <i class="icon-tree7 icon-2x text-warning"></i>
@@ -259,7 +259,7 @@
                                     <div>
                                         <h6 class="font-weight-bold mb-1 text-dark">{{ __('Automatic Section Provisioning') }}</h6>
                                         <p class="mb-0 font-size-sm text-dark">
-                                            {{ __('When a class is created, default Section "A" will be provisioned automatically. You can add more sections or assign class teachers at') }}
+                                            {{ __('When a semester is created, default Section "A" will be provisioned automatically. You can add more batch sections or assign semester coordinators at') }}
                                             <a href="{{ route('sections.index') }}" class="font-weight-bold text-primary">{{ __('Manage Sections') }}</a>.
                                         </p>
                                     </div>
@@ -271,7 +271,7 @@
                                     <h5 class="font-weight-bold mb-0 text-dark">
                                         <i class="icon-plus2 mr-2" style="color: #1A3D63;"></i>{{ __('Register New Academic Class') }}
                                     </h5>
-                                    <span class="text-muted font-size-xs">{{ __('Provide class grade title and assign appropriate educational level.') }}</span>
+                                    <span class="text-muted font-size-xs">{{ __('Provide diploma semester title, academic program, and faculty/stream.') }}</span>
                                 </div>
 
                                 <div class="card-body p-4">
@@ -279,7 +279,7 @@
                                         @csrf
                                         <div class="form-group mb-3">
                                             <label class="font-weight-semibold" for="name">{{ __('Class / Semester Name') }}: <span class="text-danger">*</span></label>
-                                            <input name="name" value="{{ old('name') }}" required type="text" class="form-control" placeholder="{{ __('e.g. BCA Semester I, BBA Semester II') }}" id="name">
+                                            <input name="name" value="{{ old('name') }}" required type="text" class="form-control" placeholder="{{ __('e.g. DCOM Semester I, DIT Semester II') }}" id="name">
                                             <span class="form-text text-muted font-size-xs">{{ __('The official academic label displayed across marksheets, transcripts, and fee receipts.') }}</span>
                                         </div>
 
@@ -289,7 +289,7 @@
                                                 <select class="form-control select-search" name="program_id" id="program_id">
                                                     <option value="">{{ __('Standalone / General') }}</option>
                                                     @foreach(($programs ?? collect()) as $prog)
-                                                        <option value="{{ $prog->id }}" {{ old('program_id') == $prog->id ? 'selected' : '' }}>{{ $prog->code }} - {{ $prog->name }}</option>
+                                                        <option value="{{ $prog->id }}" data-class-type-id="{{ $prog->class_type_id }}" {{ old('program_id') == $prog->id ? 'selected' : '' }}>{{ $prog->code }} - {{ $prog->name }}</option>
                                                     @endforeach
                                                 </select>
                                             </div>
@@ -320,12 +320,13 @@
                                                     </button>
                                                 </div>
                                             </div>
-                                            <select required data-placeholder="{{ __('Select Class Type') }}" class="form-control select" name="class_type_id" id="class_type_id">
+                                            <select required data-placeholder="{{ __('Select Program Stream / Faculty') }}" class="form-control select" name="class_type_id" id="class_type_id">
+                                                <option value="">{{ __('Select Program Stream / Faculty') }}</option>
                                                 @foreach($class_types as $ct)
-                                                    <option {{ old('class_type_id') == $ct->id ? 'selected' : '' }} value="{{ $ct->id }}" data-code="{{ $ct->code }}">{{ $ct->name }}</option>
+                                                    <option {{ old('class_type_id') == $ct->id ? 'selected' : '' }} value="{{ $ct->id }}" data-code="{{ $ct->code }}">{{ $ct->name }} ({{ $ct->code }})</option>
                                                 @endforeach
                                             </select>
-                                            <span class="form-text text-muted font-size-xs">{{ __('Associates the class with an education tier (e.g. Primary, Secondary). Add, edit, or remove levels anytime.') }}</span>
+                                            <span class="form-text text-muted font-size-xs">{{ __('Associates the semester with a CTEVT program stream / faculty (e.g. DIT, DCOM, DCE, DEE). Selecting a program auto-fills this field.') }}</span>
                                         </div>
 
                                         <div class="text-right">
@@ -345,7 +346,7 @@
                     <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-3" style="gap: 0.75rem;">
                         <div>
                             <h5 class="font-weight-bold mb-1 text-dark">{{ __('Manage Class Levels / Types') }}</h5>
-                            <p class="text-muted font-size-sm mb-0">{{ __('Add, rename, or remove education tiers used across classes and grading scales.') }}</p>
+                            <p class="text-muted font-size-sm mb-0">{{ __('Add, rename, or remove CTEVT program streams / faculties used across semesters and grading scales.') }}</p>
                         </div>
                         <button type="button" class="btn btn-primary btn-sm font-weight-semibold shadow-sm w-100 w-sm-auto" onclick="ClassTypeManager.openCreate()" style="border-radius: 8px;">
                             <i class="icon-plus2 mr-1"></i>{{ __('Add New Level') }}
@@ -438,12 +439,12 @@
 
                         <div class="form-group mb-3">
                             <label for="ct_name" class="font-weight-semibold">{{ __('Level / Type Name') }}: <span class="text-danger">*</span></label>
-                            <input type="text" id="ct_name" name="name" class="form-control" required maxlength="100" placeholder="{{ __('e.g. Higher Secondary, Montessori, Diploma') }}">
+                            <input type="text" id="ct_name" name="name" class="form-control" required maxlength="100" placeholder="{{ __('e.g. Diploma in Civil Engineering, School of Computing & IT') }}">
                         </div>
 
                         <div class="form-group mb-0">
                             <label for="ct_code" class="font-weight-semibold">{{ __('Short Code') }}:</label>
-                            <input type="text" id="ct_code" name="code" class="form-control text-uppercase" maxlength="20" placeholder="{{ __('e.g. HS (auto-generated if left blank)') }}">
+                            <input type="text" id="ct_code" name="code" class="form-control text-uppercase" maxlength="20" placeholder="{{ __('e.g. DCE (auto-generated if left blank)') }}">
                             <span class="form-text text-muted font-size-xs">{{ __('Used as a short identifier in grading & reports.') }}</span>
                         </div>
                     </div>
@@ -515,8 +516,9 @@
             });
 
             $sel.empty();
+            $sel.append(new Option('{{ __('Select Program Stream / Faculty') }}', '', false, !currentVal));
             items.forEach(function (ct) {
-                var opt = new Option(ct.name, ct.id, false, String(ct.id) === String(currentVal));
+                var opt = new Option(ct.name + ' (' + ct.code + ')', ct.id, false, String(ct.id) === String(currentVal));
                 opt.setAttribute('data-code', ct.code);
                 $sel.append(opt);
             });
@@ -682,6 +684,15 @@
                 errBox.textContent = '{{ __('Network error while saving class level.') }}';
                 errBox.style.display = 'block';
             });
+        });
+
+        // Auto-select matching Class Level / Program Stream when a Diploma Program is chosen
+        $('#program_id').on('change', function () {
+            var selectedOpt = this.options[this.selectedIndex];
+            var ctId = selectedOpt ? selectedOpt.getAttribute('data-class-type-id') : '';
+            if (ctId) {
+                $('#class_type_id').val(ctId).trigger('change');
+            }
         });
 
         return {

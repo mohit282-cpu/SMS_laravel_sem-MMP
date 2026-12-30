@@ -39,7 +39,7 @@ class SectionCreate extends FormRequest
     {
         return [
             'name.unique' => __('This section name already exists for the selected class.'),
-            'teacher_id.required' => __('Please select a class teacher.'),
+            'teacher_id.required' => __('Please select a semester coordinator.'),
         ];
     }
 

@@ -37,7 +37,7 @@
     @if(isset($has_assignment) && !$has_assignment)
         <div class="alert alert-warning border-0 shadow-sm" style="border-radius: 12px;">
             <h5 class="alert-heading font-weight-semibold mb-1"><i class="icon-warning22 mr-1"></i> {{ __('No Class / Section Assigned') }}</h5>
-            {{ __('You are not currently assigned as a class teacher to any class or section. Student attendance cannot be accessed or recorded until an administrator assigns you to a section.') }}
+            {{ __('You are not currently assigned as a semester coordinator to any semester or batch section. Student attendance cannot be accessed or recorded until an administrator assigns you.') }}
         </div>
     @else
         {{-- Offline Attendance Synchronization Widget --}}
@@ -224,7 +224,7 @@
 
             @if(!$can_manage)
                 <div class="alert alert-danger border-0 shadow-sm" style="border-radius: 12px;">
-                    <i class="icon-blocked mr-1"></i> {{ __('Read-Only: You are not assigned as the class teacher for this class or section. Attendance cannot be submitted.') }}
+                    <i class="icon-blocked mr-1"></i> {{ __('Read-Only: You are not assigned as the semester coordinator for this semester or batch section. Attendance cannot be submitted.') }}
                 </div>
             @endif
 

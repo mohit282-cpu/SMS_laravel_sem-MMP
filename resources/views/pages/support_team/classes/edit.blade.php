@@ -16,7 +16,7 @@
                         </h3>
                         <p class="text-muted mb-0 font-size-sm">
                             <span class="badge badge-light border text-muted mr-1">{{ $c->class_type->name ?? '' }}</span>
-                            <span>{{ __('Update academic grade title and configuration') }}</span>
+                            <span>{{ __('Update diploma semester title, program, and configuration') }}</span>
                         </p>
                     </div>
                 </div>
@@ -71,8 +71,8 @@
 
                         <div class="form-group mb-4">
                             <label class="font-weight-semibold">{{ __('Class Level / Type') }}:</label>
-                            <input class="form-control bg-light" disabled="disabled" value="{{ $c->class_type->name ?? '' }}" title="{{ __('Class Type is locked') }}" type="text">
-                            <span class="form-text text-muted font-size-xs">{{ __('Class tier cannot be changed after creation to maintain academic record consistency.') }}</span>
+                            <input class="form-control bg-light" disabled="disabled" value="{{ $c->class_type ? ($c->class_type->name . ' (' . $c->class_type->code . ')') : '—' }}" title="{{ __('Program Stream / Class Type is locked') }}" type="text">
+                            <span class="form-text text-muted font-size-xs">{{ __('Program stream / faculty cannot be changed after creation to maintain academic record consistency.') }}</span>
                         </div>
 
                         <div class="d-flex justify-content-between align-items-center pt-2">

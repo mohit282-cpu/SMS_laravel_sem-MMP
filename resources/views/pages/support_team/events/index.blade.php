@@ -1,5 +1,5 @@
 @extends('layouts.master')
-@section('page_title', __('School Events & Calendar (BS)'))
+@section('page_title', __('College Events & Calendar (BS)'))
 @section('content')
 
     {{-- Executive Header --}}
@@ -12,10 +12,10 @@
                     </div>
                     <div>
                         <h3 class="font-weight-bold mb-1 text-dark" style="font-size: 1.35rem; letter-spacing: -0.01em;">
-                            {{ __('School Events & Calendar (BS)') }}
+                            {{ __('College Events & Calendar (BS)') }}
                         </h3>
                         <p class="text-muted mb-0 font-size-sm">
-                            {{ __('Bikram Sambat interactive academic calendar, school events, closures & scheduled activities') }}
+                            {{ __('Bikram Sambat interactive academic calendar, college events, closures & scheduled activities') }}
                         </p>
                     </div>
                 </div>
@@ -325,7 +325,7 @@
                                 <tr>
                                     <td colspan="{{ $isAdmin ? 8 : 7 }}" class="text-center py-5 text-muted">
                                         <i class="icon-calendar-cross icon-2x mb-2 d-block text-muted"></i>
-                                        <span class="font-weight-medium">{{ __('No school events found matching the criteria.') }}</span>
+                                        <span class="font-weight-medium">{{ __('No college events found matching the criteria.') }}</span>
                                     </td>
                                 </tr>
                             @endforelse

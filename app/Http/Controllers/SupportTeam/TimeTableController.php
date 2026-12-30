@@ -160,7 +160,7 @@ class TimeTableController extends Controller
         }
 
         if (!$this->canManageTimeTableRecord($ttr)) {
-            abort(403, __('Only assigned class teachers can manage class timetable.'));
+            abort(403, __('Only assigned semester coordinators can manage semester timetable.'));
         }
 
         $d['time_slots'] = $this->tt->getTimeSlotByTTR($ttr_id);
@@ -190,7 +190,7 @@ class TimeTableController extends Controller
         }
 
         if (!$this->canManageTimeTableRecord($ttr)) {
-            return response()->json(['msg' => __('Only assigned class teachers can manage class timetable.'), 'ok' => false], 403);
+            return response()->json(['msg' => __('Only assigned semester coordinators can manage semester timetable.'), 'ok' => false], 403);
         }
 
         $prepared = $this->prepareTimeTableEntry($req, $ttr);
@@ -260,7 +260,7 @@ class TimeTableController extends Controller
         }
 
         if (!$this->canManageTimeTableRecord($ttr)) {
-            return back()->with('flash_danger', __('Only assigned class teachers can manage class timetable.'));
+            return back()->with('flash_danger', __('Only assigned semester coordinators can manage semester timetable.'));
         }
 
         $prepared = $this->prepareTimeTableEntry($req, $ttr);

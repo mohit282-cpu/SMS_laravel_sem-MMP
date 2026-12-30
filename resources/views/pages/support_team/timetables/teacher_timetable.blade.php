@@ -24,7 +24,7 @@
             <div class="tt-empty-state">
                 <div class="tt-empty-icon"><i class="icon-calendar"></i></div>
                 <h5>{{ __('No teaching classes scheduled yet') }}</h5>
-                <p>{{ __('Your assigned subjects have not been added to the timetable. Contact your school administrator or class teacher to publish your schedule.') }}</p>
+                <p>{{ __('Your assigned subjects have not been added to the timetable. Contact your college administrator or semester coordinator to publish your schedule.') }}</p>
             </div>
         @else
             @php

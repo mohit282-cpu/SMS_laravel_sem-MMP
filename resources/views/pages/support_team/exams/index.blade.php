@@ -58,7 +58,7 @@
                         <div>
                             <span class="text-muted font-size-xs text-uppercase font-weight-bold tracking-wider">{{ __('Published Results') }}</span>
                             <h3 class="font-weight-bold text-success mb-0 mt-1">{{ number_format($published_exams ?? 0) }}</h3>
-                            <span class="font-size-xs text-muted">{{ __('Visible on report cards') }}</span>
+                            <span class="font-size-xs text-muted">{{ __('Visible on semester grade sheets') }}</span>
                         </div>
                         <div class="d-inline-flex align-items-center justify-content-center" style="width: 48px; height: 48px; border-radius: 12px; background: rgba(16, 185, 129, 0.1);">
                             <i class="icon-checkmark-circle2 icon-2x text-success"></i>
@@ -92,7 +92,7 @@
                         <div>
                             <span class="text-muted font-size-xs text-uppercase font-weight-bold tracking-wider">{{ __('Current Session') }}</span>
                             <h3 class="font-weight-bold text-warning mb-0 mt-1">{{ number_format($session_exams ?? 0) }}</h3>
-                            <span class="font-size-xs text-muted">{{ __('In active school year') }}</span>
+                            <span class="font-size-xs text-muted">{{ __('In active academic session') }}</span>
                         </div>
                         <div class="d-inline-flex align-items-center justify-content-center" style="width: 48px; height: 48px; border-radius: 12px; background: rgba(245, 158, 11, 0.1);">
                             <i class="icon-graduation icon-2x text-warning"></i>
@@ -267,7 +267,7 @@
                                         <div class="d-flex flex-column align-items-center">
                                             <i class="icon-pencil7 icon-3x text-muted mb-2"></i>
                                             <h6 class="font-weight-bold text-dark">{{ __('No Examinations Found') }}</h6>
-                                            <p class="font-size-sm mb-3 text-muted">{{ __('Create a terminal or annual examination to evaluate academic progress.') }}</p>
+                                            <p class="font-size-sm mb-3 text-muted">{{ __('Create a semester, internal, practical, or backlog examination to evaluate academic progress.') }}</p>
                                             <button type="button" class="btn btn-primary btn-sm" onclick="$('#tab-new-exam-link').tab('show');">
                                                 <i class="icon-plus2 mr-1"></i>{{ __('Create Examination') }}
                                             </button>
@@ -309,8 +309,8 @@
                                         @csrf
                                         <div class="form-group mb-3">
                                             <label class="font-weight-semibold" for="name">{{ __('Examination Name') }}: <span class="text-danger">*</span></label>
-                                            <input name="name" value="{{ old('name') }}" required type="text" class="form-control" placeholder="{{ __('e.g. First Terminal Examination 2083') }}" id="name">
-                                            <span class="form-text text-muted font-size-xs">{{ __('Official title displayed on marksheets, report cards, and student grade profiles.') }}</span>
+                                            <input name="name" value="{{ old('name') }}" required type="text" class="form-control" placeholder="{{ __('e.g. First Semester Final Examination 2083') }}" id="name">
+                                            <span class="form-text text-muted font-size-xs">{{ __('Official title displayed on semester grade sheets, transcripts, and student profiles.') }}</span>
                                         </div>
 
                                         <div class="row">
@@ -324,7 +324,7 @@
                                                     <option value="back_exam">{{ __('Backlog / Make-up Exam (पूरक / ब्याक परीक्षा)') }}</option>
                                                     <option value="first_terminal">{{ __('First Terminal Examination') }}</option>
                                                     <option value="second_terminal">{{ __('Second Terminal Examination') }}</option>
-                                                    <option value="annual">{{ __('Annual Examination') }}</option>
+                                                    <option value="annual">{{ __('Annual Examination (Legacy)') }}</option>
                                                 </select>
                                             </div>
 

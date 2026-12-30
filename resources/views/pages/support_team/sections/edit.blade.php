@@ -19,7 +19,7 @@
                             @if($s->active)
                                 <span class="badge badge-success py-0 px-2 font-weight-semibold mr-1">{{ __('Default Section') }}</span>
                             @endif
-                            <span>{{ __('Update section label or reassign class teacher') }}</span>
+                            <span>{{ __('Update batch section label or reassign semester coordinator') }}</span>
                         </p>
                     </div>
                 </div>
@@ -47,7 +47,7 @@
                         <div class="form-group mb-3">
                             <label class="font-weight-semibold" for="name">{{ __('Section Name') }}: <span class="text-danger">*</span></label>
                             <input id="name" name="name" value="{{ old('name', $s->name) }}" required type="text" class="form-control" placeholder="{{ __('Name of Section') }}">
-                            <span class="form-text text-muted font-size-xs">{{ __('Cohort label displayed across attendance sheets and report cards.') }}</span>
+                            <span class="form-text text-muted font-size-xs">{{ __('Batch/section label displayed across attendance sheets and semester grade sheets.') }}</span>
                         </div>
 
                         <div class="form-group mb-3">
@@ -57,7 +57,7 @@
                         </div>
 
                         <div class="form-group mb-4">
-                            <label for="teacher_id" class="font-weight-semibold">{{ __('Class Teacher (Teacher-in-Charge)') }}:</label>
+                            <label for="teacher_id" class="font-weight-semibold">{{ __('Semester Coordinator (Faculty-in-Charge)') }}:</label>
                             <select data-placeholder="{{ __('Search Teacher...') }}" class="form-control" data-smart-search="teacher" name="teacher_id" id="teacher_id">
                                 <option value="">{{ __('None (Unassigned)') }}</option>
                                 @foreach($teachers as $t)

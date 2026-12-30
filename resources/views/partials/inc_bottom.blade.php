@@ -98,7 +98,7 @@
     window.PWA_APP_NAME = "{{ Qs::getSystemName() }}";
     window.PWA_I18N_UPDATE = "{{ __('A new version of the school portal is ready.') }}";
     window.PWA_I18N_UPDATE_BTN = "{{ __('Update Now') }}";
-    window.PWA_I18N_INSTALL_DESC = "{{ __('Install school portal for quick and reliable access') }}";
+    window.PWA_I18N_INSTALL_DESC = "{{ __('Install college portal for quick and reliable access') }}";
     window.PWA_I18N_INSTALL_BTN = "{{ __('Install App') }}";
     window.PWA_I18N_ONLINE = "{{ __('Connection Restored') }}";
     window.PWA_I18N_OFFLINE = "{{ __('Offline Mode - Live actions require connection') }}";

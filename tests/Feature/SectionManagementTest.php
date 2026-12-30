@@ -57,7 +57,7 @@ class SectionManagementTest extends TestCase
         $response->assertSee('Manage Sections &amp; Batches', false);
         $response->assertSee('Total Sections / Batches');
         $response->assertSee('Academic Classes');
-        $response->assertSee('Class Teachers');
+        $response->assertSee('Semester Coordinators');
         $response->assertSee('Enrolled Pupils');
         $response->assertSee('All Sections Overview');
         $response->assertSee('Create New Section / Batch');

@@ -12,7 +12,7 @@
                     </div>
                     <div>
                         <h3 class="font-weight-bold mb-1 text-dark" style="font-size: 1.35rem; letter-spacing: -0.01em;">
-                            {{ __('School Holiday & Calendar Management (BS & AD)') }}
+                            {{ __('College Holiday & Calendar Management (BS & AD)') }}
                         </h3>
                         <p class="text-muted mb-0 font-size-sm">
                             {{ __('Institutional breaks, public holidays, examination closures & approved special working days') }}
@@ -147,7 +147,7 @@
                             <span class="font-size-xs font-weight-bold text-uppercase text-muted mr-2">{{ __('Legend') }}:</span>
                             <span class="d-inline-flex align-items-center mr-3 mb-1 font-size-xs">
                                 <span class="mr-1 d-inline-block rounded-circle" style="width: 10px; height: 10px; background-color: #ef4444;"></span>
-                                <span class="text-dark font-weight-medium">{{ __('Public / School Holiday (Closure)') }}</span>
+                                <span class="text-dark font-weight-medium">{{ __('Public / College Holiday (Closure)') }}</span>
                             </span>
                             <span class="d-inline-flex align-items-center mr-3 mb-1 font-size-xs">
                                 <span class="mr-1 d-inline-block rounded-circle" style="width: 10px; height: 10px; background-color: #f59e0b;"></span>
@@ -173,7 +173,7 @@
                 <div class="tab-pane fade" id="ad-calendar-view">
                     <div class="row mb-3">
                         <div class="col-md-12 d-flex flex-wrap gap-2">
-                            <span class="badge badge-danger p-2 mr-2"><i class="icon-primitive-dot"></i> {{ __('Public / School Holiday') }}</span>
+                            <span class="badge badge-danger p-2 mr-2"><i class="icon-primitive-dot"></i> {{ __('Public / College Holiday') }}</span>
                             <span class="badge badge-warning p-2 mr-2 text-white"><i class="icon-primitive-dot"></i> {{ __('Examination Period') }}</span>
                             <span class="badge badge-primary p-2 mr-2"><i class="icon-primitive-dot"></i> {{ __('Academic Event') }}</span>
                             <span class="badge badge-success p-2 mr-2"><i class="icon-primitive-dot"></i> {{ __('Custom Working Day') }}</span>
@@ -212,7 +212,7 @@
                                         @if($h->type === 'public_holiday')
                                             <span class="badge badge-danger" style="border-radius: 6px; padding: 4px 8px;">{{ __('Public Holiday') }}</span>
                                         @elseif($h->type === 'school_holiday')
-                                            <span class="badge badge-danger" style="border-radius: 6px; padding: 4px 8px;">{{ __('School Holiday') }}</span>
+                                            <span class="badge badge-danger" style="border-radius: 6px; padding: 4px 8px;">{{ __('College Holiday') }}</span>
                                         @elseif($h->type === 'exam_period')
                                             <span class="badge badge-warning text-white" style="border-radius: 6px; padding: 4px 8px;">{{ __('Exam Period') }}</span>
                                         @elseif($h->type === 'academic_event')
@@ -286,7 +286,7 @@
                                 <label class="font-weight-semibold text-dark" for="type">{{ __('Event Type') }} <span class="text-danger">*</span></label>
                                 <select name="type" required class="form-control select" id="type">
                                     <option value="public_holiday" {{ old('type') === 'public_holiday' ? 'selected' : '' }}>{{ __('Public Holiday (सार्वजनिक बिदा)') }}</option>
-                                    <option value="school_holiday" {{ old('type', 'school_holiday') === 'school_holiday' ? 'selected' : '' }}>{{ __('School Holiday (विद्यालय बिदा)') }}</option>
+                                    <option value="school_holiday" {{ old('type', 'school_holiday') === 'school_holiday' ? 'selected' : '' }}>{{ __('College Holiday (कलेज बिदा)') }}</option>
                                     <option value="exam_period" {{ old('type') === 'exam_period' ? 'selected' : '' }}>{{ __('Examination Period (परीक्षा अवधि)') }}</option>
                                     <option value="academic_event" {{ old('type') === 'academic_event' ? 'selected' : '' }}>{{ __('Academic Event / Celebration (शैक्षिक कार्यक्रम)') }}</option>
                                     <option value="custom_working_day" {{ old('type') === 'custom_working_day' ? 'selected' : '' }}>{{ __('Custom Working Day (कार्य दिन)') }}</option>

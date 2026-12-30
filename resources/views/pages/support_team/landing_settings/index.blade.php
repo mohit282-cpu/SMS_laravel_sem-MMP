@@ -292,7 +292,7 @@
                     <div class="form-group row">
                         <label class="col-lg-3 col-form-label font-weight-semibold text-dark" for="hero_subtitle">{{ __('Hero Subtitle / Description') }}:</label>
                         <div class="col-lg-9">
-                            <textarea name="hero_subtitle" rows="3" class="form-control" required id="hero_subtitle">{{ old('hero_subtitle', $settings['hero_subtitle'] ?? 'Nurturing young minds from Early Childhood through Grade 12 with forward-thinking STEM laboratories, comprehensive humanities, and dedicated character discipline in Koshi Province.') }}</textarea>
+                            <textarea name="hero_subtitle" rows="3" class="form-control" required id="hero_subtitle">{{ old('hero_subtitle', $settings['hero_subtitle'] ?? 'Offering 3-year / 6-semester CTEVT-affiliated Diploma programs in Civil, Computer, Electrical, Mechanical, Electronics, and Information Technology in Koshi Province.') }}</textarea>
                         </div>
                     </div>
 

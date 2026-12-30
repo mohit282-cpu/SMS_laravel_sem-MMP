@@ -12,7 +12,7 @@
         <div class="tt-empty-state">
             <div class="tt-empty-icon"><i class="icon-calendar2"></i></div>
             <h5>{{ __('No timetable published for your class yet') }}</h5>
-            <p>{{ __('Please check back later or contact your class teacher / school administrator.') }}</p>
+            <p>{{ __('Please check back later or contact your semester coordinator / college administrator.') }}</p>
         </div>
     </div>
 </div>

@@ -76,7 +76,7 @@
                 <div class="sms-stat-card">
                     <div>
                         <div class="stat-number">{{ Qs::formatNumber($payments->whereNull('my_class_id')->count()) }}</div>
-                        <div class="stat-label">{{ __('Whole-School Fees') }}</div>
+                        <div class="stat-label">{{ __('All-Program Fees') }}</div>
                     </div>
                     <div class="stat-icon-wrapper stat-icon-emerald">
                         <i class="icon-globe" aria-hidden="true"></i>

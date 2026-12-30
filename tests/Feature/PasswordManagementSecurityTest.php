@@ -84,9 +84,10 @@ class PasswordManagementSecurityTest extends TestCase
         $response = $this->actingAs($admin)->post(route('st.reset_pass', $hashedId));
         $response->assertSessionHas('flash_success');
         $this->assertStringNotContainsString('New temporary password:', session('flash_success'));
-        $response->assertSessionHas('temp_password');
+        $response->assertSessionHas('password_reset_modal');
 
-        $tempPassword = session('temp_password');
+        $modal = session('password_reset_modal');
+        $tempPassword = is_array($modal) ? ($modal['temp_password'] ?? '') : '';
         $this->assertNotEmpty($tempPassword);
         $this->assertNotEquals('student', $tempPassword);
 
@@ -106,9 +107,10 @@ class PasswordManagementSecurityTest extends TestCase
         $response = $this->actingAs($superAdmin)->post(route('users.reset_pass', $hashedId));
         $response->assertSessionHas('flash_success');
         $this->assertStringNotContainsString('New temporary password:', session('flash_success'));
-        $response->assertSessionHas('temp_password');
+        $response->assertSessionHas('password_reset_modal');
 
-        $tempPassword = session('temp_password');
+        $modal = session('password_reset_modal');
+        $tempPassword = is_array($modal) ? ($modal['temp_password'] ?? '') : '';
         $this->assertNotEmpty($tempPassword);
         $this->assertNotEquals('user', $tempPassword);
 

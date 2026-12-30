@@ -1,5 +1,5 @@
 /vendor
-/node_modules
+/docs
 /public/storage
 /public/hot
 /build

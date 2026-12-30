@@ -242,7 +242,7 @@
                                                     {{ __('Timetable Name') }} <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="col-lg-9">
-                                                    <input name="name" value="{{ old('name') }}" required type="text" class="form-control" placeholder="{{ __('e.g. Grade 10 Regular Schedule or First Term Routine') }}" id="name">
+                                                    <input name="name" value="{{ old('name') }}" required type="text" class="form-control" placeholder="{{ __('e.g. DCOM Semester I Regular Routine') }}" id="name">
                                                 </div>
                                             </div>
 

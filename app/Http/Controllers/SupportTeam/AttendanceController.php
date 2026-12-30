@@ -88,7 +88,7 @@ class AttendanceController extends Controller
         // Validate teacher access to requested class/section server-side
         if ($isTeacher && $classId) {
             if (!$assignedClassIds->contains((int)$classId)) {
-                abort(403, __('Unauthorized: You are not assigned as the class teacher for this class.'));
+                abort(403, __('Unauthorized: You are not assigned as the semester coordinator for this semester section.'));
             }
 
             if ($sectionId) {

@@ -73,7 +73,7 @@
                 <div class="card-body p-3">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
-                            <span class="text-muted font-size-xs text-uppercase font-weight-bold tracking-wider">{{ __('Class Teachers') }}</span>
+                            <span class="text-muted font-size-xs text-uppercase font-weight-bold tracking-wider">{{ __('Semester Coordinators') }}</span>
                             <h3 class="font-weight-bold text-dark mb-0 mt-1">{{ number_format($assigned_teachers ?? 0) }}</h3>
                             <span class="font-size-xs text-muted">{{ __('Teachers in charge') }}</span>
                         </div>
@@ -146,7 +146,7 @@
                                 <th scope="col" style="width: 50px;">#</th>
                                 <th scope="col">{{ __('Section Name') }}</th>
                                 <th scope="col">{{ __('Academic Class') }}</th>
-                                <th scope="col">{{ __('Class Teacher (Teacher-in-Charge)') }}</th>
+                                <th scope="col">{{ __('Semester Coordinator (Faculty-in-Charge)') }}</th>
                                 <th scope="col">{{ __('Enrolled Pupils') }}</th>
                                 <th scope="col">{{ __('Status') }}</th>
                                 <th scope="col" class="text-center" style="width: 120px;">{{ __('Action') }}</th>
@@ -271,7 +271,7 @@
                                 <tr>
                                     <th scope="col" style="width: 50px;">#</th>
                                     <th scope="col">{{ __('Section Name') }}</th>
-                                    <th scope="col">{{ __('Class Teacher') }}</th>
+                                    <th scope="col">{{ __('Semester Coordinator') }}</th>
                                     <th scope="col">{{ __('Enrolled Pupils') }}</th>
                                     <th scope="col">{{ __('Status') }}</th>
                                     <th scope="col" class="text-center" style="width: 120px;">{{ __('Action') }}</th>
@@ -361,7 +361,7 @@
                                 <div class="d-flex align-items-center">
                                     <i class="icon-info22 icon-2x text-info mr-3"></i>
                                     <div>
-                                        <h6 class="font-weight-bold mb-1 text-dark">{{ __('Section Provisioning & Class Teacher Assignment') }}</h6>
+                                        <h6 class="font-weight-bold mb-1 text-dark">{{ __('Batch Section Provisioning & Semester Coordinator Assignment') }}</h6>
                                         <p class="mb-0 font-size-sm text-dark">
                                             {{ __('Each class has a default Section "A". Create additional sections (e.g. B, C) and assign an authorized teacher-in-charge to supervise the cohort.') }}
                                         </p>
@@ -374,7 +374,7 @@
                                     <h5 class="font-weight-bold mb-0 text-dark">
                                         <i class="icon-plus2 mr-2" style="color: #1A3D63;"></i>{{ __('Register New Section') }}
                                     </h5>
-                                    <span class="text-muted font-size-xs">{{ __('Configure section identifier, target class, and designated class teacher.') }}</span>
+                                    <span class="text-muted font-size-xs">{{ __('Configure batch section identifier, target semester, and designated semester coordinator.') }}</span>
                                 </div>
 
                                 <div class="card-body p-4">
@@ -397,14 +397,14 @@
                                         </div>
 
                                         <div class="form-group mb-4">
-                                            <label for="teacher_id" class="font-weight-semibold">{{ __('Class Teacher') }}: <span class="text-danger">*</span></label>
-                                            <select required data-placeholder="{{ __('Search Class Teacher...') }}" class="form-control" data-smart-search="teacher" name="teacher_id" id="teacher_id">
-                                                <option value="">{{ __('Select Class Teacher...') }}</option>
+                                            <label for="teacher_id" class="font-weight-semibold">{{ __('Semester Coordinator') }}: <span class="text-danger">*</span></label>
+                                            <select required data-placeholder="{{ __('Search Semester Coordinator...') }}" class="form-control" data-smart-search="teacher" name="teacher_id" id="teacher_id">
+                                                <option value="">{{ __('Select Semester Coordinator...') }}</option>
                                                 @foreach($teachers as $t)
                                                     <option {{ old('teacher_id') == Qs::hash($t->id) ? 'selected' : '' }} value="{{ Qs::hash($t->id) }}">{{ $t->name }}</option>
                                                 @endforeach
                                             </select>
-                                            <span class="form-text text-muted font-size-xs">{{ __('Designated teacher-in-charge responsible for attendance and report cards.') }}</span>
+                                            <span class="form-text text-muted font-size-xs">{{ __('Designated semester coordinator responsible for attendance and semester grade sheets.') }}</span>
                                         </div>
 
                                         <div class="text-right">

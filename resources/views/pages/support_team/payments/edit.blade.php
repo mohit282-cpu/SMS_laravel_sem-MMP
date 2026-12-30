@@ -16,7 +16,7 @@
                         <div class="form-group row">
                             <label class="col-lg-3 col-form-label font-weight-semibold" for="title">Title <span class="text-danger">*</span></label>
                             <div class="col-lg-9">
-                                <input id="title" name="title" value="{{ old('title', $payment->title) }}" required type="text" class="form-control" placeholder="Eg. School Fees">
+                                <input id="title" name="title" value="{{ old('title', $payment->title) }}" required type="text" class="form-control" placeholder="{{ __('Eg. Semester Tuition Fee') }}">
                             </div>
                         </div>
 

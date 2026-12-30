@@ -32,7 +32,7 @@
     @if(isset($has_assignment) && !$has_assignment)
         <div class="alert alert-warning border-0 shadow-sm" style="border-radius: 12px;">
             <h5 class="alert-heading font-weight-semibold mb-1"><i class="icon-warning22 mr-1"></i> {{ __('No Class / Section Assigned') }}</h5>
-            {{ __('You are not currently assigned as a class teacher to any class or section. Student attendance comparison reports cannot be accessed until an administrator assigns you to a section.') }}
+            {{ __('You are not currently assigned as a semester coordinator to any semester or batch section. Student attendance comparison reports cannot be accessed until an administrator assigns you.') }}
         </div>
     @else
         {{-- Filter Form Card --}}

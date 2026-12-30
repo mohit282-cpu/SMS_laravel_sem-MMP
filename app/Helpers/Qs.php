@@ -525,15 +525,7 @@ class Qs
 
     public static function getMarkType($class_type)
     {
-       switch($class_type){
-           case 'J' : return 'junior';
-           case 'S' : return 'senior';
-           case 'N' : return 'nursery';
-           case 'P' : return 'primary';
-           case 'PN' : return 'pre_nursery';
-           case 'C' : return 'creche';
-       }
-        return $class_type;
+        return strtolower(trim((string) $class_type));
     }
 
     public static function json($msg, $ok = TRUE, $arr = [])

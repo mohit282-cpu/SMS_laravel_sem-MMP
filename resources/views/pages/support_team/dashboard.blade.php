@@ -160,7 +160,7 @@
                             </span>
                             <div>
                                 <div class="sms-task-title">{{ __("Take today's attendance") }}</div>
-                                <div class="sms-task-desc">{{ __('Mark daily class-wise attendance') }}</div>
+                                <div class="sms-task-desc">{{ __('Mark daily semester and subject attendance') }}</div>
                             </div>
                         </a>
                     </div>
@@ -184,7 +184,7 @@
                             </span>
                             <div>
                                 <div class="sms-task-title">{{ __('Enter exam marks') }}</div>
-                                <div class="sms-task-desc">{{ __('Record scores and generate report cards') }}</div>
+                                <div class="sms-task-desc">{{ __('Record marks and generate semester grade sheets') }}</div>
                             </div>
                         </a>
                     </div>

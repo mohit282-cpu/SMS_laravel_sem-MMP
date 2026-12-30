@@ -45,7 +45,7 @@
                         <div class="form-group mb-3">
                             <label class="font-weight-semibold" for="name">{{ __('Examination Title') }}: <span class="text-danger">*</span></label>
                             <input id="name" name="name" value="{{ old('name', $ex->name) }}" required type="text" class="form-control" placeholder="{{ __('Name of Examination') }}">
-                            <span class="form-text text-muted font-size-xs">{{ __('Official title displayed across report cards.') }}</span>
+                            <span class="form-text text-muted font-size-xs">{{ __('Official title displayed across semester grade sheets.') }}</span>
                         </div>
 
                         <div class="row">
@@ -59,7 +59,7 @@
                                     <option {{ old('exam_type', $ex->exam_type) == 'back_exam' ? 'selected' : '' }} value="back_exam">{{ __('Backlog / Make-up Exam') }}</option>
                                     <option {{ old('exam_type', $ex->exam_type) == 'first_terminal' ? 'selected' : '' }} value="first_terminal">{{ __('First Terminal Examination') }}</option>
                                     <option {{ old('exam_type', $ex->exam_type) == 'second_terminal' ? 'selected' : '' }} value="second_terminal">{{ __('Second Terminal Examination') }}</option>
-                                    <option {{ old('exam_type', $ex->exam_type) == 'annual' ? 'selected' : '' }} value="annual">{{ __('Annual Examination') }}</option>
+                                    <option {{ old('exam_type', $ex->exam_type) == 'annual' ? 'selected' : '' }} value="annual">{{ __('Annual Examination (Legacy)') }}</option>
                                 </select>
                             </div>
 
