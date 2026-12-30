@@ -31,7 +31,6 @@
         .offline-card {
             background-color: #FFFFFF;
             border: 1px solid #D8E2EB;
-            border-top: 3px solid #1A3D63;
             border-radius: 6px;
             box-shadow: 0 2px 8px rgba(10, 25, 49, 0.06);
             max-width: 440px;
@@ -74,10 +73,7 @@
             font-size: 0.9rem;
         }
         .feature-box {
-            background: #F6FAFD;
-            border: 1px solid #D8E2EB;
-            padding: 13px 14px;
-            border-radius: 6px;
+            padding: 0;
             text-align: left;
             margin: 18px 0;
             font-size: 13px;
@@ -92,6 +88,7 @@
         }
         .feature-box li {
             margin-bottom: 4px;
+            text-wrap: pretty;
         }
         .offline-actions {
             display: flex;

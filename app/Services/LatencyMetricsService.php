@@ -91,11 +91,14 @@ class LatencyMetricsService
                 $errors = (int) ($counters['errors'] ?? 0);
                 $p95 = $this->percentile($samples, 95);
 
+                $avg = round(array_sum($samples) / count($samples), 2);
+
                 $result[$group] = [
                     'requests' => $total,
                     'errors_5xx' => $errors,
                     'error_rate' => $total > 0 ? round($errors / $total, 4) : 0.0,
                     'sample_size' => count($samples),
+                    'avg_ms' => $avg,
                     'p50_ms' => $this->percentile($samples, 50),
                     'p95_ms' => $p95,
                     'p99_ms' => $this->percentile($samples, 99),

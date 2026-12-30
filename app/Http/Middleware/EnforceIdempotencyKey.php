@@ -47,30 +47,48 @@ class EnforceIdempotencyKey
         $cacheKey = 'sms:idem:v1:' . hash('sha256', $actor . '|' . $request->method() . '|' . $request->path() . '|' . $key);
         $payloadHash = hash('sha256', (string) $request->getContent());
 
-        $cached = Cache::get($cacheKey);
-        if (is_array($cached)) {
-            if (($cached['payload_hash'] ?? '') !== $payloadHash) {
-                return response()->json([
-                    'error' => 'Idempotency-Key already used with a different request payload.',
-                ], 422);
+        // Atomic in-flight acquisition eliminates the get()-then-put() TOCTOU race
+        // across concurrent requests and horizontal application instances.
+        $processingRecord = [
+            'state' => 'processing',
+            'payload_hash' => $payloadHash,
+        ];
+
+        $acquired = false;
+        try {
+            $acquired = Cache::add($cacheKey, $processingRecord, 60);
+        } catch (\Throwable $e) {
+            // If Redis/cache is unreachable, allow the request to proceed to DB-level constraints
+            return $next($request);
+        }
+
+        if (!$acquired) {
+            $cached = Cache::get($cacheKey);
+            if (is_array($cached)) {
+                if (($cached['payload_hash'] ?? '') !== $payloadHash) {
+                    return response()->json([
+                        'error' => 'Idempotency-Key already used with a different request payload.',
+                    ], 422);
+                }
+
+                if (($cached['state'] ?? '') === 'processing') {
+                    return response()->json([
+                        'error' => 'A request with this Idempotency-Key is currently processing.',
+                    ], 409);
+                }
+
+                return response($cached['body'] ?? '', (int) ($cached['status'] ?? 200))
+                    ->header('Content-Type', (string) ($cached['content_type'] ?? 'application/json'))
+                    ->header('X-Idempotent-Replay', 'true');
             }
 
-            if (($cached['state'] ?? '') === 'processing') {
+            // Cache entry expired between add() and get(); attempt one clean re-acquire
+            if (!Cache::add($cacheKey, $processingRecord, 60)) {
                 return response()->json([
                     'error' => 'A request with this Idempotency-Key is currently processing.',
                 ], 409);
             }
-
-            return response($cached['body'] ?? '', (int) ($cached['status'] ?? 200))
-                ->header('Content-Type', (string) ($cached['content_type'] ?? 'application/json'))
-                ->header('X-Idempotent-Replay', 'true');
         }
-
-        // Acquire lightweight in-flight marker
-        Cache::put($cacheKey, [
-            'state' => 'processing',
-            'payload_hash' => $payloadHash,
-        ], 60);
 
         try {
             $response = $next($request);

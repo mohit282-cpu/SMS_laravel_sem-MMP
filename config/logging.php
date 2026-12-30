@@ -91,10 +91,12 @@ return [
         'json' => [
             'driver' => 'monolog',
             'level' => env('LOG_LEVEL', 'info'),
-            'handler' => StreamHandler::class,
+            'handler' => \Monolog\Handler\RotatingFileHandler::class,
             'formatter' => \Monolog\Formatter\JsonFormatter::class,
+            'tap' => [\App\Logging\TapJsonLogger::class],
             'with' => [
-                'stream' => storage_path('logs/laravel-json.log'),
+                'filename' => storage_path('logs/laravel-json.log'),
+                'maxFiles' => (int) env('LOG_MAX_DAYS', 14),
             ],
         ],
     ],

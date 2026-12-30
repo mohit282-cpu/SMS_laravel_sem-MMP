@@ -281,4 +281,126 @@ class ProductionArchitectureTest extends TestCase
         $this->assertNotNull($changePass);
         $this->assertContains('throttle:auth', $changePass->gatherMiddleware());
     }
+
+    public function test_cache_service_stampede_lock_and_dashboard_stats(): void
+    {
+        $cache = app(CacheService::class);
+        $calls = 0;
+
+        $v1 = $cache->rememberWithLock('test:lock:key', 60, function () use (&$calls) {
+            $calls++;
+            return ['ok' => true];
+        });
+        $v2 = $cache->rememberWithLock('test:lock:key', 60, function () use (&$calls) {
+            $calls++;
+            return ['ok' => false];
+        });
+
+        $this->assertSame(['ok' => true], $v1);
+        $this->assertSame(['ok' => true], $v2);
+        $this->assertSame(1, $calls);
+
+        $stats = $cache->getDashboardAdminStats();
+        $this->assertArrayHasKey('total_students', $stats);
+        $this->assertArrayHasKey('total_departments', $stats);
+        $this->assertArrayHasKey('programs_summary', $stats);
+        $this->assertTrue(Cache::has(CacheService::KEY_DASHBOARD_STATS));
+
+        $cache->forgetDashboardStats();
+        $this->assertFalse(Cache::has(CacheService::KEY_DASHBOARD_STATS));
+    }
+
+    public function test_circuit_breaker_snapshot_and_metrics_avg_ms(): void
+    {
+        $cb = new CircuitBreaker(2, 60);
+        $cb->reset('payments_gateway');
+        $cb->recordFailure('payments_gateway', 2, 60);
+
+        $snap = $cb->snapshot(['payments_gateway']);
+        $this->assertArrayHasKey('payments_gateway', $snap);
+        $this->assertSame(CircuitBreaker::STATE_CLOSED, $snap['payments_gateway']['state']);
+        $this->assertSame(1, $snap['payments_gateway']['failures']);
+
+        $metrics = app(LatencyMetricsService::class);
+        $metrics->record('avgtest', 10.0, 200);
+        $metrics->record('avgtest', 30.0, 200);
+        $data = $metrics->snapshot();
+        $this->assertSame(20.0, $data['avgtest']['avg_ms']);
+    }
+
+    public function test_idempotency_returns_409_when_request_in_flight(): void
+    {
+        $middleware = new EnforceIdempotencyKey();
+        $req = Request::create('/api/payments/charge', 'POST', [], [], [], [
+            'HTTP_IDEMPOTENCY_KEY' => 'inflight-001',
+            'CONTENT_TYPE' => 'application/json',
+        ], '{"amount":100}');
+
+        $cacheKey = 'sms:idem:v1:' . hash('sha256', $req->ip() . '|POST|api/payments/charge|inflight-001');
+        Cache::put($cacheKey, [
+            'state' => 'processing',
+            'payload_hash' => hash('sha256', '{"amount":100}'),
+        ], 60);
+
+        $res = $middleware->handle($req, fn () => response()->json(['ok' => true], 201), 'required');
+        $this->assertSame(409, $res->getStatusCode());
+    }
+
+    public function test_sensitive_data_log_redaction_processor(): void
+    {
+        $processor = new \App\Logging\RedactSensitiveDataProcessor();
+        $out = $processor([
+            'message' => 'Login attempt',
+            'context' => [
+                'user_id' => 42,
+                'password' => 'SuperSecret123!',
+                'nested' => [
+                    'api_key' => 'sk_live_abc',
+                    'authorization' => 'Bearer xyz',
+                    'safe_field' => 'hello',
+                ],
+            ],
+            'extra' => [],
+        ]);
+
+        $this->assertSame(42, $out['context']['user_id']);
+        $this->assertSame('[REDACTED]', $out['context']['password']);
+        $this->assertSame('[REDACTED]', $out['context']['nested']['api_key']);
+        $this->assertSame('[REDACTED]', $out['context']['nested']['authorization']);
+        $this->assertSame('hello', $out['context']['nested']['safe_field']);
+        $this->assertArrayHasKey('service', $out['extra']);
+        $this->assertArrayHasKey('environment', $out['extra']);
+    }
+
+    public function test_image_dimension_guard_and_otel_unconfigured_noop(): void
+    {
+        $img = app(ImageOptimizationService::class);
+        $tmpDir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'sms_dim_' . uniqid();
+        @mkdir($tmpDir, 0755, true);
+        $pngBytes = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==');
+        $tmpFile = $tmpDir . DIRECTORY_SEPARATOR . 'one.png';
+        file_put_contents($tmpFile, $pngBytes);
+
+        try {
+            $this->assertTrue($img->isWithinSafeDimensions($tmpFile, 100));
+            $this->assertFalse($img->isWithinSafeDimensions($tmpFile, 0));
+        } finally {
+            @unlink($tmpFile);
+            @rmdir($tmpDir);
+        }
+
+        Config::set('app.otel_endpoint', '');
+        $tracing = app(TracingService::class);
+        $tracing->startRequestContext(null, 'req_otel_noop');
+        $tracing->span('noop', fn () => true);
+        $this->assertFalse($tracing->flushToOtlp());
+    }
+
+    public function test_location_api_uses_configurable_throttle(): void
+    {
+        $route = app('router')->getRoutes()->getByName('api.nepal.provinces');
+        $this->assertNotNull($route);
+        $mw = $route->gatherMiddleware();
+        $this->assertContains('throttle:api', $mw);
+    }
 }

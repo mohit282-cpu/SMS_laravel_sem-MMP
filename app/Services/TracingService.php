@@ -124,4 +124,65 @@ class TracingService
             'sql_fingerprint' => substr(preg_replace('/\s+/', ' ', $sqlFingerprint) ?? '', 0, 200),
         ]);
     }
+
+    /**
+     * Export collected spans to an OpenTelemetry OTLP/HTTP JSON endpoint when
+     * configured via OTEL_EXPORTER_OTLP_ENDPOINT. Safe best-effort delivery:
+     * short timeout, zero exceptions propagated to the caller.
+     */
+    public function flushToOtlp(): bool
+    {
+        $endpoint = trim((string) config('app.otel_endpoint', ''));
+        if ($endpoint === '' || empty($this->spans)) {
+            return false;
+        }
+
+        $url = rtrim($endpoint, '/');
+        if (!str_ends_with($url, '/v1/traces')) {
+            $url .= '/v1/traces';
+        }
+
+        $payload = [
+            'resourceSpans' => [[
+                'resource' => [
+                    'attributes' => [
+                        ['key' => 'service.name', 'value' => ['stringValue' => (string) config('app.name', 'sms')]],
+                        ['key' => 'deployment.environment', 'value' => ['stringValue' => (string) app()->environment()]],
+                    ],
+                ],
+                'scopeSpans' => [[
+                    'scope' => ['name' => 'app.tracing'],
+                    'spans' => array_map(function (array $s): array {
+                        $attrs = [];
+                        foreach (($s['attributes'] ?? []) as $k => $v) {
+                            $attrs[] = [
+                                'key' => (string) $k,
+                                'value' => ['stringValue' => is_scalar($v) ? (string) $v : json_encode($v)],
+                            ];
+                        }
+                        return [
+                            'traceId' => $s['trace_id'],
+                            'spanId' => $s['span_id'],
+                            'parentSpanId' => $s['parent_span_id'],
+                            'name' => $s['name'],
+                            'startTimeUnixNano' => (string) $s['start_time_unix_nano'],
+                            'endTimeUnixNano' => (string) $s['end_time_unix_nano'],
+                            'status' => ['code' => ($s['status'] ?? 'OK') === 'ERROR' ? 2 : 1],
+                            'attributes' => $attrs,
+                        ];
+                    }, $this->spans),
+                ]],
+            ]],
+        ];
+
+        try {
+            \Illuminate\Support\Facades\Http::timeout(min(3, max(1, (int) config('app.http_timeout', 3))))
+                ->connectTimeout(min(2, max(1, (int) config('app.http_connect_timeout', 2))))
+                ->withHeaders(['Content-Type' => 'application/json'])
+                ->post($url, $payload);
+            return true;
+        } catch (Throwable $e) {
+            return false;
+        }
+    }
 }

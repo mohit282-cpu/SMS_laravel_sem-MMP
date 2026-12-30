@@ -67,16 +67,17 @@ class NepalLocationController extends Controller
     {
         $provinceId = $request->query('province_id');
         $q = trim((string) $request->query('q', ''));
+        $ttl = (int) config('cache.ttls.locations', 3600);
 
         if ($q === '' && $provinceId) {
             $cacheKey = 'nepal_loc_districts_p_' . (int) $provinceId;
-            $items = Cache::remember($cacheKey, 3600, function () use ($provinceId) {
+            $items = Cache::remember($cacheKey, $ttl, function () use ($provinceId) {
                 return NepalDistrict::where('is_active', true)
                     ->where('province_id', (int) $provinceId)
                     ->orderBy('name')
                     ->get(['id', 'province_id', 'name', 'name_ne', 'code']);
             });
-            return response()->json(['data' => $items]);
+            return $this->paginateCollection($request, $items);
         }
 
         $items = NepalDistrict::where('is_active', true)
@@ -92,23 +93,24 @@ class NepalLocationController extends Controller
             ->orderBy('name')
             ->get(['id', 'province_id', 'name', 'name_ne', 'code']);
 
-        return response()->json(['data' => $items]);
+        return $this->paginateCollection($request, $items);
     }
 
     public function localLevels(Request $request): JsonResponse
     {
         $districtId = $request->query('district_id');
         $q = trim((string) $request->query('q', ''));
+        $ttl = (int) config('cache.ttls.locations', 3600);
 
         if ($q === '' && $districtId) {
             $cacheKey = 'nepal_loc_locals_d_' . (int) $districtId;
-            $items = Cache::remember($cacheKey, 3600, function () use ($districtId) {
+            $items = Cache::remember($cacheKey, $ttl, function () use ($districtId) {
                 return NepalLocalLevel::where('is_active', true)
                     ->where('district_id', (int) $districtId)
                     ->orderBy('name')
                     ->get(['id', 'district_id', 'name', 'name_ne', 'level_type', 'total_wards', 'code']);
             });
-            return response()->json(['data' => $items]);
+            return $this->paginateCollection($request, $items);
         }
 
         $items = NepalLocalLevel::where('is_active', true)
@@ -124,7 +126,7 @@ class NepalLocationController extends Controller
             ->orderBy('name')
             ->get(['id', 'district_id', 'name', 'name_ne', 'level_type', 'total_wards', 'code']);
 
-        return response()->json(['data' => $items]);
+        return $this->paginateCollection($request, $items);
     }
 
     public function wards(Request $request): JsonResponse

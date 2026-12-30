@@ -42,16 +42,8 @@ class HomeController extends Controller
 
         if (Qs::userIsTeamSA()) {
             $d['users'] = $this->user->getAll();
-            $d['total_students'] = \App\Models\StudentRecord::where('grad', 0)->count();
-            $d['total_classes'] = \App\Models\MyClass::count();
-            $d['total_sections'] = \App\Models\Section::count();
-            $d['total_books'] = \App\Models\Book::count();
-            $d['total_exams'] = \App\Models\Exam::count();
-            $d['total_programs'] = \App\Models\Program::where('is_active', true)->count();
-            $d['total_departments'] = \App\Models\Department::where('is_active', true)->count();
-            $d['total_courses'] = \App\Models\Subject::count();
-            $d['pending_backlogs_count'] = \App\Models\StudentBacklog::whereIn('status', ['pending', 'registered'])->count();
-            $d['programs_summary'] = \App\Models\Program::withCount(['semesters', 'studentRecords'])->where('is_active', true)->orderBy('name')->take(6)->get();
+            $stats = app(\App\Services\CacheService::class)->getDashboardAdminStats();
+            $d = array_merge($d, $stats);
         } elseif (Qs::userIsTeacher()) {
             $mySubjects = \App\Models\Subject::where('teacher_id', $user->id)->with('my_class')->get();
             $directClassIds = \App\Models\Section::where('teacher_id', $user->id)->pluck('my_class_id');
