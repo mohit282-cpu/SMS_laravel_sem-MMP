@@ -71,7 +71,7 @@ img, video {
 .sms-skeleton-line.short { width: 55%; }
 .sms-skeleton-card {
     min-height: 180px;
-    border-radius: 10px;
+    border-radius: 6px;
 }
 
 /* Actionable empty state */
@@ -126,6 +126,164 @@ textarea:focus-visible,
         display: inline-flex;
         align-items: center;
         justify-content: center;
+    }
+}
+
+/* Universal Responsive Safeguards (All Public & ERP Pages, 320px-1440px+) */
+.select2-container {
+    max-width: 100% !important;
+}
+
+.dropdown-menu {
+    max-width: calc(100vw - 1.5rem);
+}
+
+.card-header {
+    gap: 0.5rem;
+}
+
+.table-responsive {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.sms-page-title,
+.page-title h1,
+.page-title h2,
+.page-title h4 {
+    font-size: clamp(1.125rem, 2.2vw, 1.45rem);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 991.98px) {
+    .card-header.header-elements-inline {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    .card-header .header-elements,
+    .header-elements-inline .header-elements {
+        flex-wrap: wrap;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .content {
+        padding: 1rem 0.75rem 5.75rem;
+    }
+
+    .modal-dialog {
+        margin: 0.5rem auto;
+        max-width: calc(100vw - 1rem);
+    }
+
+    .modal-body {
+        max-height: calc(100dvh - 160px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-tabs,
+    .nav-pills {
+        flex-wrap: wrap;
+    }
+
+    .btn-toolbar {
+        flex-wrap: wrap;
+        gap: 0.45rem;
+    }
+
+    .dataTables_wrapper .dataTables_paginate {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.25rem;
+        margin-top: 0.75rem;
+    }
+
+    .dataTables_wrapper .dataTables_info {
+        text-align: center;
+        float: none !important;
+        margin-bottom: 0.4rem;
+    }
+
+    .table td,
+    .table th {
+        overflow-wrap: break-word;
+    }
+
+    /* Prevent iOS zoom on form focus */
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="tel"],
+    input[type="search"],
+    input[type="date"],
+    select,
+    textarea {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .card-header {
+        padding: 0.85rem 0.9rem;
+    }
+
+    .card-body {
+        padding: 0.9rem;
+    }
+
+    .card-header .btn-group,
+    .card-header .header-elements .btn {
+        max-width: 100%;
+    }
+
+    .page-header-content {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+
+    .sms-page-actions {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+    }
+
+    .sms-page-actions > .btn {
+        flex: 1 1 auto;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.2rem;
+    }
+
+    .pagination .page-link {
+        padding: 0.4rem 0.65rem;
+        min-width: 36px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 479.98px) {
+    .content {
+        padding: 0.75rem 0.625rem 5.5rem;
+    }
+
+    .card-header,
+    .card-body {
+        padding: 0.75rem;
+    }
+
+    .sms-empty-state {
+        padding: 2rem 1rem;
     }
 }
 

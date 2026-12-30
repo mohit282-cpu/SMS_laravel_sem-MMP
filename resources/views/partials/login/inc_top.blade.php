@@ -24,9 +24,10 @@
 <link href="{{ asset('assets/css/colors.min.css') }}" rel="stylesheet" type="text/css">
 <link href="{{ asset('assets/vendor/lucide/font/lucide.css') }}" rel="stylesheet" type="text/css">
 <link href="{{ asset('assets/css/lucide-icons.css') }}?v={{ @filemtime(public_path('assets/css/lucide-icons.css')) }}" rel="stylesheet" type="text/css">
-<link href="{{ asset('assets/css/qs.css') }}" rel="stylesheet" type="text/css">
-<link href="{{ asset('assets/css/pwa.css') }}" rel="stylesheet" type="text/css">
-<link href="{{ asset('assets/css/sms-design-system.css') }}" rel="stylesheet" type="text/css">
+<link href="{{ asset('assets/css/qs.css') }}?v={{ @filemtime(public_path('assets/css/qs.css')) }}" rel="stylesheet" type="text/css">
+<link href="{{ asset('assets/css/pwa.css') }}?v={{ @filemtime(public_path('assets/css/pwa.css')) }}" rel="stylesheet" type="text/css">
+<link href="{{ asset('assets/css/sms-design-system.css') }}?v={{ @filemtime(public_path('assets/css/sms-design-system.css')) }}" rel="stylesheet" type="text/css">
+<link href="{{ asset('assets/css/ux-polish.css') }}?v={{ @filemtime(public_path('assets/css/ux-polish.css')) }}" rel="stylesheet" type="text/css">
 <!-- /global stylesheets -->
 
 <!-- Core JS files -->

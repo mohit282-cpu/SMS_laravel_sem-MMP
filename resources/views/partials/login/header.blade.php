@@ -1,13 +1,18 @@
 <!-- Main navbar -->
-<div class="navbar navbar-expand-md navbar-dark py-2 px-3" style="background: #0A1931; border-bottom: 1px solid rgba(179, 207, 229, 0.16);">
-    <div class="mr-auto mr-md-4">
-        <a href="{{ route('dashboard') }}" class="d-inline-flex align-items-center text-decoration-none">
+<div class="navbar navbar-expand-md navbar-dark sms-auth-navbar py-2 px-3" style="background: #0A1931; border-bottom: 1px solid rgba(179, 207, 229, 0.16);">
+    <div class="mr-auto mr-md-4 d-flex align-items-center" style="min-width: 0;">
+        <a href="{{ route('dashboard') }}" class="d-inline-flex align-items-center text-decoration-none" style="gap: 0.6rem; min-width: 0;">
+            <img src="{{ Qs::getSchoolLogo() }}"
+                 alt=""
+                 width="28" height="28"
+                 class="flex-shrink-0"
+                 style="width: 28px; height: 28px; object-fit: contain; background: #ffffff; border-radius: 4px; padding: 2px;">
             <span class="font-weight-semibold text-white mb-0 app-brand-title">{{ Qs::getSystemName() }}</span>
         </a>
     </div>
 
-    <div class="d-md-none">
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-mobile" aria-label="Toggle navigation">
+    <div class="d-md-none flex-shrink-0">
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-mobile" aria-label="Toggle navigation" style="min-width: 44px; min-height: 44px;">
             <i class="icon-more2 text-white"></i>
         </button>
     </div>

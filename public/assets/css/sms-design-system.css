@@ -1904,10 +1904,10 @@ p.text-muted.font-size-sm {
   }
 
   .sidebar-mobile-main .sidebar-main.sms-sidebar {
-    background: linear-gradient(180deg, rgba(10, 25, 49, 0.90) 0%, rgba(15, 34, 65, 0.86) 100%) !important;
-    -webkit-backdrop-filter: saturate(185%) blur(24px);
-    backdrop-filter: saturate(185%) blur(24px);
-    border-right: 1px solid rgba(179, 207, 229, 0.25);
+    background: #0A1931 !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-right: 1px solid rgba(179, 207, 229, 0.18);
   }
 
   .sms-class-select-wrap,
@@ -2046,24 +2046,64 @@ p.text-muted.font-size-sm {
    12. Authentication & Error Views (Calm Flat Paper Surface)
    ========================================================================== */
 .sms-auth-page {
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: calc(100vh - 118px);
+  min-height: calc(100dvh - 118px);
   background-color: var(--color-paper-50);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 1.5rem 1rem;
+  padding: 2rem 1rem;
 }
 
 .sms-auth-card {
   width: 100%;
-  max-width: 420px;
+  max-width: 440px;
   background-color: var(--color-white);
   border: 1px solid var(--color-slate-200);
   border-radius: var(--sms-radius-md);
   box-shadow: var(--sms-shadow-sm);
-  padding: 2rem;
+  padding: 2.25rem 2rem;
+}
+
+.sms-auth-card .form-control,
+.sms-auth-card .input-group-append .btn {
+  min-height: 44px;
+}
+
+.sms-auth-card #login-submit-btn {
+  min-height: 46px;
+}
+
+.sms-auth-card .custom-control-label::before {
+  border: 1.5px solid #64748B;
+  background-color: #FFFFFF;
+}
+
+.sms-auth-card .custom-control-input:checked ~ .custom-control-label::before {
+  background-color: var(--color-navy-800);
+  border-color: var(--color-navy-800);
+}
+
+.sms-auth-navbar .app-brand-title {
+  max-width: none;
+  white-space: normal;
+  line-height: 1.2;
+}
+
+@media (max-width: 575.98px) {
+  .sms-auth-page {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .sms-auth-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .sms-auth-navbar .app-brand-title {
+    max-width: calc(100vw - 118px);
+    font-size: 0.9rem;
+  }
 }
 
 .sms-auth-icon {

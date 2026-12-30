@@ -288,14 +288,15 @@ video {
 }
 
 /* Tablet & Smaller Desktop Refinement */
-@media (max-width: 1199px) and (min-width: 769px) {
+@media (max-width: 1199px) and (min-width: 768px) {
     .site-header {
-        width: 96%;
-        padding: 0 0.85rem;
+        width: 100%;
+        padding: 0;
     }
 
     .header-inner {
-        height: 58px;
+        height: 62px;
+        gap: 0.75rem;
     }
 
     .brand-crest {
@@ -304,7 +305,7 @@ video {
     }
 
     .brand-title {
-        font-size: 0.95rem;
+        font-size: 0.92rem;
     }
 
     .brand-subtitle {
@@ -312,18 +313,42 @@ video {
     }
 
     .main-nav-list {
-        gap: 0.2rem;
+        gap: 0.15rem;
     }
 
     .main-nav-link {
-        padding: 0.35rem 0.6rem;
-        font-size: 0.78rem;
+        padding: 0.5rem 0.55rem;
+        font-size: 0.8rem;
         gap: 0.25rem;
     }
 
     .main-nav-link svg {
         width: 15px;
         height: 15px;
+    }
+}
+
+@media (max-width: 991.98px) and (min-width: 768px) {
+    .main-nav-link svg,
+    .main-nav-link i {
+        display: none;
+    }
+
+    .main-nav-link {
+        padding: 0.5rem 0.45rem;
+        font-size: 0.8rem;
+    }
+
+    .header-inner {
+        gap: 0.5rem;
+    }
+
+    .brand-title {
+        font-size: 0.88rem;
+    }
+
+    .brand-subtitle {
+        font-size: 0.7rem;
     }
 }
 
@@ -1422,27 +1447,30 @@ input:checked+.slider-round:before {
     }
 
     .site-header {
-        position: fixed;
-        top: 0.75rem;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 94%;
-        max-width: 94%;
-        padding: 0 1rem;
-        border-radius: var(--radius-full);
-        background: rgba(255, 255, 255, 0.74);
-        -webkit-backdrop-filter: saturate(190%) blur(16px);
-        backdrop-filter: saturate(190%) blur(16px);
-        border: 1px solid rgba(255, 255, 255, 0.86);
-        box-shadow: 0 8px 24px rgba(10, 25, 49, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+        position: sticky;
+        top: 0;
+        left: 0;
+        right: 0;
+        transform: none;
+        width: 100%;
+        max-width: 100%;
+        padding: 0;
+        border-radius: 0;
+        background: #FFFFFF;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        border: 0;
+        border-bottom: 1px solid var(--border-subtle);
+        box-shadow: none;
     }
 
     .header-inner {
-        height: 52px;
+        height: 58px;
         display: flex;
         align-items: center;
         justify-content: flex-start;
         width: 100%;
+        gap: 0.5rem;
     }
 
     .brand-block {
@@ -1503,26 +1531,63 @@ input:checked+.slider-round:before {
         padding-bottom: 5.25rem;
     }
 
+    .hero-section {
+        min-height: 360px;
+    }
+
     .hero-h1 {
-        font-size: 2.15rem;
+        font-size: clamp(1.65rem, 6.2vw, 2.15rem);
     }
 
     .hero-content {
-        padding: 6.25rem 0 3.5rem 0;
+        padding: 3rem 0 2.75rem 0;
     }
 
     .hero-badge-pill {
-        margin-top: 0.85rem;
-        margin-bottom: 1.25rem;
-        font-size: 0.76rem;
-        padding: 0.38rem 0.9rem;
+        margin-top: 0;
+        margin-bottom: 0.85rem;
+        font-size: 0.75rem;
+        padding: 0 0 0 0.7rem;
         max-width: 100%;
         line-height: 1.35;
     }
 
+    .hero-body-text {
+        font-size: 0.95rem;
+        margin-bottom: 1.4rem;
+    }
+
+    .hero-cta-group .btn {
+        flex: 1 1 auto;
+        min-height: 44px;
+    }
+
     .metrics-grid {
         grid-template-columns: repeat(2, 1fr);
-        divide-x: none;
+    }
+
+    .metric-item {
+        padding: 1.25rem 0.9rem;
+    }
+
+    .metric-item:nth-child(2n) {
+        border-right: 0;
+    }
+
+    .metric-item:nth-child(-n+2) {
+        border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .metric-number {
+        font-size: 1.65rem;
+    }
+
+    .section {
+        padding: 2.75rem 0;
+    }
+
+    .section-header {
+        margin-bottom: 1.85rem;
     }
 
     .streams-grid,
@@ -1558,14 +1623,14 @@ input:checked+.slider-round:before {
 
 @media (max-width: 440px) {
     .site-header {
-        width: 96%;
-        max-width: 96%;
-        top: 0.5rem;
-        padding: 0 0.75rem;
+        width: 100%;
+        max-width: 100%;
+        top: 0;
+        padding: 0;
     }
 
     .header-inner {
-        height: 50px;
+        height: 54px;
     }
 
     .brand-crest {
@@ -1574,7 +1639,7 @@ input:checked+.slider-round:before {
     }
 
     .brand-title {
-        font-size: 0.88rem;
+        font-size: clamp(0.84rem, 3.8vw, 0.94rem);
         max-width: 100%;
     }
 
@@ -1584,20 +1649,33 @@ input:checked+.slider-round:before {
     }
 
     .hero-content {
-        padding: 5.75rem 0 3rem 0;
+        padding: 2.5rem 0 2.25rem 0;
     }
 
     .hero-badge-pill {
-        margin-top: 0.75rem;
-        font-size: 0.7rem;
-        padding: 0.32rem 0.75rem;
+        margin-top: 0;
+        font-size: 0.72rem;
+        padding: 0 0 0 0.65rem;
+    }
+
+    .hero-cta-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-cta-group .btn {
+        width: 100%;
+    }
+
+    .metric-item {
+        padding: 1.1rem 0.7rem;
     }
 
     .mobile-bottom-dock {
-        bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px));
-        left: 0.55rem;
-        right: 0.55rem;
-        padding: 0.25rem 0.3rem;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 0.25rem 0.2rem calc(0.25rem + env(safe-area-inset-bottom, 0px));
     }
 
     .dock-items {

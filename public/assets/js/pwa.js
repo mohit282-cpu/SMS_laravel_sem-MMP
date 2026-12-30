@@ -214,7 +214,7 @@
             banner = document.createElement('div');
             banner.id = 'pwa-update-banner';
             banner.innerHTML =
-                '<span id="pwa-update-msg">' + (window.PWA_I18N_UPDATE || 'A new version of the school portal is ready.') + '</span>' +
+                '<span id="pwa-update-msg">' + (window.PWA_I18N_UPDATE || 'A new version of the campus portal is ready.') + '</span>' +
                 '<button type="button" id="pwa-update-btn">' + (window.PWA_I18N_UPDATE_BTN || 'Update Now') + '</button>';
             document.body.appendChild(banner);
 
@@ -268,7 +268,7 @@
                 '<img src="' + iconSrc + '" alt="App Icon" class="pwa-banner-icon">' +
                 '<div class="pwa-banner-content">' +
                 '  <div class="pwa-banner-title">' + appName + '</div>' +
-                '  <p class="pwa-banner-desc">' + (window.PWA_I18N_INSTALL_DESC || 'Install school portal for quick and reliable access') + '</p>' +
+                '  <p class="pwa-banner-desc">' + (window.PWA_I18N_INSTALL_DESC || 'Install campus portal for quick and reliable access') + '</p>' +
                 '</div>' +
                 '<div class="pwa-banner-actions">' +
                 '  <button type="button" class="pwa-btn-install" id="pwa-btn-trigger-install">' + (window.PWA_I18N_INSTALL_BTN || 'Install') + '</button>' +
