@@ -10,8 +10,9 @@
                 window.matchMedia('(display-mode: standalone)').matches ||
                 window.matchMedia('(display-mode: fullscreen)').matches ||
                 window.matchMedia('(display-mode: minimal-ui)').matches
-            )) || window.navigator.standalone === true;
+            )) || window.navigator.standalone === true || window.location.search.indexOf('pwa=1') !== -1;
             if (isStandalone) {
+                document.documentElement.style.display = 'none';
                 window.location.replace(@json(auth()->check() ? route('dashboard') : route('login')));
             }
         })();

@@ -147,8 +147,8 @@
                 </svg>
                 {{ __('Retry Connection / पुनः प्रयास') }}
             </button>
-            <a href="{{ url('/') }}" class="sms-liquid-btn">
-                {{ __('Go to Home / गृहपृष्ठ') }}
+            <a href="{{ route('dashboard') }}" class="sms-liquid-btn">
+                {{ __('Go to Dashboard / ड्यासबोर्ड') }}
             </a>
         </div>
 

@@ -58,7 +58,7 @@
             @if($isLoggedIn)
                 <a href="{{ url('/dashboard') }}" class="btn btn-primary">{{ __('Return to Dashboard') }}</a>
             @else
-                <a href="{{ url('/') }}" class="btn btn-primary">{{ __('Return to Homepage') }}</a>
+                <a href="{{ url('/') }}" class="btn btn-primary sms-hide-in-pwa">{{ __('Return to Homepage') }}</a>
                 <a href="{{ url('/login') }}" class="btn btn-outline-secondary">{{ __('Sign In') }}</a>
             @endif
         </div>
@@ -67,5 +67,19 @@
         </div>
     </div>
 </main>
+<script>
+    (function () {
+        var isPwa = (window.matchMedia && (
+            window.matchMedia('(display-mode: standalone)').matches ||
+            window.matchMedia('(display-mode: fullscreen)').matches ||
+            window.matchMedia('(display-mode: minimal-ui)').matches
+        )) || window.navigator.standalone === true || window.location.search.indexOf('pwa=1') !== -1;
+        if (isPwa) {
+            document.querySelectorAll('.sms-hide-in-pwa').forEach(function (el) {
+                el.style.display = 'none';
+            });
+        }
+    })();
+</script>
 </body>
 </html>

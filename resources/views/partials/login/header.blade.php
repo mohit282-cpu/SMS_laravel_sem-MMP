@@ -30,7 +30,7 @@
                 </div>
             </li>
 
-            <li class="nav-item">
+            <li class="nav-item sms-hide-in-pwa">
                 <a href="{{ route('home') }}" class="navbar-nav-link d-flex align-items-center">
                     <i class="icon-home2 mr-1"></i>
                     <span>{{ __('Portal Home') }}</span>
@@ -46,4 +46,18 @@
         </ul>
     </div>
 </div>
+<script>
+    (function () {
+        var isPwa = (window.matchMedia && (
+            window.matchMedia('(display-mode: standalone)').matches ||
+            window.matchMedia('(display-mode: fullscreen)').matches ||
+            window.matchMedia('(display-mode: minimal-ui)').matches
+        )) || window.navigator.standalone === true || window.location.search.indexOf('pwa=1') !== -1;
+        if (isPwa) {
+            document.querySelectorAll('.sms-hide-in-pwa').forEach(function (el) {
+                el.style.display = 'none';
+            });
+        }
+    })();
+</script>
 <!-- /main navbar -->
