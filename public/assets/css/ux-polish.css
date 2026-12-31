@@ -1,6 +1,6 @@
 /* =========================================================================
-   SMS Production UX Polish Utilities
-   - GPU-accelerated transitions (respecting prefers-reduced-motion)
+   SMS Premium UX Polish
+   - Refined micro-interactions & surfaces
    - Layout-matched skeleton loaders
    - Explicit aspect-ratio containers (CLS prevention)
    - Responsive overflow safeguards
@@ -298,3 +298,74 @@ textarea:focus-visible,
         opacity: 1 !important;
     }
 }
+
+/* Premium refinements */
+.page-header .page-title h4,
+.page-header .page-title h5 { letter-spacing: -0.02em; }
+
+.card { overflow: hidden; }
+.card:hover { box-shadow: 0 4px 16px rgba(15, 30, 50, 0.07) !important; }
+
+.table-responsive { border-radius: 10px; }
+
+.breadcrumb { background: transparent; padding-left: 0; font-size: 0.82rem; }
+.breadcrumb-item + .breadcrumb-item::before { color: #94A6B8; }
+
+.badge { font-weight: 600; letter-spacing: 0.01em; padding: 0.38em 0.65em; border-radius: 6px; }
+
+.nav-tabs .nav-link { border: none; border-bottom: 2px solid transparent; color: #52657A; font-weight: 500; padding: 0.75rem 1rem; }
+.nav-tabs .nav-link:hover { color: #13243A; border-color: transparent; background: transparent; }
+.nav-tabs .nav-link.active { color: #1A3D63; border-bottom-color: #1A3D63; background: transparent; font-weight: 600; }
+.nav-tabs { border-bottom: 1px solid #DCE6EF; }
+
+.list-group-item { border-color: #E6EDF3; }
+
+.dropdown-menu { border: 1px solid #DCE6EF; border-radius: 10px; box-shadow: 0 10px 28px rgba(15,30,50,0.1); padding: 0.4rem; }
+.dropdown-item { border-radius: 6px; padding: 0.55rem 0.85rem; font-size: 0.86rem; }
+.dropdown-item:hover, .dropdown-item:focus { background-color: #F3F7FA; color: #13243A; }
+
+.page-title { padding: 1.25rem 0; }
+.content-wrapper { min-height: calc(100vh - 68px); }
+
+/* Softer empty states */
+.text-muted { color: #6B7D90 !important; }
+
+/* Dashboard welcome band */
+.sms-welcome-band h2 { letter-spacing: -0.025em; }
+
+/* Login polish */
+.sms-auth-card, .login-form .card { border-radius: 16px !important; box-shadow: 0 12px 36px rgba(15,30,50,0.09), 0 2px 6px rgba(15,30,50,0.04) !important; border: 1px solid #DCE6EF !important; }
+.sms-auth-page { background: radial-gradient(900px 420px at 50% -10%, rgba(179,207,229,0.28), transparent 60%), linear-gradient(180deg, #F5F8FB 0%, #EDF3F8 100%) !important; }
+.sms-auth-icon { width: 56px; height: 56px; border-radius: 14px; background: #EDF3F8; color: #1A3D63; }
+
+/* Mobile dock polish (premium dark, consistent with brand) */
+@media (max-width: 767.98px) {
+  .sms-mobile-dock { background: rgba(10, 25, 49, 0.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid rgba(179,207,229,0.14); box-shadow: 0 -8px 24px rgba(10,25,49,0.18); }
+  .sms-dock-item { color: #AFC2D4; min-height: 52px; border-radius: 10px; }
+  .sms-dock-item.active { color: #FFFFFF; background: rgba(179,207,229,0.1); }
+  .sms-dock-item.active i, .sms-dock-item.active svg { color: #9CC5E5; }
+  .content { padding: 1rem 1rem 5.75rem; }
+  .card-body { padding: 1.1rem; }
+  .sms-page-header { padding: 0.9rem 1rem; backdrop-filter: none; }
+  .sms-page-title { font-size: 1.3rem; }
+}
+
+/* DataTable polish */
+.dataTables_wrapper .dataTables_paginate .paginate_button.current,
+.dataTables_wrapper .dataTables_paginate .paginate_button.current:hover { background: #1A3D63 !important; color: #fff !important; border: 1px solid #1A3D63 !important; border-radius: 6px; }
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover { background: #EEF3F7 !important; color: #13243A !important; border: 1px solid #DCE6EF !important; border-radius: 6px; }
+
+/* Modal polish */
+.modal-content { border: none; border-radius: 14px; box-shadow: 0 20px 50px rgba(15,30,50,0.18); }
+.modal-header { padding: 1.1rem 1.5rem; }
+.modal-body { padding: 1.5rem; }
+.modal-footer { padding: 1rem 1.5rem; background: #FAFBFC; border-top: 1px solid #EAEFF4; border-radius: 0 0 14px 14px; }
+
+/* Better focus */
+.form-control:focus, .custom-select:focus { border-color: #6FA0C5; box-shadow: 0 0 0 4px rgba(74,127,167,0.1); }
+
+/* Scrollbar subtle */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD8E4; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #9FB3C7; }

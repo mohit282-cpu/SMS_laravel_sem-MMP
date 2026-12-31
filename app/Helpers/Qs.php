@@ -93,6 +93,11 @@ class Qs
             }
         }
 
+        $default = 'landing_assets/uploads/mmp_brand_logo.png';
+        if (file_exists(public_path($default))) {
+            return self::versionedAsset($default);
+        }
+
         return self::versionedAsset('assets/images/icons/icon-192x192.png');
     }
 
