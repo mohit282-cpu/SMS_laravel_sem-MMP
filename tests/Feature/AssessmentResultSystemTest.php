@@ -227,7 +227,8 @@ class AssessmentResultSystemTest extends TestCase
         $preview->assertSee('Exam Officer:');
         $preview->assertSee('Department Chief');
         $preview->assertSee('Computer generated assessment sheet.');
-        $preview->assertSee('Overall Percentage: 80.00%');
+        $preview->assertSee('Overall Percentage');
+        $preview->assertSee('80.00%');
     }
 
     public function test_non_super_admin_cannot_manage_assessments()

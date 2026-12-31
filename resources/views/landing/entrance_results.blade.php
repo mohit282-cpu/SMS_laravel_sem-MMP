@@ -18,18 +18,6 @@
         text-align: center;
         margin-bottom: 28px;
     }
-    .ar-lookup-badge {
-        display: inline-block;
-        background: #fee2e2;
-        color: #991b1b;
-        font-size: 0.78rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        padding: 5px 14px;
-        border-radius: 999px;
-        margin-bottom: 12px;
-    }
     .ar-lookup-title {
         font-size: 2rem;
         font-weight: 800;
@@ -211,7 +199,6 @@
 <section class="ar-lookup-section">
     <div class="ar-lookup-container">
         <div class="ar-lookup-header no-print">
-            <span class="ar-lookup-badge">Official Result Portal</span>
             <h1 class="ar-lookup-title">Assessment Result</h1>
             <p class="ar-lookup-subtitle">
                 Enter your full Student Name and Roll Number below to view and download your officially published assessment result.
