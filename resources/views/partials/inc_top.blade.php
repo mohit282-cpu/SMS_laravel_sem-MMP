@@ -52,4 +52,5 @@ body{margin:0;font-family:"IBM Plex Sans","Noto Sans Devanagari",system-ui,-appl
     <link href="{{ Qs::versionedAsset('assets/css/app.bundle.min.css') }}" rel="stylesheet" type="text/css">
     <link href="{{ Qs::versionedAsset('assets/css/pwa.css') }}" rel="stylesheet" type="text/css">
     <link href="{{ Qs::versionedAsset('assets/css/sms-design-system.css') }}" rel="stylesheet" type="text/css">
+    <link href="{{ Qs::versionedAsset('assets/css/ux-polish.css') }}" rel="stylesheet" type="text/css">
 </noscript>

@@ -136,7 +136,7 @@
                             <thead class="thead-light">
                             <tr>
                                 <th scope="col" style="width: 50px;">#</th>
-                                <th scope="col">{{ __('Class Name') }}</th>
+                                <th scope="col" style="min-width: 210px;">{{ __('Class Name') }}</th>
                                 <th scope="col" style="width: 120px;">{{ __('Class Code') }}</th>
                                 <th scope="col">{{ __('Class Level') }}</th>
                                 <th scope="col">{{ __('Sections') }}</th>
@@ -150,13 +150,13 @@
                                     <td>{{ $loop->iteration }}</td>
                                     <td>
                                         <div class="d-flex align-items-center">
-                                            <div class="d-inline-flex align-items-center justify-content-center mr-2 text-primary bg-light rounded" style="width: 32px; height: 32px;">
+                                            <div class="d-inline-flex align-items-center justify-content-center mr-2 text-primary bg-light rounded flex-shrink-0" style="width: 32px; height: 32px;">
                                                 <i class="icon-windows2"></i>
                                             </div>
                                             <div>
-                                                <span class="font-weight-bold text-dark font-size-sm">{{ $c->name }}</span>
+                                                <span class="font-weight-bold text-dark font-size-sm text-nowrap d-block">{{ $c->name }}</span>
                                                 @if($c->program || $c->semester_number)
-                                                    <div class="font-size-xs text-muted">
+                                                    <div class="font-size-xs text-muted text-nowrap mt-1">
                                                         @if($c->program) <span class="sms-code-pill">{{ $c->program->code }}</span> @endif
                                                         @if($c->semester_number) <span class="sms-sem-badge ml-1">{{ __('Sem') }} {{ $c->semester_number }}</span> @endif
                                                     </div>
