@@ -24,9 +24,14 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        $schedule->command('db:backup --compress --include-files --retention-days=30')
+        $backup = $schedule->command('db:backup --compress --include-files --retention-days=30')
             ->dailyAt('02:00')
             ->withoutOverlapping();
+
+        // Prevent duplicate daily backups across horizontally scaled instances
+        if (in_array(config('cache.default'), ['redis', 'memcached', 'database', 'dynamodb'], true)) {
+            $backup->onOneServer();
+        }
     }
 
     /**

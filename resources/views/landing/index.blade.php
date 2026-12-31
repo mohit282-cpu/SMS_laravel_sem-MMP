@@ -110,10 +110,10 @@
     @if(($settings['show_programs_section'] ?? '1') === '1')
     @php
         $programDefaults = [
-            1 => ['title' => 'Diploma in Information Technology', 'desc' => 'Software development, computer networks, database systems, and web engineering with dedicated computing labs.', 'grade' => '3 Years / 6 Semesters', 'image' => 'landing_assets/uploads/mmp_dept_it.jpg', 'anim' => 'left'],
-            2 => ['title' => 'Diploma in Civil Engineering', 'desc' => 'Surveying, structural analysis, construction materials, CAD, and infrastructure field training.', 'grade' => '3 Years / 6 Semesters', 'image' => 'landing_assets/uploads/mmp_dept_civil.jpg', 'anim' => 'up'],
-            3 => ['title' => 'Diploma in Electrical Engineering', 'desc' => 'Power generation, electrical machines, industrial wiring, and control systems laboratories.', 'grade' => '3 Years / 6 Semesters', 'image' => 'landing_assets/uploads/mmp_dept_electrical.jpg', 'anim' => 'up'],
-            4 => ['title' => 'Diploma in Mechanical & Electronics Engineering', 'desc' => 'Manufacturing workshops, thermal systems, embedded electronics, and industrial automation.', 'grade' => '3 Years / 6 Semesters', 'image' => 'landing_assets/uploads/mmp_dept_mechanical.jpg', 'anim' => 'right'],
+            1 => ['title' => 'Diploma in Information Technology', 'desc' => 'Software development, computer networks, database systems, and web engineering with dedicated computing labs.', 'grade' => '3 Years / 6 Semesters', 'image' => 'landing_assets/uploads/mmp_dept_civil.jpg', 'anim' => 'left'],
+            2 => ['title' => 'Diploma in Civil Engineering', 'desc' => 'Surveying, structural analysis, construction materials, CAD, and infrastructure field training.', 'grade' => '3 Years / 6 Semesters', 'image' => 'landing_assets/uploads/mmp_dept_electrical.jpg', 'anim' => 'up'],
+            3 => ['title' => 'Diploma in Electrical Engineering', 'desc' => 'Power generation, electrical machines, industrial wiring, and control systems laboratories.', 'grade' => '3 Years / 6 Semesters', 'image' => 'landing_assets/uploads/mmp_dept_electronics.jpg', 'anim' => 'up'],
+            4 => ['title' => 'Diploma in Mechanical & Electronics Engineering', 'desc' => 'Manufacturing workshops, thermal systems, embedded electronics, and industrial automation.', 'grade' => '3 Years / 6 Semesters', 'image' => 'landing_assets/uploads/mmp_dept_it.jpg', 'anim' => 'right'],
         ];
     @endphp
     <section class="section">
@@ -150,12 +150,12 @@
     @if(($settings['show_facilities_section'] ?? '1') === '1')
     @php
         $facilityDefaults = [
-            1 => ['title' => 'CTEVT Affiliated Engineering Labs', 'desc' => 'Government-recognized practical laboratories and practice-school instruction across 5 engineering disciplines.', 'image' => 'landing_assets/uploads/mmp_dept_civil.jpg', 'anim' => 'left'],
-            2 => ['title' => 'IT & Computing Center', 'desc' => 'Modern workstations, high-speed networking, software engineering tools, and digital library access.', 'image' => 'landing_assets/uploads/mmp_dept_it.jpg', 'anim' => 'up'],
+            1 => ['title' => 'CTEVT Affiliated Engineering Labs', 'desc' => 'Government-recognized practical laboratories and practice-school instruction across 5 engineering disciplines.', 'image' => 'landing_assets/uploads/mmp_dept_mechanical.jpg', 'anim' => 'left'],
+            2 => ['title' => 'IT & Computing Center', 'desc' => 'Modern workstations, high-speed networking, software engineering tools, and digital library access.', 'image' => 'landing_assets/uploads/mmp_dept_civil.jpg', 'anim' => 'up'],
             3 => ['title' => 'Electrical & Electronics Workshops', 'desc' => 'High-voltage testing benches, PLC/automation rigs, embedded electronics, and instrumentation labs.', 'image' => 'landing_assets/uploads/mmp_dept_electronics.jpg', 'anim' => 'right'],
-            4 => ['title' => 'Mechanical & Fabrication Workshops', 'desc' => 'Heavy machining, lathe, welding, foundry, and thermodynamics labs for hands-on shop-floor mastery.', 'image' => 'landing_assets/uploads/mmp_dept_mechanical.jpg', 'anim' => 'left'],
+            4 => ['title' => 'Mechanical & Fabrication Workshops', 'desc' => 'Heavy machining, lathe, welding, foundry, and thermodynamics labs for hands-on shop-floor mastery.', 'image' => 'landing_assets/uploads/mmp_dept_it.jpg', 'anim' => 'left'],
             5 => ['title' => 'Industry Placements & OJT', 'desc' => 'Active internship, On-the-Job Training (OJT), and industrial corridor placement support in Morang-Sunsari.', 'image' => 'landing_assets/uploads/mmp_dept_electrical.jpg', 'anim' => 'up'],
-            6 => ['title' => 'Scholarships & Inclusive Campus', 'desc' => 'CTEVT merit and classified scholarships, modular skill training, and supportive campus community.', 'image' => 'landing_assets/uploads/mmp_campus_poster.jpg', 'anim' => 'right'],
+            6 => ['title' => 'Scholarships & Inclusive Campus', 'desc' => 'CTEVT merit and classified scholarships, modular skill training, and supportive campus community.', 'image' => 'landing_assets/images/facilities/library.jpg', 'anim' => 'right'],
         ];
     @endphp
     <section class="section section-alt">
@@ -293,7 +293,17 @@
                         }
                         $imgCount = max(1, count($formattedImgs));
                         $firstImg = $formattedImgs[0] ?? $fallbackImg;
-                        $categoryLabel = ucwords(str_replace('_', ' ', strtolower($event->category ?: 'Campus Event')));
+                        $rawCat = strtolower(trim((string) ($event->category ?: 'campus_event')));
+                        $catMap = [
+                            'school_event' => 'College Event',
+                            'school_holiday' => 'College Holiday',
+                        ];
+                        $categoryLabel = $catMap[$rawCat] ?? ucwords(str_replace('_', ' ', $rawCat));
+                        $eventDateDisplay = !empty($event->start_date_bs)
+                            ? ($event->start_date_bs . ' B.S.')
+                            : (!empty($event->event_date_bs)
+                                ? ($event->event_date_bs . ' B.S.')
+                                : ($event->start_date ? \Carbon\Carbon::parse($event->start_date)->format('M d, Y') : ''));
                     @endphp
                     <div class="event-card" onclick="location.href='{{ route('landing.events') }}'">
                         <div class="event-img-wrap">
@@ -304,7 +314,9 @@
                             <img src="{{ asset($firstImg) }}" alt="{{ $event->title }}" loading="lazy" decoding="async" width="480" height="280" style="width: 100%; height: 100%; object-fit: cover;">
                         </div>
                         <div class="event-body">
-                            <div class="event-date"><x-icon name="calendar" size="14" /> {{ $event->event_date_bs }} B.S.</div>
+                            @if($eventDateDisplay !== '')
+                                <div class="event-date"><x-icon name="calendar" size="14" /> {{ $eventDateDisplay }}</div>
+                            @endif
                             <h3>{{ $event->title }}</h3>
                             <p>{{ \Illuminate\Support\Str::limit($event->description, 110, '...') }}</p>
                         </div>

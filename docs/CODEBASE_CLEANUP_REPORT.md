@@ -22,7 +22,7 @@ Summary of verified cleanup actions completed on `SMS_laravel_sem-MMP`.
 | `public/` | 2,550 files (106.16 MB) | 2,247 files (96.24 MB) | **-303 files (-9.92 MB)** |
 | `docs/` | 142 files (8.78 MB) | 85 files (8.43 MB)* | **-57 files (-0.35 MB)** |
 
-\*Count prior to adding the final 3 reports (`CODEBASE_CLEANUP_REPORT.md`, `FINAL_PROJECT_STRUCTURE.md`, `TEST_RESULTS.md`).
+\*Count prior to adding the final 3 reports (`CODEBASE_CLEANUP_REPORT.md`, `PROJECT_STRUCTURE.md`, `TEST_RESULTS.md`).
 
 ## 3. Files Moved / Modified / Added
 
@@ -31,7 +31,7 @@ Summary of verified cleanup actions completed on `SMS_laravel_sem-MMP`.
 - **New documentation created:**
   - `docs/CODEBASE_AUDIT.md`
   - `docs/CODEBASE_CLEANUP_REPORT.md`
-  - `docs/FINAL_PROJECT_STRUCTURE.md`
+  - `docs/PROJECT_STRUCTURE.md`
   - `docs/TEST_RESULTS.md`
 
 ## 4. Intentionally Preserved Items (Safety Rule Enforcement)
