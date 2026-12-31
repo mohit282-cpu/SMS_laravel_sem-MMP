@@ -411,5 +411,17 @@ class AssessmentResultSystemTest extends TestCase
         $page = $this->actingAs($admin)->get(route('landing_settings.entrance_results'));
         $page->assertStatus(200);
         $page->assertDontSee('>Visibility<', false);
+
+        // Verify /landing-settings no longer has the manual visibility toggle section
+        $ls = $this->actingAs($admin)->get(route('landing_settings.index'));
+        $ls->assertStatus(200);
+        $ls->assertDontSee('Public Entrance Results Visibility Toggle');
+
+        // Publishing assessment automatically turns on landing page visibility
+        $this->assertEquals('0', \App\Models\Setting::where('type', 'entrance_results_visible')->value('description'));
+        $this->actingAs($admin)->post(route('landing_settings.assessments.toggle_publish', $assessment->id))
+            ->assertRedirect();
+        $this->assertEquals('1', \App\Models\Setting::where('type', 'entrance_results_visible')->value('description'));
+        $this->get(route('landing.home'))->assertSee(route('admissions.results'));
     }
 }

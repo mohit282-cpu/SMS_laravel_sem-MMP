@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\SupportTeam;
 
-use App\Helpers\Qs;
 use App\Http\Controllers\Controller;
 use App\Models\AdmissionInquiry;
 use App\Models\EntranceResult;

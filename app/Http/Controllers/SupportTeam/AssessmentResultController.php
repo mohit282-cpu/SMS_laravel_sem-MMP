@@ -155,6 +155,7 @@ class AssessmentResultController extends Controller
         $validated['created_by'] = Auth::id();
 
         Assessment::create($validated);
+        $this->syncPublicPortalVisibility();
 
         return redirect()->route('landing_settings.entrance_results', ['tab' => 'assessments'])
             ->with('flash_success', __('Assessment created successfully.'));
@@ -186,6 +187,7 @@ class AssessmentResultController extends Controller
                 'is_published' => $assessment->is_published,
                 'published_at' => $assessment->is_published ? now() : null,
             ]);
+            $this->syncPublicPortalVisibility();
         }
 
         return redirect()->route('landing_settings.entrance_results', ['tab' => 'assessments'])
@@ -203,8 +205,10 @@ class AssessmentResultController extends Controller
             'published_at' => $assessment->is_published ? now() : null,
         ]);
 
+        $this->syncPublicPortalVisibility();
+
         return back()->with('flash_success', $assessment->is_published
-            ? __('Assessment published. All :count student results are now published and visible publicly.', ['count' => $affected])
+            ? __('Assessment published. All :count student results are now published and visible on the landing page.', ['count' => $affected])
             : __('Assessment unpublished. All :count student results are now hidden from public lookup.', ['count' => $affected]));
     }
 
@@ -212,8 +216,23 @@ class AssessmentResultController extends Controller
     {
         $assessment = Assessment::findOrFail($id);
         $assessment->delete();
+        $this->syncPublicPortalVisibility();
 
         return back()->with('flash_success', __('Assessment and its associated results were deleted.'));
+    }
+
+    /**
+     * Automatically show/hide the public Assessment Results page on the landing page
+     * whenever assessments are published, unpublished, or deleted.
+     */
+    protected function syncPublicPortalVisibility(): void
+    {
+        $hasPublished = Assessment::where('is_published', true)->exists();
+        Setting::updateOrCreate(
+            ['type' => 'entrance_results_visible'],
+            ['description' => $hasPublished ? '1' : '0']
+        );
+        app(CacheService::class)->forgetSettings();
     }
 
     public function storeResult(Request $request)

@@ -291,9 +291,9 @@ class HealthCheckController extends Controller
      */
     protected function checkAssets(): bool
     {
-        $manifest = public_path('mix-manifest.json');
         if (app()->environment('production')) {
-            return file_exists($manifest);
+            return file_exists(public_path('mix-manifest.json'))
+                || (is_dir(public_path('assets/css')) && is_dir(public_path('landing_assets')));
         }
         return true;
     }
