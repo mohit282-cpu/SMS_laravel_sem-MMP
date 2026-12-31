@@ -71,9 +71,9 @@
                 <div class="card-body p-3">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
-                            <span class="text-muted font-size-xs text-uppercase font-weight-bold tracking-wider">{{ __('Entrance Results') }}</span>
+                            <span class="text-muted font-size-xs text-uppercase font-weight-bold tracking-wider">{{ __('Assessment Results') }}</span>
                             <h3 class="font-weight-bold text-dark mb-0 mt-1">{{ number_format($totalEntranceResults) }}</h3>
-                            <span class="font-size-xs text-muted">{{ __('Across :count batches', ['count' => $batchesCount]) }}</span>
+                            <span class="font-size-xs text-muted">{{ __('Across :count assessments', ['count' => $batchesCount]) }}</span>
                         </div>
                         <div class="d-inline-flex align-items-center justify-content-center" style="width: 48px; height: 48px; border-radius: 12px; background: #EAF0F5;">
                             <i class="icon-file-check icon-2x" style="color: #1A3D63;"></i>
@@ -114,7 +114,7 @@
                     <span class="badge badge-info ml-1">{{ $totalInquiries }}</span>
                 </a>
                 <a href="{{ route('landing_settings.entrance_results') }}" class="btn btn-light border btn-sm font-weight-semibold" style="border-radius: 8px;">
-                    <i class="icon-file-text2 mr-1 text-primary"></i> {{ __('Manage Entrance Exam Results') }}
+                    <i class="icon-file-text2 mr-1 text-primary"></i> {{ __('Assessment Result Settings') }}
                     <span class="badge badge-primary ml-1">{{ $totalEntranceResults }}</span>
                 </a>
             </div>

@@ -37,9 +37,10 @@ Route::get('/campus-events', 'LandingController@events')->name('landing.events')
 Route::get('/contact', 'LandingController@contact')->name('landing.contact');
 Route::post('/contact', 'LandingController@submit_inquiry')->name('landing.submit_inquiry')->middleware('throttle:6,1');
 
-/* New Admission & Entrance Examination Result Subsystem */
+/* Assessment Result Public Lookup Subsystem */
 Route::get('/admissions/results', 'LandingController@entrance_results')->name('admissions.results');
 Route::post('/admissions/results/search', 'LandingController@entrance_result_search')->name('admissions.results.search')->middleware('throttle:10,1');
+Route::get('/admissions/results/pdf/{token}', 'LandingController@assessment_result_pdf')->where('token', '[a-f0-9]{32}')->name('admissions.results.pdf')->middleware('throttle:15,1');
 
 Route::group(['middleware' => ['auth', 'no_store']], function () {
     /* PWA Push Subscription Endpoints */
@@ -456,9 +457,21 @@ Route::group(['namespace' => 'SupportTeam', 'middleware' => ['auth', 'super_admi
     Route::get('/inquiries', 'LandingSettingsController@inquiries')->name('landing_settings.inquiries');
     Route::post('/inquiries/{id}/status', 'LandingSettingsController@update_inquiry_status')->name('landing_settings.inquiries.status');
     Route::delete('/inquiries/{id}', 'LandingSettingsController@destroy_inquiry')->name('landing_settings.inquiries.delete');
-    Route::get('/entrance-results', 'LandingSettingsController@manage_entrance_results')->name('landing_settings.entrance_results');
-    Route::post('/entrance-results/upload', 'LandingSettingsController@upload_entrance_results')->name('landing_settings.entrance_results.upload');
-    Route::delete('/entrance-results/{id}', 'LandingSettingsController@destroy_entrance_result')->name('landing_settings.entrance_results.delete');
+    Route::get('/entrance-results', 'AssessmentResultController@index')->name('landing_settings.entrance_results');
+    Route::post('/assessments', 'AssessmentResultController@storeAssessment')->name('landing_settings.assessments.store');
+    Route::put('/assessments/{id}', 'AssessmentResultController@updateAssessment')->where('id', '[0-9]+')->name('landing_settings.assessments.update');
+    Route::post('/assessments/{id}/publish', 'AssessmentResultController@toggleAssessmentPublish')->where('id', '[0-9]+')->name('landing_settings.assessments.toggle_publish');
+    Route::delete('/assessments/{id}', 'AssessmentResultController@destroyAssessment')->where('id', '[0-9]+')->name('landing_settings.assessments.destroy');
+    Route::post('/assessment-results', 'AssessmentResultController@storeResult')->name('landing_settings.assessment_results.store');
+    Route::post('/assessment-results/import', 'AssessmentResultController@importResults')->name('landing_settings.assessment_results.import')->middleware('throttle:10,1');
+    Route::get('/assessment-results/import-template', 'AssessmentResultController@downloadImportTemplate')->name('landing_settings.assessment_results.import_template');
+    Route::get('/assessment-results/{id}/edit', 'AssessmentResultController@editResult')->where('id', '[0-9]+')->name('landing_settings.assessment_results.edit');
+    Route::put('/assessment-results/{id}', 'AssessmentResultController@updateResult')->where('id', '[0-9]+')->name('landing_settings.assessment_results.update');
+    Route::post('/assessment-results/{id}/publish', 'AssessmentResultController@toggleResultPublish')->where('id', '[0-9]+')->name('landing_settings.assessment_results.toggle_publish');
+    Route::get('/assessment-results/{id}/preview', 'AssessmentResultController@previewResult')->where('id', '[0-9]+')->name('landing_settings.assessment_results.preview');
+    Route::get('/assessment-results/{id}/pdf', 'AssessmentResultController@downloadPdf')->where('id', '[0-9]+')->name('landing_settings.assessment_results.pdf');
+    Route::post('/assessment-settings/display', 'AssessmentResultController@updateDisplaySettings')->name('landing_settings.assessment_results.display_settings');
+    Route::delete('/entrance-results/{id}', 'AssessmentResultController@destroyResult')->where('id', '[0-9]+')->name('landing_settings.entrance_results.delete');
 });
 
 /************************ PARENT ****************************/

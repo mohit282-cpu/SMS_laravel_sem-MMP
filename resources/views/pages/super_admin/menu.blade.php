@@ -11,7 +11,7 @@
 </li>
 
 {{--Landing Page & Admissions (Super Admin Only)--}}
-<li class="nav-item nav-item-submenu {{ in_array(Route::currentRouteName(), ['landing_settings.index', 'landing_settings.inquiries', 'landing_settings.entrance_results']) ? 'nav-item-expanded nav-item-open' : '' }} ">
+<li class="nav-item nav-item-submenu {{ in_array(Route::currentRouteName(), ['landing_settings.index', 'landing_settings.inquiries', 'landing_settings.entrance_results', 'landing_settings.assessment_results.edit', 'landing_settings.assessment_results.preview']) ? 'nav-item-expanded nav-item-open' : '' }} ">
     <a href="#" class="nav-link"><i class="icon-browser"></i> <span> {{ __('Landing Page & Admissions') }}</span></a>
 
     <ul class="nav nav-group-sub" data-submenu-title="{{ __('Landing Page & Admissions') }}">
@@ -22,7 +22,7 @@
             <a href="{{ route('landing_settings.inquiries') }}" class="nav-link {{ Route::is('landing_settings.inquiries') ? 'active' : '' }}">{{ __('Admissions Inquiries') }}</a>
         </li>
         <li class="nav-item">
-            <a href="{{ route('landing_settings.entrance_results') }}" class="nav-link {{ Route::is('landing_settings.entrance_results') ? 'active' : '' }}">{{ __('Entrance Exam Results') }}</a>
+            <a href="{{ route('landing_settings.entrance_results') }}" class="nav-link {{ in_array(Route::currentRouteName(), ['landing_settings.entrance_results', 'landing_settings.assessment_results.edit', 'landing_settings.assessment_results.preview']) ? 'active' : '' }}">{{ __('Assessment Results') }}</a>
         </li>
     </ul>
 </li>

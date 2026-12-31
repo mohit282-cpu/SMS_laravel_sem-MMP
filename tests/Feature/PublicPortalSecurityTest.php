@@ -2,14 +2,11 @@
 
 namespace Tests\Feature;
 
-use App\Models\EntranceResult;
 use App\Models\Event;
 use App\Models\MyClass;
-use App\Models\Section;
 use App\Models\Setting;
 use App\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Http\UploadedFile;
 use Tests\TestCase;
 
 class PublicPortalSecurityTest extends TestCase
@@ -98,66 +95,69 @@ class PublicPortalSecurityTest extends TestCase
     }
 
     /**
-     * 2. Entrance results search enforces exact symbol matching and rejects partial-name enumeration.
+     * 2. Assessment results search requires both Student Name and Roll Number.
      */
     public function test_entrance_results_rejects_empty_symbol_and_partial_name_enumeration()
     {
-        // Enable entrance results for testing
         Setting::updateOrCreate(['type' => 'entrance_results_visible'], ['description' => '1']);
+        app(\App\Services\CacheService::class)->forgetSettings();
 
-        $symbol = 'SYM' . rand(10000, 99999);
+        $assessment = \App\Models\Assessment::create([
+            'title' => 'Portal Security Assessment',
+            'department_name' => 'Department of Information Technology',
+            'semester' => '3',
+            'pass_rule' => 'all_subjects',
+            'is_published' => true,
+        ]);
+
+        $roll = 'SEC' . rand(1000, 9999);
         $studentName = 'Ashmita Thapa Magar';
 
-        EntranceResult::create([
-            'batch_year' => '2083 B.S.',
-            'exam_name' => 'Entrance Test 2083',
-            'class_name' => 'Grade 11 Science',
-            'section_name' => 'GENERAL',
-            'symbol_no' => $symbol,
-            'roll_no' => '15',
+        app(\App\Services\AssessmentResultService::class)->saveResult($assessment, [
             'student_name' => $studentName,
-            'attendance' => 'PRESENT',
-            'gpa' => 3.85,
-            'remarks' => 'ELIGIBLE FOR ADMISSION',
-            'marks_json' => json_encode([['subject' => 'PHYSICS', 'gp' => 3.8, 'grade' => 'A']]),
+            'roll_no' => $roll,
+            'semester' => '3',
+            'is_published' => true,
+        ], [
+            ['subject_name' => 'Web Technology', 'full_marks' => 20, 'pass_marks' => 8, 'obtained_marks' => 15, 'attendance_percentage' => 85],
         ]);
 
-        // 1. Partial-name enumeration attempt without symbol number must return 400 Bad Request
+        // 1. Missing roll number must return 422
         $resPartial = $this->postJson(route('admissions.results.search'), [
-            'search_query' => 'Ashmita',
+            'student_name' => 'Ashmita',
         ]);
-        $resPartial->assertStatus(400);
+        $resPartial->assertStatus(422);
         $resPartial->assertJson(['success' => false, 'status' => 'error']);
 
-        // 2. Empty symbol number must return 400 Bad Request
+        // 2. Empty inputs must return 422
         $resEmpty = $this->postJson(route('admissions.results.search'), [
-            'symbol_no' => '',
+            'student_name' => '',
+            'roll_no' => '',
         ]);
-        $resEmpty->assertStatus(400);
+        $resEmpty->assertStatus(422);
 
-        // 3. Exact symbol number lookup succeeds and returns single candidate
+        // 3. Exact student name + roll lookup succeeds
         $resExact = $this->postJson(route('admissions.results.search'), [
-            'symbol_no' => $symbol,
+            'student_name' => '  ashmita thapa magar ',
+            'roll_no' => $roll,
         ]);
         $resExact->assertStatus(200);
-        $resExact->assertJson([
-            'success' => true,
-            'data' => [
-                'symbol_no' => $symbol,
-                'student_name' => $studentName,
-            ],
-        ]);
+        $resExact->assertJson(['success' => true]);
+        $this->assertEquals($roll, $resExact->json('results.0.roll_no'));
+        $this->assertEquals($studentName, $resExact->json('results.0.student_name'));
     }
 
     /**
-     * 3. Disabled entrance results remain inaccessible to ordinary visitors.
+     * 3. Disabled assessment results remain inaccessible to ordinary visitors.
      */
     public function test_disabled_entrance_results_inaccessible_to_guests()
     {
         Setting::updateOrCreate(['type' => 'entrance_results_visible'], ['description' => '0']);
+        app(\App\Services\CacheService::class)->forgetSettings();
 
         $resGuest = $this->postJson(route('admissions.results.search'), [
-            'symbol_no' => '1001',
+            'student_name' => 'Test Student',
+            'roll_no' => '1001',
         ]);
         $resGuest->assertStatus(403);
         $resGuest->assertJson(['success' => false, 'status' => 'inactive']);
@@ -165,33 +165,34 @@ class PublicPortalSecurityTest extends TestCase
         // Super Admin can preview even when hidden
         $sa = $this->getSuperAdmin();
         $resSa = $this->actingAs($sa)->postJson(route('admissions.results.search'), [
-            'symbol_no' => 'NONEXISTENT_SYMBOL',
+            'student_name' => 'Nonexistent Person',
+            'roll_no' => 'NONEXISTENT_ROLL',
         ]);
         $resSa->assertStatus(404); // Passed 403 check, hit 404 not found
     }
 
     /**
-     * 4. CSV upload validates marks range and rejects invalid/non-numeric rows.
+     * 4. Assessment result creation rejects invalid/non-numeric subject marks.
      */
     public function test_csv_upload_rejects_non_numeric_and_out_of_range_marks()
     {
         $sa = $this->getSuperAdmin();
-
-        // CSV with invalid non-numeric mark for Science
-        $invalidCsv = "Symbol No,Roll No,Student Name,Section,Attendance,English,Science\n" .
-                      "SYM101,1,Ram Sharma,A,PRESENT,85,INVALID_MARK\n";
-
-        $file = UploadedFile::fake()->createWithContent('invalid_results.csv', $invalidCsv);
-
-        $response = $this->actingAs($sa)->post(route('landing_settings.entrance_results.upload'), [
-            'csv_file' => $file,
-            'batch_year' => '2083 B.S.',
-            'exam_name' => 'Entrance 2083',
-            'class_name' => 'Grade 11',
+        $assessment = \App\Models\Assessment::create([
+            'title' => 'Range Validation Assessment',
+            'is_published' => false,
         ]);
 
-        $response->assertSessionHas('flash_danger');
-        $this->assertDatabaseMissing('entrance_results', ['symbol_no' => 'SYM101']);
+        $response = $this->actingAs($sa)->post(route('landing_settings.assessment_results.store'), [
+            'assessment_id' => $assessment->id,
+            'student_name' => 'Ram Sharma',
+            'roll_no' => 'SYM101',
+            'subjects' => [
+                ['subject_name' => 'Science', 'full_marks' => 20, 'pass_marks' => 8, 'obtained_marks' => 'INVALID_MARK', 'attendance_percentage' => 50],
+            ],
+        ]);
+
+        $response->assertSessionHasErrors('subjects.0.obtained_marks');
+        $this->assertDatabaseMissing('assessment_results', ['roll_no' => 'SYM101']);
     }
 
     /**
@@ -212,36 +213,42 @@ class PublicPortalSecurityTest extends TestCase
     }
 
     /**
-     * 6. Non-AJAX entrance result search renders blade view with all required variables.
+     * 6. Non-AJAX assessment result search renders blade view with all required variables.
      */
     public function test_non_ajax_entrance_result_search_flow_renders_view_with_expected_variables()
     {
         Setting::updateOrCreate(['type' => 'entrance_results_visible'], ['description' => '1']);
+        app(\App\Services\CacheService::class)->forgetSettings();
 
-        $symbol = 'NONAJAX' . rand(1000, 9999);
+        $assessment = \App\Models\Assessment::create([
+            'title' => 'Non-AJAX Term Assessment',
+            'department_name' => 'Department of Information Technology',
+            'semester' => '3',
+            'pass_rule' => 'all_subjects',
+            'is_published' => true,
+        ]);
+
+        $roll = 'NA' . rand(1000, 9999);
         $studentName = 'Bibek Shrestha';
 
-        EntranceResult::create([
-            'batch_year' => '2083 B.S.',
-            'exam_name' => 'Entrance 2083',
-            'class_name' => 'Grade 11 Science',
-            'section_name' => 'GENERAL',
-            'symbol_no' => $symbol,
-            'roll_no' => '42',
+        app(\App\Services\AssessmentResultService::class)->saveResult($assessment, [
             'student_name' => $studentName,
-            'attendance' => 'PRESENT',
-            'gpa' => 3.90,
-            'remarks' => 'ELIGIBLE FOR ADMISSION',
-            'marks_json' => json_encode([['subject' => 'MATHEMATICS', 'gp' => 4.0, 'grade' => 'A+']]),
+            'roll_no' => $roll,
+            'semester' => '3',
+            'is_published' => true,
+        ], [
+            ['subject_name' => 'Mathematics', 'full_marks' => 30, 'pass_marks' => 12, 'obtained_marks' => 24, 'attendance_percentage' => 88],
         ]);
 
         $response = $this->post(route('admissions.results.search'), [
-            'symbol_no' => $symbol,
+            'student_name' => $studentName,
+            'roll_no' => $roll,
         ]);
 
         $response->assertStatus(200);
         $response->assertViewIs('landing.entrance_results');
-        $response->assertViewHas(['isVisible', 'isSuperAdmin', 'settings', 'results', 'symbol']);
+        $response->assertViewHas(['isVisible', 'isSuperAdmin', 'settings', 'display', 'results', 'searchName', 'searchRoll']);
         $response->assertSee($studentName);
+        $response->assertSee('Mathematics');
     }
 }

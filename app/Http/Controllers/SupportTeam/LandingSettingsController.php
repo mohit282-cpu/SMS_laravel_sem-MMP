@@ -28,12 +28,12 @@ class LandingSettingsController extends Controller
         $settings = collect(app(CacheService::class)->getSettingsMap());
 
         $hasInquiriesTable = Schema::hasTable('admission_inquiries');
-        $hasResultsTable = Schema::hasTable('entrance_results');
+        $hasAssessmentsTable = Schema::hasTable('assessments') && Schema::hasTable('assessment_results');
 
         $inquiryCount = $hasInquiriesTable ? AdmissionInquiry::where('status', 'pending')->count() : 0;
         $totalInquiries = $hasInquiriesTable ? AdmissionInquiry::count() : 0;
-        $totalEntranceResults = $hasResultsTable ? EntranceResult::count() : 0;
-        $batchesCount = $hasResultsTable ? EntranceResult::select('batch_year')->distinct()->count() : 0;
+        $totalEntranceResults = $hasAssessmentsTable ? \App\Models\AssessmentResult::count() : 0;
+        $batchesCount = $hasAssessmentsTable ? \App\Models\Assessment::count() : 0;
 
         return view('pages.support_team.landing_settings.index', compact(
             'settings',

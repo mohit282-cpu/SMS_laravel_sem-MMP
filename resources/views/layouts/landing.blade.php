@@ -79,7 +79,7 @@
                     <li>
                         <a href="{{ route('admissions.results') }}" class="main-nav-link {{ request()->routeIs('admissions.results*') ? 'active' : '' }}">
                             <x-icon name="clipboard-check" size="16" />
-                            <span>Entrance Results</span>
+                            <span>Assessment Results</span>
                         </a>
                     </li>
                     @endif
@@ -116,7 +116,7 @@
                         <li><a href="{{ route('landing.about') }}">About Institution</a></li>
                         <li><a href="{{ route('landing.events') }}">Events & Gallery</a></li>
                         @if(($settings['entrance_results_visible'] ?? '0') === '1')
-                            <li><a href="{{ route('admissions.results') }}">Entrance Exam Results</a></li>
+                            <li><a href="{{ route('admissions.results') }}">Assessment Results</a></li>
                         @endif
                         <li><a href="{{ route('landing.contact') }}">Admissions &amp; Programs</a></li>
                         @guest

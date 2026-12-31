@@ -14,7 +14,7 @@
                     <i class="icon-bubbles4 mr-1"></i> {{ __('View Inquiries') }} ({{ $inquiries->total() }})
                 </a>
                 <a href="{{ route('landing_settings.entrance_results') }}" class="btn btn-light btn-sm font-weight-semibold">
-                    <i class="icon-file-text2 mr-1"></i> {{ __('Manage Entrance Exam Results') }}
+                    <i class="icon-file-text2 mr-1"></i> {{ __('Assessment Result Settings') }}
                 </a>
             </div>
             <div>

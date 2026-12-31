@@ -4,24 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Helpers\Qs;
 use App\Models\AdmissionInquiry;
-use App\Models\EntranceResult;
 use App\Models\Event;
 use App\Models\Notice;
-use App\Models\Setting;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 class LandingController extends Controller
 {
-    /**
-     * Get a setting by key with a fallback
-     */
-    protected function getSetting($key, $default = '')
-    {
-        $map = app(\App\Services\CacheService::class)->getSettingsMap();
-        return array_key_exists($key, $map) ? $map[$key] : $default;
-    }
-
     protected function getCommonSettings(): array
     {
         $allSettings = collect(app(\App\Services\CacheService::class)->getSettingsMap());
@@ -122,137 +110,192 @@ class LandingController extends Controller
     }
 
     /**
-     * New Admission & Entrance Examination Result Portal
+     * Public Assessment Result Lookup Portal (/admissions/results)
      */
-    public function entrance_results()
+    public function entrance_results(Request $request)
     {
         $settings = $this->getCommonSettings();
         $isVisible = ($settings['entrance_results_visible'] ?? '0') === '1';
         $isSuperAdmin = auth()->check() && Qs::userIsSuperAdmin();
+        $display = app(\App\Services\AssessmentResultService::class)->getDisplaySettings();
 
-        $batches = EntranceResult::select('batch_year')->distinct()->orderBy('batch_year', 'desc')->pluck('batch_year');
-        $exams = EntranceResult::select('exam_name')->distinct()->orderBy('exam_name', 'desc')->pluck('exam_name');
-        $classes = EntranceResult::select('class_name')->distinct()->orderBy('class_name', 'asc')->pluck('class_name');
-
-        return view('landing.entrance_results', compact('batches', 'exams', 'classes', 'settings', 'isVisible', 'isSuperAdmin'));
+        return view('landing.entrance_results', compact('settings', 'isVisible', 'isSuperAdmin', 'display'));
     }
 
     /**
-     * Search Endpoint for Entrance Results (supports JSON AJAX and Form Submit)
+     * Search Endpoint for Published Assessment Results (Student Name + Roll Number).
+     * Never exposes internal database IDs or unpublished records.
      */
     public function entrance_result_search(Request $request)
     {
         $settings = $this->getCommonSettings();
         $isVisible = ($settings['entrance_results_visible'] ?? '0') === '1';
         $isSuperAdmin = auth()->check() && Qs::userIsSuperAdmin();
+        $service = app(\App\Services\AssessmentResultService::class);
+        $display = $service->getDisplaySettings();
 
         if (!$isVisible && !$isSuperAdmin) {
             if ($request->ajax() || $request->wantsJson()) {
                 return response()->json([
                     'success' => false,
                     'status' => 'inactive',
-                    'message' => 'Entrance Examination Results are currently closed or under administrative review.'
+                    'message' => 'Assessment Results are currently closed or under administrative review.'
                 ], 403);
             }
             return redirect()->route('admissions.results');
         }
 
         $validator = \Illuminate\Support\Facades\Validator::make($request->all(), [
-            'symbol_no' => 'required|string|max:50',
-            'batch_year' => 'nullable|string|max:50',
-            'exam_name' => 'nullable|string|max:100',
-            'class_name' => 'nullable|string|max:50',
-            'verification_query' => 'nullable|string|max:100',
+            'student_name' => 'required|string|max:150',
+            'roll_no' => 'required|string|max:60',
         ], [
-            'symbol_no.required' => 'A valid Student Symbol Number is required to fetch entrance examination results.',
+            'student_name.required' => 'Please enter your Student Name.',
+            'roll_no.required' => 'Please enter your Roll Number.',
         ]);
 
         if ($validator->fails()) {
+            $firstErr = $validator->errors()->first();
             if ($request->ajax() || $request->wantsJson()) {
                 return response()->json([
                     'success' => false,
                     'status' => 'error',
-                    'message' => $validator->errors()->first('symbol_no') ?: 'Invalid input parameters provided.'
-                ], 400);
+                    'message' => $firstErr,
+                    'errors' => $validator->errors(),
+                ], 422);
             }
-            return redirect()->route('admissions.results')->with('error_msg', $validator->errors()->first('symbol_no') ?: 'A valid Student Symbol Number is required.');
+            return redirect()->route('admissions.results')
+                ->withInput()
+                ->with('error_msg', $firstErr);
         }
 
         $validated = $validator->validated();
-        $symbol = trim($validated['symbol_no']);
-        $batch = !empty($validated['batch_year']) ? trim($validated['batch_year']) : null;
-        $exam = !empty($validated['exam_name']) ? trim($validated['exam_name']) : null;
-        $class = !empty($validated['class_name']) ? trim($validated['class_name']) : null;
-        $verification = !empty($validated['verification_query']) ? trim($validated['verification_query']) : null;
+        $matches = $service->lookupPublished($validated['student_name'], $validated['roll_no']);
 
-        $query = EntranceResult::query();
-
-        // Exact symbol number match (strictly prevents wildcards or broad enumeration)
-        $query->where('symbol_no', $symbol);
-
-        if (!empty($batch)) {
-            $query->where('batch_year', $batch);
+        // Store authorized opaque tokens in session so student can download PDF without IDOR
+        $sessionTokens = (array) $request->session()->get('verified_assessment_tokens', []);
+        foreach ($matches as $m) {
+            $sessionTokens[] = $m->public_token;
         }
-        if (!empty($exam)) {
-            $query->where('exam_name', $exam);
-        }
-        if (!empty($class)) {
-            $query->where('class_name', $class);
-        }
+        $request->session()->put('verified_assessment_tokens', array_values(array_unique(array_slice($sessionTokens, -25))));
 
-        // Secondary verification factor if provided: verify exact roll_no or student_name match
-        if (!empty($verification)) {
-            $query->where(function ($q) use ($verification) {
-                $q->where('student_name', $verification)
-                  ->orWhere('student_name', 'like', '%' . $verification . '%')
-                  ->orWhere('roll_no', $verification);
-            });
-        }
+        $payload = $matches->map(function (\App\Models\AssessmentResult $r) use ($settings) {
+            $a = $r->assessment;
+            $logoPath = ($a && $a->logo_path) ? $a->logo_path : ($settings['landing_logo'] ?? 'landing_assets/uploads/mmp_brand_logo.png');
+            $logoUrl = str_starts_with($logoPath, 'http') ? $logoPath : asset($logoPath);
+            $genDate = ($a && $a->generated_date)
+                ? $a->generated_date->format('n/j/Y')
+                : ($r->published_at ? $r->published_at->format('n/j/Y') : now()->format('n/j/Y'));
 
-        $result = $query->first();
+            return [
+                'token' => $r->public_token,
+                'pdf_url' => route('admissions.results.pdf', $r->public_token),
+                'institution_name' => ($a && $a->institution_name) ? $a->institution_name : ($settings['system_name'] ?? 'Manmohan Memorial Polytechnic'),
+                'department_name' => $r->department_name ?: ($a ? $a->department_name : ''),
+                'assessment_title' => $a ? $a->title : 'Assessment Result',
+                'generated_date' => $genDate,
+                'header_text' => $a ? ($a->header_text ?? '') : '',
+                'footer_text' => $a ? ($a->footer_text ?? '') : '',
+                'logo_url' => $logoUrl,
+                'student_name' => $r->student_name,
+                'roll_no' => $r->roll_no,
+                'dob' => $r->dob ?: '',
+                'semester' => $r->semester ?: '',
+                'academic_year' => $r->academic_year ?: '',
+                'registration_no' => $r->registration_no ?: '',
+                'total_full_marks' => number_format((float) $r->total_full_marks, 2),
+                'total_pass_marks' => number_format((float) $r->total_pass_marks, 2),
+                'total_obtained_marks' => number_format((float) $r->total_obtained_marks, 2),
+                'percentage' => number_format((float) $r->percentage, 2),
+                'overall_status' => $r->overall_status,
+                'subjects' => $r->subjects->map(function ($s) {
+                    return [
+                        'subject_name' => $s->subject_name,
+                        'full_marks' => rtrim(rtrim(number_format((float) $s->full_marks, 2, '.', ''), '0'), '.'),
+                        'pass_marks' => rtrim(rtrim(number_format((float) $s->pass_marks, 2, '.', ''), '0'), '.'),
+                        'obtained_marks' => rtrim(rtrim(number_format((float) $s->obtained_marks, 2, '.', ''), '0'), '.'),
+                        'attendance_percentage' => $s->attendance_percentage !== null
+                            ? (rtrim(rtrim(number_format((float) $s->attendance_percentage, 2, '.', ''), '0'), '.') . '%')
+                            : '—',
+                        'remarks' => $s->remarks,
+                    ];
+                })->values()->all(),
+            ];
+        })->values()->all();
 
-        if (!$result) {
+        if ($matches->isEmpty()) {
+            $msg = 'No published assessment result matched the Student Name and Roll Number entered. Please check both fields and try again.';
             if ($request->ajax() || $request->wantsJson()) {
                 return response()->json([
                     'success' => false,
                     'status' => 'not_found',
-                    'message' => 'No examination record matched your criteria. Please verify your symbol number, class, and examination.'
+                    'message' => $msg,
                 ], 404);
             }
-            $results = collect();
-        } else {
-            $results = collect([$result]);
+            return view('landing.entrance_results', [
+                'settings' => $settings,
+                'isVisible' => $isVisible,
+                'isSuperAdmin' => $isSuperAdmin,
+                'display' => $display,
+                'results' => collect(),
+                'resultsPayload' => [],
+                'searchName' => $validated['student_name'],
+                'searchRoll' => $validated['roll_no'],
+                'errorMsg' => $msg,
+            ]);
         }
-
-        $initialData = $result ? [
-            'id' => $result->id,
-            'batch_year' => $result->batch_year,
-            'exam_name' => $result->exam_name,
-            'class_name' => $result->class_name,
-            'section_name' => $result->section_name,
-            'symbol_no' => $result->symbol_no,
-            'roll_no' => $result->roll_no,
-            'student_name' => $result->student_name,
-            'attendance' => $result->attendance,
-            'gpa' => number_format((float)$result->gpa, 2),
-            'remarks' => $result->remarks,
-            'marks' => $result->marks,
-            'created_at' => (string)$result->created_at,
-        ] : null;
 
         if ($request->ajax() || $request->wantsJson()) {
             return response()->json([
                 'success' => true,
                 'status' => 'success',
-                'data' => $initialData
+                'results' => $payload,
+                'display' => $display,
             ]);
         }
 
-        $batches = EntranceResult::select('batch_year')->distinct()->orderBy('batch_year', 'desc')->pluck('batch_year');
-        $exams = EntranceResult::select('exam_name')->distinct()->orderBy('exam_name', 'desc')->pluck('exam_name');
-        $classes = EntranceResult::select('class_name')->distinct()->orderBy('class_name', 'asc')->pluck('class_name');
-        $settings = $this->getCommonSettings();
+        return view('landing.entrance_results', [
+            'settings' => $settings,
+            'isVisible' => $isVisible,
+            'isSuperAdmin' => $isSuperAdmin,
+            'display' => $display,
+            'results' => $matches,
+            'resultsPayload' => $payload,
+            'searchName' => $validated['student_name'],
+            'searchRoll' => $validated['roll_no'],
+        ]);
+    }
 
-        return view('landing.entrance_results', compact('batches', 'exams', 'classes', 'results', 'settings', 'symbol', 'isVisible', 'isSuperAdmin', 'initialData'));
+    /**
+     * Download PDF for a verified published Assessment Result using opaque token.
+     */
+    public function assessment_result_pdf(Request $request, string $token)
+    {
+        $isSuperAdmin = auth()->check() && Qs::userIsSuperAdmin();
+        $verifiedTokens = (array) $request->session()->get('verified_assessment_tokens', []);
+
+        if (!$isSuperAdmin && !in_array($token, $verifiedTokens, true)) {
+            abort(403, 'Please verify your Student Name and Roll Number before downloading this result.');
+        }
+
+        $query = \App\Models\AssessmentResult::with(['assessment', 'subjects'])
+            ->where('public_token', $token);
+
+        if (!$isSuperAdmin) {
+            $query->where('is_published', true)
+                  ->whereHas('assessment', fn ($q) => $q->where('is_published', true));
+        }
+
+        $result = $query->firstOrFail();
+        $settings = collect($this->getCommonSettings());
+        $display = app(\App\Services\AssessmentResultService::class)->getDisplaySettings();
+
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('landing.assessment_result_pdf', [
+            'result' => $result,
+            'display' => $display,
+            'settings' => $settings,
+        ])->setPaper('a4', 'portrait');
+
+        $safeName = preg_replace('/[^a-zA-Z0-9_-]/', '_', $result->student_name . '_roll_' . $result->roll_no);
+        return $pdf->download("assessment_result_{$safeName}.pdf");
     }
 }
