@@ -350,7 +350,7 @@
                         </div>
                         <div class="col-md-3 form-group">
                             <label class="font-weight-semibold">{{ __('Date of Birth') }}</label>
-                            <input type="text" name="dob" id="addDob" class="form-control" value="{{ old('dob') }}" placeholder="{{ __('e.g. 2064-12-06') }}" maxlength="40">
+                            <input type="text" name="dob" id="addDob" class="form-control" value="{{ old('dob') }}" placeholder="{{ __('YYYY-MM-DD (BS)') }}" maxlength="40">
                         </div>
                         <div class="col-md-2 form-group">
                             <label class="font-weight-semibold">{{ __('Semester') }}</label>
@@ -366,7 +366,7 @@
                         </div>
                         <div class="col-md-4 form-group">
                             <label class="font-weight-semibold">{{ __('Student ID / Registration No (Optional)') }}</label>
-                            <input type="text" name="registration_no" id="addRegNo" class="form-control" value="{{ old('registration_no') }}" placeholder="{{ __('e.g. 8370020') }}" maxlength="80">
+                            <input type="text" name="registration_no" id="addRegNo" class="form-control" value="{{ old('registration_no') }}" placeholder="{{ __('Enter Student ID') }}" maxlength="80">
                         </div>
                         <div class="col-md-5 form-group d-flex align-items-end">
                             <div class="custom-control custom-switch mb-2">

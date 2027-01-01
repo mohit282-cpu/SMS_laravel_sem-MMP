@@ -241,11 +241,11 @@
                     <div class="ar-search-grid">
                         <div class="ar-field">
                             <label for="student_id">Student ID / Symbol Number</label>
-                            <input type="text" id="student_id" name="student_id" value="{{ old('student_id', $searchStudentId ?? '') }}" placeholder="e.g. 8370020" required maxlength="80" autocomplete="off">
+                            <input type="text" id="student_id" name="student_id" value="{{ old('student_id', $searchStudentId ?? '') }}" placeholder="Enter your Student ID" required maxlength="80" autocomplete="off">
                         </div>
                         <div class="ar-field">
                             <label for="dob">DOB (BS)</label>
-                            <input type="text" id="dob" name="dob" value="{{ old('dob', $searchDob ?? '') }}" placeholder="e.g. 2065-02-28" required maxlength="40" autocomplete="off">
+                            <input type="text" id="dob" name="dob" value="{{ old('dob', $searchDob ?? '') }}" placeholder="YYYY-MM-DD" required maxlength="40" autocomplete="off">
                         </div>
                     </div>
                     <div class="ar-search-actions">
