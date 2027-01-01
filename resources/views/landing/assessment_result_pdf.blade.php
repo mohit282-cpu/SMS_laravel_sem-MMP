@@ -267,7 +267,7 @@
                 </td>
                 <td>
                     @if($show('show_registration_no', false) && $result->registration_no)
-                        <span class="st-label">Registration No</span>
+                        <span class="st-label">Student ID</span>
                         <span class="st-val">{{ $result->registration_no }}</span>
                     @endif
                 </td>

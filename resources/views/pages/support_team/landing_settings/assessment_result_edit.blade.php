@@ -80,8 +80,8 @@
                         <input type="text" name="academic_year" class="form-control" value="{{ old('academic_year', $result->academic_year) }}" maxlength="50">
                     </div>
                     <div class="col-md-4 form-group">
-                        <label class="font-weight-semibold">{{ __('Registration No (Optional)') }}</label>
-                        <input type="text" name="registration_no" class="form-control" value="{{ old('registration_no', $result->registration_no) }}" maxlength="80">
+                        <label class="font-weight-semibold">{{ __('Student ID / Registration No (Optional)') }}</label>
+                        <input type="text" name="registration_no" class="form-control" value="{{ old('registration_no', $result->registration_no) }}" placeholder="{{ __('e.g. 8370020') }}" maxlength="80">
                     </div>
                     <div class="col-md-4 form-group d-flex align-items-end">
                         <div class="custom-control custom-switch mb-2">

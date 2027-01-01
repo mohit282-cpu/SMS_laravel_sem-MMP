@@ -131,6 +131,7 @@ class AssessmentResultSystemTest extends TestCase
         $pubResult = $service->saveResult($pubAssessment, [
             'student_name' => 'Prakash Shrestha',
             'roll_no' => '771',
+            'registration_no' => '8377771',
             'semester' => '3',
             'dob' => '2063-05-12',
             'is_published' => true,
@@ -141,6 +142,8 @@ class AssessmentResultSystemTest extends TestCase
         $draftResult = $service->saveResult($draftAssessment, [
             'student_name' => 'Prakash Shrestha',
             'roll_no' => '771',
+            'registration_no' => '8377771',
+            'dob' => '2063-05-12',
             'is_published' => true,
         ], [
             ['subject_name' => 'Hidden Subject', 'full_marks' => 20, 'pass_marks' => 8, 'obtained_marks' => 10, 'attendance_percentage' => 50],
@@ -149,16 +152,16 @@ class AssessmentResultSystemTest extends TestCase
         // Unverified visitor cannot download PDF via token (IDOR protection)
         $this->get(route('admissions.results.pdf', $pubResult->public_token))->assertStatus(403);
 
-        // Wrong name with right roll number must fail
+        // Wrong DOB with right Student ID must fail
         $this->postJson(route('admissions.results.search'), [
-            'student_name' => 'Wrong Person',
-            'roll_no' => '771',
+            'student_id' => '8377771',
+            'dob' => '2060-01-01',
         ])->assertStatus(404);
 
-        // Case-insensitive + extra spaces succeeds and hides draft assessment
+        // Student ID + DOB (BS) with slash format succeeds and hides draft assessment
         $jsonRes = $this->postJson(route('admissions.results.search'), [
-            'student_name' => '  prakash   SHRESTHA ',
-            'roll_no' => '771',
+            'student_id' => '8377771',
+            'dob' => '2063/05/12',
         ]);
         $jsonRes->assertStatus(200);
         $jsonRes->assertJson(['success' => true]);
@@ -331,10 +334,23 @@ class AssessmentResultSystemTest extends TestCase
         $csvContent = $tpl->streamedContent();
 
         $this->assertStringContainsString('MANMOHAN MEMORIAL POLYTECHNIC', $csvContent);
+        $this->assertStringContainsString('INTERNAL ASSESSMENT RESULT 2083', $csvContent);
+        $this->assertStringContainsString('Symbol No / Student ID', $csvContent);
+        $this->assertStringContainsString('DOB (BS)', $csvContent);
         $this->assertStringContainsString('MARKS OBTAINED', $csvContent);
         $this->assertStringContainsString('Computer Application', $csvContent);
+        $this->assertStringContainsString('Prepared By:', $csvContent);
 
-        $file = \Illuminate\Http\UploadedFile::fake()->createWithContent('mmp_template.csv', $csvContent);
+        // Insert 2 student rows into the blank template and verify round-trip import
+        $filledCsv = preg_replace(
+            '/^,,,,,,,,,,,,,,,,\r?$/m',
+            "1,SAMPLE STUDENT ONE,8370020,2065-02-28,12,90%,15,90%,11,100%,12,95%,15,100%,32,92%,Pass\n"
+            . "2,SAMPLE STUDENT TWO,8370015,2063-06-10,10,68%,abs,56%,8,70%,5,60%,9,75%,17,69%,",
+            $csvContent,
+            1
+        );
+
+        $file = \Illuminate\Http\UploadedFile::fake()->createWithContent('mmp_template.csv', $filledCsv);
         $res = $this->actingAs($admin)->post(route('landing_settings.assessment_results.import'), [
             'import_file' => $file,
             'title' => 'Template Round-Trip Assessment',
@@ -349,6 +365,8 @@ class AssessmentResultSystemTest extends TestCase
         $this->assertEquals(2, AssessmentResult::where('assessment_id', $assessment->id)->count());
 
         $r1 = AssessmentResult::where('assessment_id', $assessment->id)->where('roll_no', '1')->first();
+        $this->assertEquals('8370020', $r1->registration_no);
+        $this->assertEquals('2065-02-28', $r1->dob);
         $this->assertEquals(140.0, (float) $r1->total_full_marks);
         $this->assertEquals(97.0, (float) $r1->total_obtained_marks);
         $this->assertEquals('Pass', $r1->overall_status);
@@ -423,5 +441,71 @@ class AssessmentResultSystemTest extends TestCase
             ->assertRedirect();
         $this->assertEquals('1', \App\Models\Setting::where('type', 'entrance_results_visible')->value('description'));
         $this->get(route('landing.home'))->assertSee(route('admissions.results'));
+    }
+
+    public function test_public_lookup_supports_student_id_and_dob_bs_normalization_and_four_field_verification()
+    {
+        Setting::updateOrCreate(['type' => 'entrance_results_visible'], ['description' => '1']);
+        app(\App\Services\CacheService::class)->forgetSettings();
+
+        $service = app(AssessmentResultService::class);
+        $assessment = Assessment::create([
+            'title' => 'IT Batch Lookup Assessment',
+            'department_name' => 'Department of Information Technology',
+            'semester' => '1',
+            'is_published' => true,
+        ]);
+
+        $service->saveResult($assessment, [
+            'student_name' => 'Dikshant Sah',
+            'roll_no' => '13',
+            'registration_no' => '8370011',
+            'dob' => '2068-11-26',
+            'semester' => '1',
+            'is_published' => true,
+        ], [
+            ['subject_name' => 'Computer Application', 'full_marks' => 40, 'pass_marks' => 16, 'obtained_marks' => 28, 'attendance_percentage' => 92],
+        ]);
+
+        // 1. Single field (Student ID alone) must fail validation (422)
+        $this->postJson(route('admissions.results.search'), [
+            'student_id' => '8370011',
+        ])->assertStatus(422);
+
+        // 2. Student ID + DOB (BS) with slashes succeeds
+        $resIdDob = $this->postJson(route('admissions.results.search'), [
+            'student_id' => '8370011',
+            'dob' => '2068/11/26',
+        ]);
+        $resIdDob->assertStatus(200)->assertJson(['success' => true])->assertJsonCount(1, 'results');
+
+        // 3. All four fields (Student ID + DOB + extra ignored fields) matching succeeds
+        $resAll = $this->postJson(route('admissions.results.search'), [
+            'student_id' => '8370011',
+            'dob' => '2068-11-26',
+            'student_name' => '  dikshant   sah ',
+            'roll_no' => '13',
+        ]);
+        $resAll->assertStatus(200)->assertJson(['success' => true])->assertJsonCount(1, 'results');
+
+        // 4. Wrong Student ID returns 404
+        $this->postJson(route('admissions.results.search'), [
+            'student_id' => '9999999',
+            'dob' => '2068-11-26',
+        ])->assertStatus(404);
+
+        // 5. Right Student ID with wrong DOB must fail (404)
+        $this->postJson(route('admissions.results.search'), [
+            'student_id' => '8370011',
+            'dob' => '2065-01-01',
+        ])->assertStatus(404);
+
+        // 6. Verify public lookup page no longer shows Student Name / Roll Number inputs
+        $page = $this->get(route('admissions.results'));
+        $page->assertStatus(200);
+        $page->assertSee('Student ID / Symbol Number');
+        $page->assertSee('DOB (BS)');
+        $page->assertDontSee('name="student_name"', false);
+        $page->assertDontSee('name="roll_no"', false);
     }
 }

@@ -145,12 +145,18 @@ class LandingController extends Controller
             return redirect()->route('admissions.results');
         }
 
-        $validator = \Illuminate\Support\Facades\Validator::make($request->all(), [
-            'student_name' => 'required|string|max:150',
-            'roll_no' => 'required|string|max:60',
+        $studentId = trim((string) ($request->input('student_id') ?? $request->input('symbol_no', '')));
+        $dob = trim((string) $request->input('dob', ''));
+
+        $validator = \Illuminate\Support\Facades\Validator::make([
+            'student_id' => $studentId,
+            'dob' => $dob,
         ], [
-            'student_name.required' => 'Please enter your Student Name.',
-            'roll_no.required' => 'Please enter your Roll Number.',
+            'student_id' => 'required|string|max:80',
+            'dob' => 'required|string|max:40',
+        ], [
+            'student_id.required' => 'Please enter your Student ID / Symbol Number.',
+            'dob.required' => 'Please enter your DOB (BS).',
         ]);
 
         if ($validator->fails()) {
@@ -168,8 +174,7 @@ class LandingController extends Controller
                 ->with('error_msg', $firstErr);
         }
 
-        $validated = $validator->validated();
-        $matches = $service->lookupPublished($validated['student_name'], $validated['roll_no']);
+        $matches = $service->lookupPublished(null, null, $studentId, $dob);
 
         // Store authorized opaque tokens in session so student can download PDF without IDOR
         $sessionTokens = (array) $request->session()->get('verified_assessment_tokens', []);
@@ -223,7 +228,7 @@ class LandingController extends Controller
         })->values()->all();
 
         if ($matches->isEmpty()) {
-            $msg = 'No published assessment result matched the Student Name and Roll Number entered. Please check both fields and try again.';
+            $msg = 'No published assessment result matched the Student ID / Symbol Number and DOB (BS) entered. Please verify both fields and try again.';
             if ($request->ajax() || $request->wantsJson()) {
                 return response()->json([
                     'success' => false,
@@ -238,8 +243,8 @@ class LandingController extends Controller
                 'display' => $display,
                 'results' => collect(),
                 'resultsPayload' => [],
-                'searchName' => $validated['student_name'],
-                'searchRoll' => $validated['roll_no'],
+                'searchStudentId' => $studentId,
+                'searchDob' => $dob,
                 'errorMsg' => $msg,
             ]);
         }
@@ -260,8 +265,8 @@ class LandingController extends Controller
             'display' => $display,
             'results' => $matches,
             'resultsPayload' => $payload,
-            'searchName' => $validated['student_name'],
-            'searchRoll' => $validated['roll_no'],
+            'searchStudentId' => $studentId,
+            'searchDob' => $dob,
         ]);
     }
 

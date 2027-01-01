@@ -416,7 +416,7 @@
             @endif
             @if($show('show_registration_no', false) && $result->registration_no)
                 <div class="ar-field">
-                    <span class="ar-field-label">Registration No</span>
+                    <span class="ar-field-label">Student ID</span>
                     <span class="ar-field-val">{{ $result->registration_no }}</span>
                 </div>
             @endif

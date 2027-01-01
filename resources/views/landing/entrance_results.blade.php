@@ -41,9 +41,24 @@
     }
     .ar-search-grid {
         display: grid;
-        grid-template-columns: 1.4fr 0.9fr auto;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 14px;
         align-items: end;
+    }
+    .ar-search-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid #f1f5f9;
+    }
+    .ar-search-hint {
+        font-size: 0.84rem;
+        color: #64748b;
+        margin: 0;
     }
     .ar-field label {
         display: block;
@@ -201,7 +216,7 @@
         <div class="ar-lookup-header no-print">
             <h1 class="ar-lookup-title">Assessment Result</h1>
             <p class="ar-lookup-subtitle">
-                Enter your full Student Name and Roll Number below to view and download your officially published assessment result.
+                Enter your Student ID / Symbol Number and DOB (BS) to view and download your published result.
             </p>
         </div>
 
@@ -225,16 +240,17 @@
                     @csrf
                     <div class="ar-search-grid">
                         <div class="ar-field">
-                            <label for="student_name">Student Name</label>
-                            <input type="text" id="student_name" name="student_name" value="{{ old('student_name', $searchName ?? '') }}" placeholder="e.g. Full Student Name" required maxlength="150" autocomplete="name">
+                            <label for="student_id">Student ID / Symbol Number</label>
+                            <input type="text" id="student_id" name="student_id" value="{{ old('student_id', $searchStudentId ?? '') }}" placeholder="e.g. 8370020" required maxlength="80" autocomplete="off">
                         </div>
                         <div class="ar-field">
-                            <label for="roll_no">Roll Number</label>
-                            <input type="text" id="roll_no" name="roll_no" value="{{ old('roll_no', $searchRoll ?? '') }}" placeholder="e.g. 24" required maxlength="60" autocomplete="off">
+                            <label for="dob">DOB (BS)</label>
+                            <input type="text" id="dob" name="dob" value="{{ old('dob', $searchDob ?? '') }}" placeholder="e.g. 2065-02-28" required maxlength="40" autocomplete="off">
                         </div>
-                        <div>
-                            <button type="submit" class="ar-submit-btn" id="lookupSubmitBtn">View Result</button>
-                        </div>
+                    </div>
+                    <div class="ar-search-actions">
+                        <p class="ar-search-hint">Both <code>YYYY-MM-DD</code> and <code>YYYY/MM/DD</code> formats are accepted.</p>
+                        <button type="submit" class="ar-submit-btn" id="lookupSubmitBtn">View Result</button>
                     </div>
                 </form>
             </div>

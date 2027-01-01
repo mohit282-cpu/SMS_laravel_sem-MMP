@@ -69,7 +69,8 @@ class AssessmentResultController extends Controller
 
         $query = AssessmentResult::with('assessment:id,title,is_published')
             ->withCount('subjects')
-            ->orderByDesc('id');
+            ->orderByDesc('assessment_id')
+            ->orderByRaw('CAST(roll_no AS UNSIGNED) ASC, roll_no ASC');
 
         if ($filters['assessment_id'] !== '') {
             $query->where('assessment_id', (int) $filters['assessment_id']);
@@ -418,13 +419,13 @@ class AssessmentResultController extends Controller
     }
 
     /**
-     * Download an MMP-format CSV template matching the wide Assessment Result sheet layout.
+     * Download the blank MMP CSV template matching the exact department Assessment Result sheet layout.
      */
     public function downloadImportTemplate()
     {
         $headers = [
             'Content-Type' => 'text/csv; charset=UTF-8',
-            'Content-Disposition' => 'attachment; filename="assessment_results_mmp_template.csv"',
+            'Content-Disposition' => 'attachment; filename="MMP_Assessment_Result_Template.csv"',
         ];
 
         $callback = function () {
@@ -432,18 +433,31 @@ class AssessmentResultController extends Controller
             // UTF-8 BOM for clean Excel opening
             fwrite($out, "\xEF\xBB\xBF");
 
-            // Header metadata rows (same layout as MMP internal assessment sheet)
-            fputcsv($out, ['MANMOHAN MEMORIAL POLYTECHNIC']);
-            fputcsv($out, ['BUDHIGANGA-4, MORANG']);
-            fputcsv($out, ['DEPARTMENT OF INFORMATION TECHNOLOGY']);
-            fputcsv($out, ['FIRST INTERNAL ASSESSMENT RESULT 2083']);
-            fputcsv($out, ['Year/Part: I/I']);
-            fputcsv($out, ['FM:-20 PM:-08', '', '', '', '', '', '', '', '', '', '', '', 'Date:-2083-09-16']);
+            $empty = array_fill(0, 17, '');
+            $rowWithFirst = static function (string $val) use ($empty): array {
+                $r = $empty;
+                $r[0] = $val;
+                return $r;
+            };
 
-            // Subject header row (each subject spans Marks Obtained + Attendance columns)
+            // Header metadata rows (17-column MMP wide sheet)
+            fputcsv($out, $rowWithFirst('MANMOHAN MEMORIAL POLYTECHNIC'));
+            fputcsv($out, $rowWithFirst('BUDHIGANGA-4, MORANG'));
+            fputcsv($out, $rowWithFirst('DEPARTMENT OF INFORMATION TECHNOLOGY'));
+            fputcsv($out, $rowWithFirst('INTERNAL ASSESSMENT RESULT 2083'));
+            fputcsv($out, $rowWithFirst('Year/Part: I/I'));
+
+            $fmDateRow = $empty;
+            $fmDateRow[0] = 'FM:-20 PM:-08';
+            $fmDateRow[14] = 'Date:-2083-09-16';
+            fputcsv($out, $fmDateRow);
+
+            // Column headers
             fputcsv($out, [
                 'Roll No.',
                 'NAME',
+                'Symbol No / Student ID',
+                'DOB (BS)',
                 'Applied Nepali', '',
                 'Applied English', '',
                 'Engineering Mathematics-I', '',
@@ -453,9 +467,9 @@ class AssessmentResultController extends Controller
                 'REMARKS',
             ]);
 
-            // Explicit F.M. / P.M. per subject (CSV has no merged cells)
+            // Explicit F.M. / P.M. row per subject
             fputcsv($out, [
-                '', '',
+                '', '', '', '',
                 'F.M: 20 P.M: 08', '',
                 'F.M: 20 P.M: 08', '',
                 'F.M: 20 P.M: 08', '',
@@ -467,7 +481,7 @@ class AssessmentResultController extends Controller
 
             // Subheader row
             fputcsv($out, [
-                '', '',
+                '', '', '', '',
                 'MARKS OBTAINED', 'ATTENDANCE',
                 'MARKS OBTAINED', 'ATTENDANCE',
                 'MARKS OBTAINED', 'ATTENDANCE',
@@ -477,16 +491,18 @@ class AssessmentResultController extends Controller
                 '',
             ]);
 
-            // Sample student rows (replace with actual student data)
-            fputcsv($out, ['1', 'SAMPLE STUDENT ONE', '12', '90%', '15', '90%', '11', '100%', '12', '95%', '15', '100%', '32', '92%', 'Pass']);
-            fputcsv($out, ['2', 'SAMPLE STUDENT TWO', '10', '68%', 'abs', '56%', '8', '70%', '5', '60%', '9', '75%', '17', '69%', '']);
+            // Ready-to-fill blank student rows (50 rows)
+            for ($i = 0; $i < 50; $i++) {
+                fputcsv($out, $empty);
+            }
 
-            // Optional summary / signature footer (automatically skipped on import)
-            fputcsv($out, ['', 'Number of Pass Students:', '1', '', '1', '', '1', '', '1', '', '1', '', '2', '', '1']);
-            fputcsv($out, ['', 'Number of Fail Students:', '1', '', '0', '', '1', '', '1', '', '1', '', '0', '', '1']);
-            fputcsv($out, ['', 'Number of Absentees:', '0', '', '1', '', '0', '', '0', '', '0', '', '0', '', '']);
-            fputcsv($out, []);
-            fputcsv($out, ['', 'Prepared By:', '', '', '', 'Checked By:', '', '', '', '', '', '', '', 'Coordinator:']);
+            // Signature footer row (automatically skipped on import)
+            $footer = $empty;
+            $footer[1] = 'Prepared By:';
+            $footer[7] = 'Checked By:';
+            $footer[15] = 'Coordinator:';
+            fputcsv($out, $footer);
+
             fclose($out);
         };
 

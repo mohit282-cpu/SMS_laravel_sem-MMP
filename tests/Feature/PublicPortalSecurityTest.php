@@ -95,7 +95,7 @@ class PublicPortalSecurityTest extends TestCase
     }
 
     /**
-     * 2. Assessment results search requires both Student Name and Roll Number.
+     * 2. Assessment results search requires both Student ID / Symbol Number and DOB (BS).
      */
     public function test_entrance_results_rejects_empty_symbol_and_partial_name_enumeration()
     {
@@ -110,40 +110,43 @@ class PublicPortalSecurityTest extends TestCase
             'is_published' => true,
         ]);
 
-        $roll = 'SEC' . rand(1000, 9999);
+        $studentId = '837' . rand(1000, 9999);
+        $dob = '2065-04-12';
         $studentName = 'Ashmita Thapa Magar';
 
         app(\App\Services\AssessmentResultService::class)->saveResult($assessment, [
             'student_name' => $studentName,
-            'roll_no' => $roll,
+            'roll_no' => '12',
+            'registration_no' => $studentId,
+            'dob' => $dob,
             'semester' => '3',
             'is_published' => true,
         ], [
             ['subject_name' => 'Web Technology', 'full_marks' => 20, 'pass_marks' => 8, 'obtained_marks' => 15, 'attendance_percentage' => 85],
         ]);
 
-        // 1. Missing roll number must return 422
+        // 1. Missing DOB must return 422
         $resPartial = $this->postJson(route('admissions.results.search'), [
-            'student_name' => 'Ashmita',
+            'student_id' => $studentId,
         ]);
         $resPartial->assertStatus(422);
         $resPartial->assertJson(['success' => false, 'status' => 'error']);
 
         // 2. Empty inputs must return 422
         $resEmpty = $this->postJson(route('admissions.results.search'), [
-            'student_name' => '',
-            'roll_no' => '',
+            'student_id' => '',
+            'dob' => '',
         ]);
         $resEmpty->assertStatus(422);
 
-        // 3. Exact student name + roll lookup succeeds
+        // 3. Exact Student ID + DOB (BS) lookup succeeds
         $resExact = $this->postJson(route('admissions.results.search'), [
-            'student_name' => '  ashmita thapa magar ',
-            'roll_no' => $roll,
+            'student_id' => $studentId,
+            'dob' => '2065/04/12',
         ]);
         $resExact->assertStatus(200);
         $resExact->assertJson(['success' => true]);
-        $this->assertEquals($roll, $resExact->json('results.0.roll_no'));
+        $this->assertEquals($studentId, $resExact->json('results.0.registration_no'));
         $this->assertEquals($studentName, $resExact->json('results.0.student_name'));
     }
 
@@ -165,8 +168,8 @@ class PublicPortalSecurityTest extends TestCase
         // Super Admin can preview even when hidden
         $sa = $this->getSuperAdmin();
         $resSa = $this->actingAs($sa)->postJson(route('admissions.results.search'), [
-            'student_name' => 'Nonexistent Person',
-            'roll_no' => 'NONEXISTENT_ROLL',
+            'student_id' => 'NONEXISTENT_ID',
+            'dob' => '2065-01-01',
         ]);
         $resSa->assertStatus(404); // Passed 403 check, hit 404 not found
     }
@@ -228,12 +231,15 @@ class PublicPortalSecurityTest extends TestCase
             'is_published' => true,
         ]);
 
-        $roll = 'NA' . rand(1000, 9999);
+        $studentId = '837' . rand(1000, 9999);
+        $dob = '2064-08-19';
         $studentName = 'Bibek Shrestha';
 
         app(\App\Services\AssessmentResultService::class)->saveResult($assessment, [
             'student_name' => $studentName,
-            'roll_no' => $roll,
+            'roll_no' => '42',
+            'registration_no' => $studentId,
+            'dob' => $dob,
             'semester' => '3',
             'is_published' => true,
         ], [
@@ -241,13 +247,13 @@ class PublicPortalSecurityTest extends TestCase
         ]);
 
         $response = $this->post(route('admissions.results.search'), [
-            'student_name' => $studentName,
-            'roll_no' => $roll,
+            'student_id' => $studentId,
+            'dob' => $dob,
         ]);
 
         $response->assertStatus(200);
         $response->assertViewIs('landing.entrance_results');
-        $response->assertViewHas(['isVisible', 'isSuperAdmin', 'settings', 'display', 'results', 'searchName', 'searchRoll']);
+        $response->assertViewHas(['isVisible', 'isSuperAdmin', 'settings', 'display', 'results', 'searchStudentId', 'searchDob']);
         $response->assertSee($studentName);
         $response->assertSee('Mathematics');
     }

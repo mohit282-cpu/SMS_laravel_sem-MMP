@@ -91,14 +91,34 @@ class AssessmentResultService
 
     public static function normalizeName(?string $name): string
     {
-        $trimmed = trim((string) $name);
+        $trimmed = trim(str_replace("\xC2\xA0", ' ', (string) $name));
+        $trimmed = rtrim($trimmed, '. ');
         $collapsed = preg_replace('/\s+/u', ' ', $trimmed) ?? $trimmed;
         return mb_strtolower($collapsed, 'UTF-8');
     }
 
     public static function normalizeRoll(?string $roll): string
     {
-        return trim((string) $roll);
+        return trim(str_replace("\xC2\xA0", ' ', (string) $roll));
+    }
+
+    public static function normalizeStudentId(?string $studentId): string
+    {
+        return trim(str_replace("\xC2\xA0", ' ', (string) $studentId));
+    }
+
+    public static function normalizeDob(?string $dob): string
+    {
+        $clean = trim(str_replace("\xC2\xA0", ' ', (string) $dob));
+        if ($clean === '') {
+            return '';
+        }
+        $clean = str_replace('/', '-', $clean);
+        $clean = preg_replace('/\s+/', '', $clean) ?? $clean;
+        if (preg_match('/^(\d{4})-(\d{1,2})-(\d{1,2})$/', $clean, $m)) {
+            return sprintf('%04d-%02d-%02d', (int) $m[1], (int) $m[2], (int) $m[3]);
+        }
+        return $clean;
     }
 
     /**
@@ -267,27 +287,53 @@ class AssessmentResultService
     }
 
     /**
-     * Public lookup strictly scoped to published assessment results matching
-     * normalized Student Name AND exact Roll Number.
+     * Public lookup strictly scoped to published assessment results.
+     * Requires at least one verified pair:
+     *   - (Student ID + DOB in BS), OR
+     *   - (Student Name + Roll Number)
+     * Every non-empty criterion supplied by the student MUST match.
      */
-    public function lookupPublished(string $studentName, string $rollNo)
+    public function lookupPublished(?string $studentName, ?string $rollNo, ?string $studentId = null, ?string $dob = null)
     {
-        $normalized = self::normalizeName($studentName);
+        $normalizedName = self::normalizeName($studentName);
         $roll = self::normalizeRoll($rollNo);
+        $sid = self::normalizeStudentId($studentId);
+        $normDob = self::normalizeDob($dob);
 
-        if ($normalized === '' || $roll === '') {
+        $hasNameRollPair = ($normalizedName !== '' && $roll !== '');
+        $hasIdDobPair = ($sid !== '' && $normDob !== '');
+
+        if (!$hasNameRollPair && !$hasIdDobPair) {
             return collect();
         }
 
-        return AssessmentResult::with(['assessment', 'subjects'])
-            ->where('normalized_name', $normalized)
-            ->where('roll_no', $roll)
+        $query = AssessmentResult::with(['assessment', 'subjects'])
             ->where('is_published', true)
             ->whereHas('assessment', function ($q) {
                 $q->where('is_published', true);
-            })
+            });
+
+        if ($normalizedName !== '') {
+            $query->where('normalized_name', $normalizedName);
+        }
+        if ($roll !== '') {
+            $query->where('roll_no', $roll);
+        }
+        if ($sid !== '') {
+            $query->where('registration_no', $sid);
+        }
+
+        $candidates = $query
             ->orderByDesc('published_at')
             ->orderByDesc('id')
             ->get();
+
+        if ($normDob !== '') {
+            $candidates = $candidates->filter(function (AssessmentResult $r) use ($normDob) {
+                return self::normalizeDob($r->dob) === $normDob;
+            })->values();
+        }
+
+        return $candidates;
     }
 }

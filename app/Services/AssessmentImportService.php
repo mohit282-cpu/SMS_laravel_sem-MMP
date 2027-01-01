@@ -339,6 +339,8 @@ class AssessmentImportService
         $headerRowNum = null;
         $rollCol = null;
         $nameCol = null;
+        $symbolCol = null;
+        $dobCol = null;
 
         foreach ($rows as $rNum => $cols) {
             if ($rNum > 20) {
@@ -353,6 +355,12 @@ class AssessmentImportService
                 if ($headerRowNum === $rNum && in_array($low, ['name', 'student name', 'full name'], true)) {
                     $nameCol = $cIdx;
                 }
+                if ($headerRowNum === $rNum && in_array($low, ['symbol no', 'symbol no.', 'symbol number', 'student id', 'symbol no / student id', 'reg no', 'registration no'], true)) {
+                    $symbolCol = $cIdx;
+                }
+                if ($headerRowNum === $rNum && in_array($low, ['dob', 'dob (bs)', 'date of birth', 'dob(bs)'], true)) {
+                    $dobCol = $cIdx;
+                }
             }
             if ($headerRowNum !== null && $nameCol !== null) {
                 break;
@@ -360,6 +368,8 @@ class AssessmentImportService
             $headerRowNum = null;
             $rollCol = null;
             $nameCol = null;
+            $symbolCol = null;
+            $dobCol = null;
         }
 
         if ($headerRowNum === null || $rollCol === null || $nameCol === null) {
@@ -398,12 +408,15 @@ class AssessmentImportService
 
         $maxCol = max(array_keys($headerRow));
         for ($c = $nameCol + 1; $c <= $maxCol; $c++) {
+            if ($c === $symbolCol || $c === $dobCol) {
+                continue;
+            }
             $rawTitle = trim((string) ($headerRow[$c] ?? ''));
             if ($rawTitle === '') {
                 continue;
             }
-            $lowTitle = strtolower($rawTitle);
-            if (in_array($lowTitle, ['remarks', 'remark', 'total', 'result', 'percentage', 'gpa'], true)) {
+            $lowTitle = strtolower(preg_replace('/\s+/', ' ', $rawTitle));
+            if (in_array($lowTitle, ['remarks', 'remark', 'total', 'result', 'percentage', 'gpa', 'symbol no', 'symbol no.', 'symbol number', 'student id', 'symbol no / student id', 'dob', 'dob (bs)', 'date of birth'], true)) {
                 continue;
             }
 
@@ -520,6 +533,8 @@ class AssessmentImportService
                 $students[] = [
                     'roll_no' => $rollRaw,
                     'student_name' => $cleanName,
+                    'registration_no' => $symbolCol !== null ? AssessmentResultService::normalizeStudentId($cols[$symbolCol] ?? '') : null,
+                    'dob' => $dobCol !== null ? AssessmentResultService::normalizeDob($cols[$dobCol] ?? '') : null,
                     'subjects' => $subjects,
                 ];
             }

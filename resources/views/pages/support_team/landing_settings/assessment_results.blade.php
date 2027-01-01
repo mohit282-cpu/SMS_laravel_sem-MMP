@@ -135,14 +135,14 @@
     <div class="card-body tab-content">
         {{-- TAB 1: RESULTS LIST --}}
         <div class="tab-pane fade {{ $activeTab === 'results' ? 'show active' : '' }}" id="tab-results">
-            <form method="GET" action="{{ route('landing_settings.entrance_results') }}" class="mb-3">
-                <div class="row align-items-end">
-                    <div class="col-md-3 col-sm-6 form-group mb-2">
-                        <label class="font-size-xs text-muted mb-1">{{ __('Search Student / Roll / Reg No') }}</label>
-                        <input type="text" name="search" value="{{ $filters['search'] ?? '' }}" class="form-control form-control-sm" placeholder="{{ __('Name or Roll No...') }}">
+            <form method="GET" action="{{ route('landing_settings.entrance_results') }}" class="mb-3 p-3 bg-light border rounded">
+                <div class="form-row align-items-end">
+                    <div class="col-lg-3 col-md-6 mb-2 mb-lg-0">
+                        <label class="font-size-xs font-weight-semibold text-muted mb-1">{{ __('Search Student / Roll / Student ID') }}</label>
+                        <input type="text" name="search" value="{{ $filters['search'] ?? '' }}" class="form-control form-control-sm" placeholder="{{ __('Name, Roll No, or Student ID...') }}">
                     </div>
-                    <div class="col-md-2 col-sm-6 form-group mb-2">
-                        <label class="font-size-xs text-muted mb-1">{{ __('Assessment') }}</label>
+                    <div class="col-lg-2 col-md-6 mb-2 mb-lg-0">
+                        <label class="font-size-xs font-weight-semibold text-muted mb-1">{{ __('Assessment') }}</label>
                         <select name="assessment_id" class="form-control form-control-sm">
                             <option value="">{{ __('All Assessments') }}</option>
                             @foreach($assessments as $ass)
@@ -150,8 +150,8 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="col-md-2 col-sm-6 form-group mb-2">
-                        <label class="font-size-xs text-muted mb-1">{{ __('Department') }}</label>
+                    <div class="col-lg-2 col-md-4 mb-2 mb-lg-0">
+                        <label class="font-size-xs font-weight-semibold text-muted mb-1">{{ __('Department') }}</label>
                         <select name="department_name" class="form-control form-control-sm">
                             <option value="">{{ __('All Departments') }}</option>
                             @foreach($departments as $dept)
@@ -159,8 +159,8 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="col-md-1 col-sm-4 form-group mb-2">
-                        <label class="font-size-xs text-muted mb-1">{{ __('Sem') }}</label>
+                    <div class="col-lg-1 col-md-2 col-6 mb-2 mb-lg-0">
+                        <label class="font-size-xs font-weight-semibold text-muted mb-1">{{ __('Sem') }}</label>
                         <select name="semester" class="form-control form-control-sm">
                             <option value="">{{ __('All') }}</option>
                             @foreach($semesters as $sem)
@@ -168,26 +168,21 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="col-md-2 col-sm-4 form-group mb-2">
-                        <label class="font-size-xs text-muted mb-1">{{ __('Academic Year') }}</label>
-                        <select name="academic_year" class="form-control form-control-sm">
-                            <option value="">{{ __('All Years') }}</option>
-                            @foreach($academicYears as $yr)
-                                <option value="{{ $yr }}" {{ ($filters['academic_year'] ?? '') === (string) $yr ? 'selected' : '' }}>{{ $yr }}</option>
-                            @endforeach
+                    <div class="col-lg-2 col-md-3 col-6 mb-2 mb-lg-0">
+                        <label class="font-size-xs font-weight-semibold text-muted mb-1">{{ __('Status') }}</label>
+                        <select name="status" class="form-control form-control-sm">
+                            <option value="">{{ __('All Status') }}</option>
+                            <option value="published" {{ ($filters['status'] ?? '') === 'published' ? 'selected' : '' }}>{{ __('Published') }}</option>
+                            <option value="draft" {{ ($filters['status'] ?? '') === 'draft' ? 'selected' : '' }}>{{ __('Draft') }}</option>
                         </select>
                     </div>
-                    <div class="col-md-2 col-sm-4 form-group mb-2">
-                        <label class="font-size-xs text-muted mb-1">{{ __('Status') }}</label>
-                        <div class="d-flex" style="gap: 4px;">
-                            <select name="status" class="form-control form-control-sm">
-                                <option value="">{{ __('All') }}</option>
-                                <option value="published" {{ ($filters['status'] ?? '') === 'published' ? 'selected' : '' }}>{{ __('Published') }}</option>
-                                <option value="draft" {{ ($filters['status'] ?? '') === 'draft' ? 'selected' : '' }}>{{ __('Draft') }}</option>
-                            </select>
-                            <button type="submit" class="btn btn-sm btn-primary"><i class="icon-search4"></i></button>
-                            <a href="{{ route('landing_settings.entrance_results') }}" class="btn btn-sm btn-light" title="{{ __('Reset') }}"><i class="icon-reset"></i></a>
-                        </div>
+                    <div class="col-lg-2 col-md-3 d-flex align-items-end" style="gap: 6px;">
+                        <button type="submit" class="btn btn-sm btn-primary flex-fill font-weight-semibold">
+                            <i class="icon-search4 mr-1"></i> {{ __('Filter') }}
+                        </button>
+                        <a href="{{ route('landing_settings.entrance_results') }}" class="btn btn-sm btn-outline-secondary" title="{{ __('Reset Filters') }}">
+                            <i class="icon-reset"></i>
+                        </a>
                     </div>
                 </div>
             </form>
@@ -197,39 +192,55 @@
                     <table class="table table-hover table-striped table-sm mb-0">
                         <thead class="bg-light">
                             <tr>
-                                <th>{{ __('Student Name') }}</th>
-                                <th>{{ __('Roll No') }}</th>
-                                <th>{{ __('Assessment') }}</th>
-                                <th>{{ __('Sem / Dept') }}</th>
-                                <th class="text-center">{{ __('Subjects') }}</th>
-                                <th class="text-right">{{ __('Obtained / Full') }}</th>
-                                <th class="text-right">{{ __('%') }}</th>
-                                <th class="text-center">{{ __('Result') }}</th>
-                                <th class="text-right">{{ __('Actions') }}</th>
+                                <th class="text-center text-nowrap" style="width: 64px;">{{ __('Roll') }}</th>
+                                <th class="text-nowrap">{{ __('Student Name') }}</th>
+                                <th class="text-nowrap">{{ __('Student ID') }}</th>
+                                <th class="text-nowrap">{{ __('DOB (BS)') }}</th>
+                                <th class="text-nowrap">{{ __('Assessment') }}</th>
+                                <th class="text-right text-nowrap">{{ __('Obtained / Full') }}</th>
+                                <th class="text-right text-nowrap">{{ __('%') }}</th>
+                                <th class="text-center text-nowrap">{{ __('Result') }}</th>
+                                <th class="text-right text-nowrap">{{ __('Actions') }}</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach($results as $res)
                                 @php $isPass = strcasecmp($res->overall_status, 'Pass') === 0; @endphp
                                 <tr>
-                                    <td class="font-weight-semibold align-middle">{{ $res->student_name }}</td>
-                                    <td class="align-middle">{{ $res->roll_no }}</td>
+                                    <td class="text-center align-middle font-weight-bold text-nowrap">{{ $res->roll_no }}</td>
                                     <td class="align-middle">
-                                        {{ $res->assessment ? $res->assessment->title : '—' }}
-                                        @if($res->assessment && !$res->assessment->is_published)
-                                            <span class="badge badge-warning badge-pill font-size-xs ml-1">{{ __('Assessment Draft') }}</span>
+                                        <div class="font-weight-semibold text-dark">{{ $res->student_name }}</div>
+                                        <div class="text-muted font-size-xs">
+                                            @if($res->semester)Sem {{ $res->semester }}@endif
+                                            @if($res->semester && $res->department_name) &middot; @endif
+                                            {{ $res->department_name }}
+                                        </div>
+                                    </td>
+                                    <td class="align-middle text-nowrap">
+                                        @if($res->registration_no)
+                                            <span class="font-weight-semibold">{{ $res->registration_no }}</span>
+                                        @else
+                                            <span class="badge badge-warning badge-pill font-size-xs">{{ __('Missing') }}</span>
+                                        @endif
+                                    </td>
+                                    <td class="align-middle text-nowrap">
+                                        @if($res->dob)
+                                            {{ $res->dob }}
+                                        @else
+                                            <span class="badge badge-warning badge-pill font-size-xs">{{ __('Missing DOB') }}</span>
                                         @endif
                                     </td>
                                     <td class="align-middle font-size-sm">
-                                        @if($res->semester)Sem {{ $res->semester }}@endif
-                                        @if($res->department_name)<div class="text-muted font-size-xs">{{ $res->department_name }}</div>@endif
+                                        <div>{{ $res->assessment ? $res->assessment->title : '—' }}</div>
+                                        @if($res->assessment && !$res->assessment->is_published)
+                                            <span class="badge badge-warning badge-pill font-size-xs">{{ __('Draft') }}</span>
+                                        @endif
                                     </td>
-                                    <td class="text-center align-middle">{{ $res->subjects_count }}</td>
-                                    <td class="text-right align-middle font-weight-semibold">
+                                    <td class="text-right align-middle font-weight-semibold text-nowrap">
                                         {{ number_format((float) $res->total_obtained_marks, 2) }} / {{ rtrim(rtrim(number_format((float) $res->total_full_marks, 2, '.', ''), '0'), '.') }}
                                     </td>
-                                    <td class="text-right align-middle">{{ number_format((float) $res->percentage, 1) }}%</td>
-                                    <td class="text-center align-middle">
+                                    <td class="text-right align-middle text-nowrap">{{ number_format((float) $res->percentage, 1) }}%</td>
+                                    <td class="text-center align-middle text-nowrap">
                                         <span class="badge {{ $isPass ? 'badge-success' : 'badge-danger' }}">{{ $res->overall_status }}</span>
                                     </td>
                                     <td class="text-right align-middle text-nowrap">
@@ -354,8 +365,8 @@
                             <input type="text" name="academic_year" id="addAcademicYear" class="form-control" value="{{ old('academic_year') }}" placeholder="{{ __('e.g. 2082/83') }}" maxlength="50">
                         </div>
                         <div class="col-md-4 form-group">
-                            <label class="font-weight-semibold">{{ __('Registration No (Optional)') }}</label>
-                            <input type="text" name="registration_no" id="addRegNo" class="form-control" value="{{ old('registration_no') }}" maxlength="80">
+                            <label class="font-weight-semibold">{{ __('Student ID / Registration No (Optional)') }}</label>
+                            <input type="text" name="registration_no" id="addRegNo" class="form-control" value="{{ old('registration_no') }}" placeholder="{{ __('e.g. 8370020') }}" maxlength="80">
                         </div>
                         <div class="col-md-5 form-group d-flex align-items-end">
                             <div class="custom-control custom-switch mb-2">
@@ -696,7 +707,7 @@
                             <strong>1. MMP Wide Sheet (.xlsx):</strong> Directly upload department assessment sheets containing Roll No., NAME, merged Subject columns (Marks Obtained + Attendance %), F.M./P.M. headers, and <code>abs</code> entries. Summary and signature rows are skipped automatically.
                         </p>
                         <p class="font-size-sm text-muted mb-3">
-                            <strong>2. MMP Sheet CSV Template (.csv):</strong> Matches the exact wide department assessment sheet layout (header rows, subject pairs, F.M./P.M., <code>abs</code> marks, and summary footer). Ready to edit in Excel and upload back directly.
+                            <strong>2. MMP Sheet CSV Template (.csv):</strong> Matches the wide department assessment sheet layout with <code>Symbol No / Student ID</code>, <code>DOB (BS)</code>, subject pairs, F.M./P.M., <code>abs</code> marks, and summary footer. Ready to edit in Excel and upload back directly.
                         </p>
                         <a href="{{ route('landing_settings.assessment_results.import_template') }}" class="btn btn-outline-primary btn-sm font-weight-semibold btn-block">
                             <i class="icon-download4 mr-1"></i> {{ __('Download MMP CSV Template') }}
