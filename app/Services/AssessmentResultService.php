@@ -115,9 +115,24 @@ class AssessmentResultService
         }
         $clean = str_replace('/', '-', $clean);
         $clean = preg_replace('/\s+/', '', $clean) ?? $clean;
+
+        // Canonical YYYY-MM-DD / YYYY-M-D
         if (preg_match('/^(\d{4})-(\d{1,2})-(\d{1,2})$/', $clean, $m)) {
             return sprintf('%04d-%02d-%02d', (int) $m[1], (int) $m[2], (int) $m[3]);
         }
+
+        // Handle Excel-reformatted M-D-YYYY (e.g. 2-28-2065 -> 2065-02-28)
+        if (preg_match('/^(\d{1,2})-(\d{1,2})-(\d{4})$/', $clean, $m)) {
+            $first = (int) $m[1];
+            $second = (int) $m[2];
+            $year = (int) $m[3];
+            // If first > 12, it must be D-M-YYYY; otherwise treat as Excel US M-D-YYYY
+            if ($first > 12 && $second <= 12) {
+                return sprintf('%04d-%02d-%02d', $year, $second, $first);
+            }
+            return sprintf('%04d-%02d-%02d', $year, $first, $second);
+        }
+
         return $clean;
     }
 
@@ -307,7 +322,7 @@ class AssessmentResultService
             return collect();
         }
 
-        $query = AssessmentResult::with(['assessment', 'subjects'])
+        $query = AssessmentResult::query()
             ->where('is_published', true)
             ->whereHas('assessment', function ($q) {
                 $q->where('is_published', true);
@@ -332,6 +347,10 @@ class AssessmentResultService
             $candidates = $candidates->filter(function (AssessmentResult $r) use ($normDob) {
                 return self::normalizeDob($r->dob) === $normDob;
             })->values();
+        }
+
+        if ($candidates->isNotEmpty()) {
+            $candidates->load(['assessment', 'subjects']);
         }
 
         return $candidates;

@@ -479,6 +479,15 @@ class AssessmentResultSystemTest extends TestCase
         ]);
         $resIdDob->assertStatus(200)->assertJson(['success' => true])->assertJsonCount(1, 'results');
 
+        // 2b. Excel-reformatted M-D-YYYY DOB (e.g. 11-26-2068) also matches cleanly
+        $resExcelDob = $this->postJson(route('admissions.results.search'), [
+            'student_id' => '8370011',
+            'dob' => '11-26-2068',
+        ]);
+        $resExcelDob->assertStatus(200)->assertJson(['success' => true])->assertJsonCount(1, 'results');
+        $this->assertEquals('2068-11-26', \App\Services\AssessmentResultService::normalizeDob('11-26-2068'));
+        $this->assertEquals('2065-02-28', \App\Services\AssessmentResultService::normalizeDob('2-28-2065'));
+
         // 3. All four fields (Student ID + DOB + extra ignored fields) matching succeeds
         $resAll = $this->postJson(route('admissions.results.search'), [
             'student_id' => '8370011',

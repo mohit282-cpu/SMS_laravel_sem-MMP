@@ -10,7 +10,6 @@ use App\Models\NepalProvince;
 use App\Services\AuditLogService;
 use App\Services\NepalLocationService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 
 class NepalLocationAdminController extends Controller
 {

@@ -11,10 +11,7 @@ use App\Models\Setting;
 use App\Repositories\MyClassRepo;
 use App\Repositories\PaymentRepo;
 use App\Repositories\StudentRepo;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
-use PDF;
 
 class PaymentController extends Controller
 {

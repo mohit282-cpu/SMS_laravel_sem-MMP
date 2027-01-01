@@ -2,14 +2,12 @@
 
 namespace App\Http\Controllers\SupportTeam;
 
-use App\Helpers\NepaliHelper;
 use App\Helpers\Qs;
 use App\Http\Controllers\Controller;
 use App\Models\AcademicYear;
 use App\Models\Exam;
 use App\Models\ExamRoutine;
 use App\Models\MyClass;
-use App\Models\PaymentRecord;
 use App\Models\SchoolProfile;
 use App\Models\Section;
 use App\Models\StudentCertificate;

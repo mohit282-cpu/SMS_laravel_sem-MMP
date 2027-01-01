@@ -10,7 +10,6 @@ use App\Models\MyClass;
 use App\Models\OnlineClass;
 use App\Models\OnlineQuiz;
 use App\Models\QuizAttempt;
-use App\Models\QuizQuestion;
 use App\Models\Section;
 use App\Models\StudentRecord;
 use App\Models\Subject;

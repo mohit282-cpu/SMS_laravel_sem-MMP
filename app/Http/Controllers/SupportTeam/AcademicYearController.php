@@ -2,8 +2,6 @@
 
 namespace App\Http\Controllers\SupportTeam;
 
-use App\Helpers\NepaliHelper;
-use App\Helpers\Qs;
 use App\Http\Controllers\Controller;
 use App\Models\AcademicYear;
 use App\Services\BikramSambatService;

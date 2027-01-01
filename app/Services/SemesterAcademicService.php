@@ -4,9 +4,7 @@ namespace App\Services;
 
 use App\Helpers\Qs;
 use App\Models\Exam;
-use App\Models\ExamRecord;
 use App\Models\Mark;
-use App\Models\MyClass;
 use App\Models\StudentBacklog;
 use App\Models\StudentCourseEnrollment;
 use App\Models\StudentRecord;

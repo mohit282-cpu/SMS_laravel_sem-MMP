@@ -4,7 +4,6 @@ namespace App\Http\Controllers\SupportTeam;
 
 use App\Helpers\Qs;
 use App\Http\Controllers\Controller;
-use App\Models\MyClass;
 use App\Models\Section;
 use App\Models\StudyMaterial;
 use App\Models\StudyMaterialFile;

@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\SupportTeam;
 
 use App\Helpers\Qs;
-use App\Helpers\Mk;
 use App\Http\Requests\Student\StudentRecordCreate;
 use App\Http\Requests\Student\StudentRecordUpdate;
 use App\Repositories\LocationRepo;

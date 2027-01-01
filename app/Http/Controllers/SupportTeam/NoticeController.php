@@ -5,7 +5,6 @@ namespace App\Http\Controllers\SupportTeam;
 use App\Helpers\NepaliHelper;
 use App\Helpers\Qs;
 use App\Http\Controllers\Controller;
-use App\Models\MyClass;
 use App\Models\Notice;
 use App\Repositories\MyClassRepo;
 use Illuminate\Http\Request;

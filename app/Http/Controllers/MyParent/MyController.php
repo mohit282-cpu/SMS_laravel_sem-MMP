@@ -1,9 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\MyParent;
-use App\Helpers\Qs;
 use App\Http\Controllers\Controller;
-use App\Models\PaymentRecord;
 use App\Repositories\StudentRepo;
 use Illuminate\Support\Facades\Auth;
 

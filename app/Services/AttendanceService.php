@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Models\AcademicYear;
 use App\Models\AttendanceAuditTrail;
 use App\Models\Holiday;
 use App\Models\Section;

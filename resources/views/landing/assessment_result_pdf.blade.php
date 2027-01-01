@@ -256,7 +256,7 @@
                 <td>
                     @if($show('show_dob') && $result->dob)
                         <span class="st-label">Date of Birth</span>
-                        <span class="st-val">{{ $result->dob }}</span>
+                        <span class="st-val">{{ \App\Services\AssessmentResultService::normalizeDob($result->dob) }}</span>
                     @endif
                 </td>
                 <td>

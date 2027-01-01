@@ -113,9 +113,9 @@
     /* Student details */
     .ar-student-grid {
         display: grid;
-        grid-template-columns: 1.4fr 0.8fr 0.8fr;
-        gap: 14px 24px;
-        padding: 20px 0;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 14px 20px;
+        padding: 18px 0;
     }
     .ar-field {
         display: flex;
@@ -405,7 +405,7 @@
             @if($show('show_dob') && $result->dob)
                 <div class="ar-field">
                     <span class="ar-field-label">Date of Birth</span>
-                    <span class="ar-field-val">{{ $result->dob }}</span>
+                    <span class="ar-field-val">{{ \App\Services\AssessmentResultService::normalizeDob($result->dob) }}</span>
                 </div>
             @endif
             @if($show('show_academic_year', false) && $result->academic_year)

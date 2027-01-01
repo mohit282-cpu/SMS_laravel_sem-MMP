@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Models\MyClass;
 use App\Models\SchoolProfile;
 use App\Models\StudentRecord;
 use App\User;

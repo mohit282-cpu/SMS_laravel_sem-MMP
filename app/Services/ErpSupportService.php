@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use App\Helpers\NepaliHelper;
-use App\Helpers\Qs;
 use App\Models\StudentRecord;
 use App\User;
 use Illuminate\Http\UploadedFile;
